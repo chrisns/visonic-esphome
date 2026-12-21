@@ -154,15 +154,15 @@ class NothingIsLeftBehind(unittest.TestCase):
 
 
 # A program that takes the place of the host program and will not end when asked to.
-STUBBORN = """#!/usr/bin/env python3
-import signal, time
-signal.signal(signal.SIGTERM, signal.SIG_IGN)
-signal.signal(signal.SIGINT, signal.SIG_IGN)
-signal.signal(signal.SIGHUP, signal.SIG_IGN)
-print("net_fence: active", flush=True)
-print("[I][visonic:000]: boot self-test: PASS", flush=True)
-while True:
-    time.sleep(0.2)
+# It is a /bin/sh script, not Python: the runner starts it with DYLD_INSERT_LIBRARIES set to
+# the net fence, and a hardened Python (as on GitHub's macOS runners) can refuse to start
+# with that, while macOS drops the variable for its own /bin/sh. The sleeps inherit the
+# ignored signals and share the process group, so SIGKILL to the group ends them all.
+STUBBORN = """#!/bin/sh
+trap '' TERM INT HUP
+echo "net_fence: active"
+echo "[I][visonic:000]: boot self-test: PASS"
+while :; do sleep 0.2; done
 """
 
 
