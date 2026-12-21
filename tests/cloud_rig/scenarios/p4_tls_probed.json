@@ -1,0 +1,21 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: the strict session with the TLS the real service showed (RSA 4096, a chain of two, P-256 only). On host the handshake is the TLS shim's, not the firmware's (mock-cloud.md section 9).",
+ "cloud": {
+  "profile": "tls_probed",
+  "args": [
+   "--script",
+   "status,probe,settings_many,table,eprom",
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

@@ -1,0 +1,11 @@
+# EXPECT: captures.endpoint.token is the placeholder from examples/secrets.example.yaml
+# RULE: CODES
+# The example secrets file ships a token that has the right shape. Copied as it is, it
+# would let anyone who has read the example fetch captures and dumps.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    endpoint:
+      enabled: true
+      <<: !include ../build/secrets/vcore_token_placeholder.yaml

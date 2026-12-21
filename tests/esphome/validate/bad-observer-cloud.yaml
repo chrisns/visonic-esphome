@@ -1,0 +1,18 @@
+# EXPECT: mode: observer cannot serve the cloud
+# RULE: R19
+# The cloud role sends the cloud's frames to the panel.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_pin: !remove
+visonic:
+  mode: observer
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none

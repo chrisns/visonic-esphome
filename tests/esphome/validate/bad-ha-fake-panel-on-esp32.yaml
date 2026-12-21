@@ -1,0 +1,7 @@
+# EXPECT: fake_panel is the host contract test
+# RULE: SCHEMA
+# The fake panel would answer for a panel that is not there.
+packages:
+  base: !include base.yaml
+visonic:
+  fake_panel: true

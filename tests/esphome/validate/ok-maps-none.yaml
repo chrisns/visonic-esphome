@@ -1,0 +1,8 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# No map at all: the firmware then knows no panel's settings and leaves configuration off.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: []

@@ -1,0 +1,88 @@
+blueprint:
+  name: "Visonic: motion zone turns on a light"
+  description: >-
+    Turns a light on when an alarm motion detector sees movement, and off again after a number
+    of minutes with no more movement. A PowerMaster PIR reports a movement as a moment, not as a
+    state, so pick the zone's trigger event entity (`event.<node>_zone_NN_trigger`, or
+    `event.zone_NN_zone_NN_trigger` with `zones.sub_devices: true` on a fresh install), or a motion
+    binary sensor such as the pulse sensor in ha-package/visonic_templates.yaml. Most PIRs
+    sleep for a while after each report while the alarm is disarmed, so allow for that in the
+    time.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/motion_light.yaml
+  input:
+    motion:
+      name: Motion
+      description: Zone trigger event entities, or motion binary sensors.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: esphome
+              domain: event
+            - domain: binary_sensor
+              device_class: [motion, occupancy, presence]
+    light_target:
+      name: Light
+      selector:
+        target:
+          entity:
+            domain: light
+    minutes:
+      name: Minutes on
+      description: How long the light stays on after the last movement.
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+    only_when_dark:
+      name: Only when the sun is down
+      default: true
+      selector:
+        boolean: {}
+    only_when_disarmed:
+      name: Only when the alarm is disarmed
+      description: Leave the alarm panel empty to ignore the alarm state.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input motion
+    not_from: [unknown, unavailable]
+    not_to: [unknown, unavailable]
+
+variables:
+  only_when_dark: !input only_when_dark
+  panels: !input only_when_disarmed
+
+conditions:
+  # An event entity's state is the time of its last event: any change is a movement. A binary
+  # sensor counts only when it turns on.
+  - condition: template
+    value_template: >-
+      {{ trigger.entity_id.startswith('event.') or trigger.to_state.state == 'on' }}
+  - condition: template
+    value_template: "{{ not only_when_dark or is_state('sun.sun', 'below_horizon') }}"
+  - condition: template
+    value_template: >-
+      {{ panels | length == 0 or panels | select('is_state', 'disarmed') | list | length == panels | length }}
+
+actions:
+  - action: light.turn_on
+    target: !input light_target
+  - delay:
+      minutes: !input minutes
+  - action: light.turn_off
+    target: !input light_target

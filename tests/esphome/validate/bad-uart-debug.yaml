@@ -1,0 +1,8 @@
+# EXPECT: has .debug:. set
+# RULE: R4
+# UART debug logs every byte of the panel line.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    debug:

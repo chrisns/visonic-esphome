@@ -1,0 +1,8 @@
+# EXPECT: panel.user_code must be exactly 4 digits, 0 to 9. The value is not shown here
+# RULE: CODES
+# A user code is four keypad digits.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_user_code_not_digits.yaml

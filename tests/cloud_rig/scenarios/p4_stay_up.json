@@ -1,0 +1,21 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: the stay_up regime: the session stays up and the cloud reads status every 30 s. Owner's flags. The step settings is left out: the mock panel does not model B0 24.",
+ "cloud": {
+  "profile": "stay_up",
+  "args": [
+   "--script",
+   "status,probe,settings_many,table,eprom",
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

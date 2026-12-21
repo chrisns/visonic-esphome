@@ -1,0 +1,67 @@
+# The Phase 6b host build: the Home Assistant surface with the fake panel model, read by a
+# real Home Assistant over 127.0.0.1. NEVER flashed and never run except by run_contract.sh,
+# which loads the loopback guard (loopback_only.c) and refuses to start without it: the
+# stock API server binds every interface otherwise. Dummy literal values only (rule R18).
+substitutions:
+  api_port: "6590"
+  capture_port: "6591"
+  slots: "8"
+  deps: /nonexistent
+
+esphome:
+  name: vcore-ha-host
+  friendly_name: Vcore HA
+  libraries:
+    # ArduinoJson from ESPHome's own component cache, unpacked by build_host.sh: the host
+    # build downloads nothing.
+    - bblanchon/ArduinoJson=file://${deps}/ArduinoJson
+
+# The host platform gives the program a MAC of its own; the test reads it from the device.
+host:
+
+logger:
+  level: DEBUG
+
+api:
+  port: ${api_port}
+  reboot_timeout: 0s
+  custom_services: true
+  homeassistant_services: true
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+visonic:
+  fake_panel: true
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+  boot:
+    hold: 5s
+    hold_zone_list: 30s
+  zones:
+    slots: ${slots}
+    entities: [state, trigger, battery_low, trouble, tamper]
+    overrides:
+      3: {device_class: door}
+  home_assistant:
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_panic: false
+    allow_siren: false
+    allow_capture_request: true
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: true
+  captures:
+    endpoint:
+      enabled: true
+      port: ${capture_port}
+      token: "dummy-capture-token-0123456789abcdef"
+  diagnostics:
+    extra_entities: [panel_event]

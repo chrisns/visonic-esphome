@@ -1,0 +1,9 @@
+# EXPECT-OK
+# RULE: R22
+# Without the cloud role nothing in the firmware dials out with TLS, so the curve is the user's to drop.
+packages:
+  base: !include base.yaml
+esp32:
+  framework:
+    sdkconfig_options:
+      CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED: n

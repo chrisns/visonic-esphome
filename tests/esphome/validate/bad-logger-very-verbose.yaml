@@ -1,0 +1,7 @@
+# EXPECT: logger level is VERY_VERBOSE
+# RULE: R3
+# The same for the top level.
+packages:
+  base: !include base.yaml
+logger:
+  level: VERY_VERBOSE

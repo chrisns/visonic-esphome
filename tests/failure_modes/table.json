@@ -1,0 +1,195 @@
+{
+  "about": "The failure-mode table of the project plan, Phase 7. One row per failure. A row is `ready` when its host tests exist and must pass, `pending` when what it needs is built by a phase not yet merged: then `waits_for` names the phase and the missing piece, and `when_ready` says which test must appear and what it must show. tests/failure_modes/check.py reads this file with the native suite's output.",
+  "rows": [
+    {
+      "id": "ha_down",
+      "mode": "Home Assistant down: no API client, or the client goes away mid-session",
+      "must": "the panel line, the loop and the cloud uplink carry on; nothing waits for HA; HA's view is rebuilt from the panel model when it comes back",
+      "status": "pending",
+      "waits_for": "an API client that can be dropped and brought back mid-run: `make ha6-host` builds the host program with the API (loopback only) and the 6b rig has the client (aioesphomeapi in the 6b virtualenv). The test belongs with the 6b contract test, not in the native suite: the core holds no HA state",
+      "owner": "Phase 6b follow-up",
+      "when_ready": {
+        "test": "fm_ha_down_the_surface_rebuilds_from_the_model_on_reconnect",
+        "shows": "after the API client drops and returns, the alarm entity, zones and events match the panel model; nothing was queued without bound meanwhile"
+      }
+    },
+    {
+      "id": "network_down",
+      "mode": "network down: every outbound connection fails",
+      "must": "the panel line loses no byte, the loop keeps its cadence, every attempt ends with kLinkDown and frees its resources, the next attempt after the network returns works",
+      "status": "ready",
+      "tests": [
+        "fm_network_down_connects_fail_and_the_panel_line_does_not_notice",
+        "fm_network_down_then_back_the_next_attempts_work"
+      ]
+    },
+    {
+      "id": "cloud_down_transport",
+      "mode": "cloud down (transport): the cloud's HTTPS end accepts and never answers",
+      "must": "the job ends at its own limit with kTimeout, the worker is free at once, the panel line streams on",
+      "status": "ready",
+      "tests": [
+        "fm_cloud_down_a_job_that_is_never_answered_ends_at_its_limit"
+      ]
+    },
+    {
+      "id": "cloud_down_session",
+      "mode": "cloud down (session): the TCP session to port 5001 is refused or hangs up",
+      "must": "the uplink reports offline at the time the timing contract gives (about 4 minutes), redials with backoff, and keeps the panel side untouched",
+      "status": "ready",
+      "tests": [
+        "fm_cloud_down_the_session_goes_offline_on_time_and_redials"
+      ],
+      "ready_since": "test review 2, package fixt (19 Dec 2026): the integration made it testable; the test is in tests/native/test_fixt.cpp. It shows: offline at the contract time, a bounded redial, no byte lost on the panel line"
+    },
+    {
+      "id": "uart_noise",
+      "mode": "UART noise: bursts of garbage on the panel line",
+      "must": "the frame reader never holds more than its limit and reads every good frame after the noise; damaged frames are faults, not frames",
+      "status": "ready",
+      "tests": [
+        "fm_uart_noise_every_good_frame_after_the_quiet_is_read"
+      ]
+    },
+    {
+      "id": "baud_mismatch",
+      "mode": "baud mismatch: the panel talks at the other rate",
+      "must": "the master detects it from the framing, switches by the rule for changing baud, and never acts on a frame read at the wrong rate",
+      "status": "ready",
+      "tests": [
+        "fm_baud_mismatch_the_master_finds_the_rate_and_acts_on_nothing_garbled"
+      ],
+      "ready_since": "test review 2, package fixt (19 Dec 2026): the integration made it testable; the test is in tests/native/test_fixt.cpp. It shows: the switch happens within the contract time, no state change comes from garbled frames. The master finds the rate by its probe going unanswered at the stored rate (boot-recovery.md row R9), not from the framing; what it reads at the wrong rate is noise to the reader and nothing is acted on"
+    },
+    {
+      "id": "reset_mid_session",
+      "mode": "ESP32 reset inside a download or settings session",
+      "must": "after the reset the master does not resume the old session blind; the panel's session times out or is closed; no write is half applied",
+      "status": "ready",
+      "tests": [
+        "fm_reset_mid_session_nothing_is_half_written_and_the_session_restarts_clean"
+      ],
+      "ready_since": "test review 2, package fixt (19 Dec 2026): the integration made it testable; the test is in tests/native/test_fixt.cpp. It shows: a store and a panel model after reboot that match a clean start. Played on the master's start-up download session. A reset inside a config engine session (a write) is not played here: the scripted panel serves no config session"
+    },
+    {
+      "id": "reset_mid_image",
+      "mode": "ESP32 reset while the panel streams a camera capture",
+      "must": "the half capture is dropped, not posted; the panel's resend regime finishes or gives up; the next capture works",
+      "status": "ready",
+      "tests": [
+        "fm_reset_mid_image_the_half_capture_is_dropped_and_the_next_one_posts"
+      ],
+      "ready_since": "test review 2, package fixt (19 Dec 2026): the integration made it testable; the test is in tests/native/test_fixt.cpp. It shows: nothing partial reaches the cloud, the next capture is complete"
+    },
+    {
+      "id": "capture_cap_hit",
+      "mode": "capture cap hit: more pictures than the capture store holds",
+      "must": "the overflow is dropped and counted, never written past the store; the panel is still acknowledged on time",
+      "status": "ready",
+      "tests": [
+        "fm_capture_cap_hit_overflow_is_counted_and_the_panel_is_still_acknowledged"
+      ],
+      "ready_since": "test review 2, package fixt (19 Dec 2026): the integration made it testable; the test is in tests/native/test_fixt.cpp. It shows: no write past the store, acks on time, the count in the status"
+    },
+    {
+      "id": "store_blank_or_corrupt",
+      "mode": "blank or corrupt store: a new flash, or every record damaged",
+      "must": "every record falls back to its safe value: all zones shown, the message id from its start, the line at 9600 first, an empty login budget",
+      "status": "ready",
+      "tests": [
+        "fm_blank_store_every_record_falls_back_to_a_safe_value",
+        "fm_corrupt_store_every_record_falls_back_to_a_safe_value"
+      ]
+    },
+    {
+      "id": "wifi_drop_rejoin",
+      "mode": "Wi-Fi drops mid-session and rejoins: lwIP has no route (EHOSTUNREACH), or aborts the connections of an address that went away (ECONNABORTED)",
+      "must": "the session ends with one kClosed and a logged reason (no route, aborted), a dial meanwhile fails in the next pass and not inside the call, and the first dial after the route is back works",
+      "status": "ready",
+      "tests": [
+        "lwip_a_wifi_drop_ends_the_session_with_no_route_and_it_comes_back",
+        "lwip_an_aborted_session_says_so"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "dns_failure",
+      "mode": "DNS failure: no DNS server yet (ERR_VAL), lwIP's lookup table full (ERR_MEM), the name not found, or no answer at all",
+      "must": "each ends the attempt as the network being down (never a bad argument) with its reason in the log; an unanswered lookup is given up at the connect timeout, its late answer is never dialled, and a wait of minutes for it is said",
+      "status": "ready",
+      "tests": [
+        "lwip_no_dns_server_is_a_link_down",
+        "lwip_a_full_dns_table_is_a_link_down",
+        "lwip_a_failed_lookup_ends_with_its_reason",
+        "lwip_an_unanswered_lookup_is_given_up_and_said"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "cloud_ip_change",
+      "mode": "the cloud's address changes: the old address stops answering",
+      "must": "every connect looks the name up again, so the next dial goes to the new address",
+      "status": "ready",
+      "tests": [
+        "lwip_a_new_address_is_dialled_after_the_cloud_moves"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "socket_exhaustion",
+      "mode": "every lwIP socket taken (an API client flood, the web server, the capture endpoint): socket() gives ENFILE",
+      "must": "the dial fails at once with kLinkDown and the reason in the log, no socket is left half made, and the first dial after a socket is free works",
+      "status": "ready",
+      "tests": [
+        "lwip_no_free_socket_is_said_and_recovered_from"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "lwip_connect_semantics",
+      "mode": "lwIP's own socket behaviour: getpeername answers from SYN_SENT, SO_ERROR is read once, a refused connect is ECONNRESET, O_NONBLOCK may not take",
+      "must": "no kConnected before the SYN-ACK (a bug the first live install showed, 19 Dec 2026), never one for a refused connect even when the reset lands mid-check, and a socket that stays blocking is never dialled",
+      "status": "ready",
+      "tests": [
+        "lwip_connect_waits_for_the_syn_ack",
+        "lwip_a_refused_connect_is_never_connected",
+        "lwip_a_reset_while_the_connect_is_looked_at",
+        "lwip_a_socket_that_stays_blocking_is_never_dialled",
+        "lwip_a_failed_f_getfl_is_not_passed_on"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "reset_mid_arm",
+      "mode": "ESP32 reset during an arm: after the arm went out and before the answer, or while it was still queued",
+      "must": "the arm is never sent twice and never undone; after the boot the model shows the panel's own state, read from the panel; a queued arm dies with the RAM",
+      "status": "ready",
+      "tests": [
+        "fm_reset_mid_arm_the_arm_is_not_sent_twice_and_the_panels_state_is_shown",
+        "fm_reset_mid_arm_a_queued_arm_dies_with_the_ram"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "panel_power_cycle",
+      "mode": "the panel loses power for minutes in PowerLink, then comes back",
+      "must": "the master leaves PowerLink by rule R8, sends the dead line only its probes, logs in no more than a boot does, and is back in PowerLink after the power returns",
+      "status": "ready",
+      "tests": [
+        "fm_panel_power_cycle_the_master_notices_waits_quietly_and_comes_back"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    },
+    {
+      "id": "uart_ring_overflow",
+      "mode": "the loop is late and the panel UART's receive ring fills up: the IDF driver drops what does not fit and, installed by ESPHome with no event queue, tells nobody",
+      "must": "the adapter says so in the log once per episode, before bytes are lost, and counts every pass that found the ring 7/8 full; every byte waiting is handed over and read_array is never asked for more than is there",
+      "status": "ready",
+      "tests": [
+        "uart_a_ring_filling_up_is_said_before_bytes_are_lost",
+        "uart_every_waiting_byte_is_handed_over"
+      ],
+      "ready_since": "robust (19 Dec 2026, after the first live install): a gap real hardware showed. docs/design/robustness.md section 3"
+    }
+  ]
+}

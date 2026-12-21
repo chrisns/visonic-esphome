@@ -1,0 +1,212 @@
+# CI: every job calls a make target, so a red job is reproduced locally with the same command.
+#   hygiene   leak guard self-tests, the public leak scan, fixtures, map checksums
+#   native    make ci-native: the native suites under LLVM 22 sanitizers and GCC, riscv32 under QEMU
+#   examples  every panel build in examples/panels/ compiled for esp32dev, then the size gate
+#   qemu      the esp32dev image under Espressif's QEMU (heap, stack and loop gates); the full
+#             emulated scenario nightly and on request
+#   host      the live host runs against the mock panel and mock cloud (macOS: the socket fence
+#             uses Mach-O interposing)
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      emu_full:
+        description: "Run the full emulated scenario (about 20 minutes)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # The nightly run and a push to main share a ref: the event keeps one from cancelling the other.
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ESPHOME_VERSION: "2026.10.2"
+  PYTHON_VERSION: "3.14"
+  LLVM_MAJOR: "22"
+  # ESPHome 2026.10 builds esp32 with its own ESP-IDF backend, not PlatformIO: this is the
+  # directory that holds the framework and toolchains, and the one to cache.
+  ESPHOME_ESP_IDF_PREFIX: /home/runner/.cache/esphome-idf
+  RISCV_TAG: esp-14.2.0_20260121
+  RISCV_ASSET: riscv32-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.xz
+  RISCV_SHA256: b3fce4b04dd15a9f0ed1c209b5a2f389c04eff92ed85e4cc0ebc275b7d95e95a
+  QEMU_TAG: esp-develop-9.2.2-20261109
+  QEMU_ASSET: qemu-xtensa-softmmu-esp_develop_9.2.2_20261109-x86_64-linux-gnu.tar.xz
+  QEMU_SHA256: fbc3bffa9fa71192847969a627a584aabe2e86d85bed4902a096ff06c2b8a815
+
+jobs:
+  hygiene:
+    name: hygiene and leak scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Leak guard's own tests (sandbox denylist, no private file)
+        run: make leak-selftest
+      - name: Public leak scan (generic patterns)
+        run: make leak-public
+      - name: Fixtures against the fixture format
+        run: make inst-fixtures
+      - name: Settings map checksums
+        run: cd third_party/visonic-maps/maps && sha256sum -c ../SHA256SUMS --quiet
+
+  native:
+    name: native suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: LLVM ${{ env.LLVM_MAJOR }} from apt.llvm.org (clang, clang-tidy, sanitizer runtimes)
+        run: |
+          wget -qO llvm.sh https://apt.llvm.org/llvm.sh
+          sudo bash llvm.sh "$LLVM_MAJOR" all
+          echo "LLVM=/usr/lib/llvm-$LLVM_MAJOR/bin" >> "$GITHUB_ENV"
+      - name: QEMU for the riscv32 bare-metal suite
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-misc
+      - name: Cache the riscv32 toolchain
+        id: riscv
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/riscv32-esp-elf
+          key: riscv32-${{ env.RISCV_TAG }}
+      - name: Fetch the riscv32 toolchain (ESPHome installs it only for riscv targets)
+        if: steps.riscv.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/riscv32-esp-elf && cd ~/.cache/riscv32-esp-elf
+          curl -fsSLO "https://github.com/espressif/crosstool-NG/releases/download/$RISCV_TAG/$RISCV_ASSET"
+          echo "$RISCV_SHA256  $RISCV_ASSET" | sha256sum -c -
+          tar -xJf "$RISCV_ASSET" && rm "$RISCV_ASSET"
+      - name: make ci-native
+        run: make ci-native RISCV_BIN="$HOME/.cache/riscv32-esp-elf/riscv32-esp-elf/bin" -j"$(nproc)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: native-output
+          path: |
+            tests/native/build/**/out*.txt
+            tests/ha6/build/**/out*.txt
+
+  examples:
+    name: compile ${{ matrix.config }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - examples/panels/powermaster-10.yaml
+          - examples/panels/powermaster-30.yaml
+          - examples/panels/powermaster-33.yaml
+          - examples/panels/powermaster-360.yaml
+          - examples/panels/powermaster-360r.yaml
+          - examples/visonic-powermaster.yaml
+          - tests/esphome/vcore-esp32-full.yaml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: .github/workflows/ci.yml
+      - run: pip install "esphome==$ESPHOME_VERSION"
+      - name: Cache ESP-IDF and its toolchains
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.ESPHOME_ESP_IDF_PREFIX }}
+          key: esphome-idf-${{ env.ESPHOME_VERSION }}-${{ runner.os }}-${{ hashFiles('examples/common/visonic-base.yaml') }}
+          restore-keys: esphome-idf-${{ env.ESPHOME_VERSION }}-${{ runner.os }}-
+      - name: Validate every example
+        run: make examples-config
+        env:
+          VCORE_ALLOW_FETCH: "1"
+      - name: Compile (downloads allowed in CI; local builds keep the fence)
+        run: make compile CONFIG="${{ matrix.config }}"
+        env:
+          VCORE_ALLOW_FETCH: "1"
+      - name: Size gate
+        run: make size-gate CONFIG="${{ matrix.config }}"
+      - name: Delete the build output before the cache is saved
+        if: always()
+        run: make clean-esphome
+
+  qemu:
+    name: esp32 under Espressif QEMU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # ESPHome pins its own aioesphomeapi (46.12.0 for 2026.10.2), which is all the full
+      # scenario needs. Naming another version here makes pip refuse the install.
+      - run: pip install "esphome==$ESPHOME_VERSION"
+      # What Espressif's Linux build of qemu-system-xtensa links against (its NEEDED entries),
+      # and nc for the full scenario's cloud relay.
+      - name: QEMU runtime libraries and nc
+        run: sudo apt-get update && sudo apt-get install -y libgcrypt20 libpixman-1-0 libsdl2-2.0-0 libslirp0 zlib1g netcat-openbsd
+      - name: Cache ESP-IDF and its toolchains
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.ESPHOME_ESP_IDF_PREFIX }}
+          key: esphome-idf-${{ env.ESPHOME_VERSION }}-${{ runner.os }}-${{ hashFiles('examples/common/visonic-base.yaml') }}
+          restore-keys: esphome-idf-${{ env.ESPHOME_VERSION }}-${{ runner.os }}-
+      - name: Fetch Espressif QEMU (xtensa)
+        run: |
+          mkdir -p "$RUNNER_TEMP/qemu" && cd "$RUNNER_TEMP/qemu"
+          curl -fsSLO "https://github.com/espressif/qemu/releases/download/$QEMU_TAG/$QEMU_ASSET"
+          echo "$QEMU_SHA256  $QEMU_ASSET" | sha256sum -c -
+          tar -xJf "$QEMU_ASSET"
+          echo "VCORE_QEMU=$RUNNER_TEMP/qemu/qemu/bin/qemu-system-xtensa" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/qemu/qemu/bin/qemu-system-xtensa" --version
+      - name: Heap, stack and loop gates
+        run: make emu
+        env:
+          VCORE_ALLOW_FETCH: "1"
+      - name: Full scenario (PowerLink, arm home, disarm, capture, cloud)
+        if: github.event_name == 'schedule' || inputs.emu_full
+        run: make emu-full HA6_PY=python3
+        env:
+          VCORE_ALLOW_FETCH: "1"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: emu-logs
+          if-no-files-found: ignore
+          path: |
+            tests/emu/build*/*.log
+            tests/emu/build*/*.json
+      - if: always()
+        run: make clean-esphome
+
+  host:
+    name: live host runs (macOS)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: brew install llvm@22 && pip install "esphome==$ESPHOME_VERSION"
+      - name: make ci-host
+        run: make ci-host
+        env:
+          ESPHOME_ESP_IDF_PREFIX: /Users/runner/.cache/esphome-idf
+          VCORE_ALLOW_FETCH: "1"
+      - if: always()
+        run: make clean-esphome

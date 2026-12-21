@@ -1,0 +1,10 @@
+# EXPECT-OK
+# RULE: R21 R22
+# Other sdkconfig options are not this component's business, and core dumps to flash written as off are fine.
+packages:
+  base: !include base.yaml
+esp32:
+  framework:
+    sdkconfig_options:
+      CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH: n
+      CONFIG_LWIP_TCP_MSS: "1436"

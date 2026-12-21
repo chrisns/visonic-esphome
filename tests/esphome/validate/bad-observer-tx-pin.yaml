@@ -1,0 +1,8 @@
+# EXPECT: mode: observer, and uart .panel_uart. has a tx_pin
+# RULE: R19
+# An observer build has no transmit function of the core's. With a transmit pin on its UART
+# the image could still send, through anything else in the YAML. Without the pin it cannot.
+packages:
+  base: !include base.yaml
+visonic:
+  mode: observer

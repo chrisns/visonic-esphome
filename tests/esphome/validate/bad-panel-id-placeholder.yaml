@@ -1,0 +1,20 @@
+# EXPECT: panel.panel_id is the placeholder from examples/secrets.example.yaml
+# RULE: CODES
+# The cloud role speaks as the panel with this id. 000000 is the example file's placeholder.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id_zero.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false

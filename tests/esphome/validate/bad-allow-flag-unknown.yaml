@@ -1,0 +1,8 @@
+# EXPECT: allow_everything
+# RULE: SCHEMA
+# An allow flag that does not exist must not be accepted in silence.
+packages:
+  base: !include base.yaml
+visonic:
+  home_assistant:
+    allow_everything: true

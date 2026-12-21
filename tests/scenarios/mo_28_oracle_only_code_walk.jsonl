@@ -1,0 +1,118 @@
+{"description":"A control, not a behaviour to port. The master is given no download code and the panel does not reveal it. pyvisonic then tries its three built-in codes and after that random ones, one about every 9 s, without end. Every login in this trace carries a guessed code and is tagged oracle only. The random codes come from the harness's fixed seed.","download_code_given":false,"epoch":"2026-03-14T09:26:53","exact_time":true,"expect_violations":"ack_missing (at most 1); login_repeat_denied (at most 6); min_gap: e1 (at most 1)","hash_seed":0,"id":"MO-28","kind":"scenario","leans_on":"D03(parser) D15(live)","leans_on_tags":"live 1, parser 1, guess 0","master":"pyvisonic 4.1.6","master_baud":38400,"name":"oracle_only_code_walk","oracle_tag":"esphome-port-oracle-1","panel_baud":38400,"random_seed":20261217,"schema":1,"state_offset_us":125000,"state_sample_us":250000,"tie_rule":"first armed first"}
+{"t_ms":0,"t_us":0,"ch":"note","k":"script","text":"host: start the master, saved baud 38400"}
+{"t_ms":0,"t_us":0,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_PROTOCOL"}
+{"t_ms":0,"t_us":0,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_TRANSPORT"}
+{"t_ms":0,"t_us":0,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"open"}
+{"t_ms":0,"t_us":0,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"n":1,"note":"status request mask 08","w":"T16"}
+{"t_ms":0,"t_us":0,"ch":"state","k":"master","baud":38400,"by":"script","connected":false,"ha_state":"unknown","master":"up","mode":"PAUSED","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":0,"t_us":0,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"none"}
+{"t_ms":0,"t_us":0,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":0}
+{"t_ms":25,"t_us":25200,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":2,"note":"ack 02 43","re":1}
+{"t_ms":34,"t_us":34100,"ch":"panel","dir":"rx","hex":"0da50004000100000000000043120a","baud":38400,"n":3,"note":"A5 04 status","re":1,"unacked":"handover","wants_ack":true}
+{"t_ms":34,"t_us":34100,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"rx","ev":"connection","status":"CONNECTED"}
+{"t_ms":34,"t_us":34100,"ch":"note","k":"seq","counter":0,"frm":"Invalid","to":"LookForPowerlinkBridge"}
+{"t_ms":34,"t_us":34100,"ch":"panel","dir":"tx","hex":"0de1010043d90a","baud":38400,"n":4,"note":"bridge status probe","oracle_only":true}
+{"t_ms":34,"t_us":34100,"ch":"state","k":"master","baud":38400,"by":"rx","connected":false,"ha_state":"unknown","master":"up","mode":"STARTING","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":34,"t_us":34100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"LookForPowerlinkBridge"}
+{"t_ms":35,"t_us":35920,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":1}
+{"t_ms":224,"t_us":224100,"ch":"panel","dir":"tx","hex":"0de1010143d80a","baud":38400,"n":5,"note":"bridge status probe","oracle_only":true}
+{"t_ms":414,"t_us":414100,"ch":"panel","dir":"tx","hex":"0db001420b02ff080c060f000000ffff43920a","baud":38400,"n":6,"note":"B0 settings read 000f","oracle_only":true}
+{"t_ms":440,"t_us":440340,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":7,"note":"ack 02 43","oracle_only":true,"re":6}
+{"t_ms":1034,"t_us":1034100,"ch":"note","k":"seq","counter":0,"frm":"LookForPowerlinkBridge","to":"Reset"}
+{"t_ms":1034,"t_us":1034100,"ch":"note","k":"seq","counter":0,"frm":"Invalid","to":"InitialisePanel"}
+{"t_ms":1034,"t_us":1034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":2034,"t_us":2034100,"ch":"note","k":"seq","counter":0,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":2034,"t_us":2034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":8,"note":"exit","w":"T6a"}
+{"t_ms":2034,"t_us":2034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":2056,"t_us":2056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":9,"note":"ack 02","re":8}
+{"t_ms":3534,"t_us":3534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":10,"note":"stop","w":"T5"}
+{"t_ms":3556,"t_us":3556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":11,"note":"ack 02","re":10}
+{"t_ms":4034,"t_us":4034100,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":2}
+{"t_ms":5034,"t_us":5034100,"ch":"panel","dir":"tx","hex":"0d2400005650000000000000350a","baud":38400,"n":12,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":5058,"t_us":5058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":13,"note":"access denied: wrong download code","oracle_only":true,"re":12,"wants_ack":true}
+{"t_ms":5534,"t_us":5534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":13,"baud":38400,"n":14,"note":"ack 02","oracle_only":true}
+{"t_ms":6034,"t_us":6034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":6034,"t_us":6034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":6034,"t_us":6034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":11034,"t_us":11034100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":11034,"t_us":11034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":15,"note":"exit","w":"T10"}
+{"t_ms":11034,"t_us":11034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":11056,"t_us":11056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":16,"note":"ack 02","re":15}
+{"t_ms":12534,"t_us":12534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":17,"note":"stop","w":"T5"}
+{"t_ms":12556,"t_us":12556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":18,"note":"ack 02","re":17}
+{"t_ms":14034,"t_us":14034100,"ch":"panel","dir":"tx","hex":"0d240000aaaa000000000000860a","baud":38400,"n":19,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":14037,"t_us":14037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":3}
+{"t_ms":14058,"t_us":14058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":20,"note":"access denied: wrong download code","oracle_only":true,"re":19,"wants_ack":true}
+{"t_ms":14534,"t_us":14534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":20,"baud":38400,"n":21,"note":"ack 02","oracle_only":true}
+{"t_ms":15034,"t_us":15034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":15034,"t_us":15034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":15034,"t_us":15034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":20034,"t_us":20034100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":20034,"t_us":20034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":22,"note":"exit","w":"T10"}
+{"t_ms":20034,"t_us":20034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":20056,"t_us":20056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":23,"note":"ack 02","re":22}
+{"t_ms":21534,"t_us":21534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":24,"note":"stop","w":"T5"}
+{"t_ms":21556,"t_us":21556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":25,"note":"ack 02","re":24}
+{"t_ms":23034,"t_us":23034100,"ch":"panel","dir":"tx","hex":"0d240000bbbb000000000000640a","baud":38400,"n":26,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":23037,"t_us":23037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":4}
+{"t_ms":23058,"t_us":23058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":27,"note":"access denied: wrong download code","oracle_only":true,"re":26,"wants_ack":true}
+{"t_ms":23534,"t_us":23534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":27,"baud":38400,"n":28,"note":"ack 02","oracle_only":true}
+{"t_ms":24034,"t_us":24034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":24034,"t_us":24034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":24034,"t_us":24034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":29034,"t_us":29034100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":29034,"t_us":29034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":29,"note":"exit","w":"T10"}
+{"t_ms":29034,"t_us":29034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":29056,"t_us":29056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":30,"note":"ack 02","re":29}
+{"t_ms":30534,"t_us":30534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":31,"note":"stop","w":"T5"}
+{"t_ms":30556,"t_us":30556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":32,"note":"ack 02","re":31}
+{"t_ms":32034,"t_us":32034100,"ch":"panel","dir":"tx","hex":"0d2400001f9a000000000000220a","baud":38400,"n":33,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":32037,"t_us":32037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":5}
+{"t_ms":32058,"t_us":32058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":34,"note":"access denied: wrong download code","oracle_only":true,"re":33,"wants_ack":true}
+{"t_ms":32534,"t_us":32534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":34,"baud":38400,"n":35,"note":"ack 02","oracle_only":true}
+{"t_ms":33034,"t_us":33034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":33034,"t_us":33034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":33034,"t_us":33034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":38034,"t_us":38034100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":38034,"t_us":38034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":36,"note":"exit","w":"T10"}
+{"t_ms":38034,"t_us":38034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":38056,"t_us":38056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":37,"note":"ack 02","re":36}
+{"t_ms":39534,"t_us":39534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":38,"note":"stop","w":"T5"}
+{"t_ms":39556,"t_us":39556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":39,"note":"ack 02","re":38}
+{"t_ms":41034,"t_us":41034100,"ch":"panel","dir":"tx","hex":"0d2400005e6e0000000000000f0a","baud":38400,"n":40,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":41037,"t_us":41037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":6}
+{"t_ms":41058,"t_us":41058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":41,"note":"access denied: wrong download code","oracle_only":true,"re":40,"wants_ack":true}
+{"t_ms":41534,"t_us":41534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":41,"baud":38400,"n":42,"note":"ack 02","oracle_only":true}
+{"t_ms":42034,"t_us":42034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":42034,"t_us":42034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":42034,"t_us":42034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":47034,"t_us":47034100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":47034,"t_us":47034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":43,"note":"exit","w":"T10"}
+{"t_ms":47034,"t_us":47034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":47056,"t_us":47056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":44,"note":"ack 02","re":43}
+{"t_ms":48534,"t_us":48534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":45,"note":"stop","w":"T5"}
+{"t_ms":48556,"t_us":48556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":46,"note":"ack 02","re":45}
+{"t_ms":50034,"t_us":50034100,"ch":"panel","dir":"tx","hex":"0d2400001753000000000000710a","baud":38400,"n":47,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":50037,"t_us":50037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":7}
+{"t_ms":50058,"t_us":50058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":48,"note":"access denied: wrong download code","oracle_only":true,"re":47,"wants_ack":true}
+{"t_ms":50534,"t_us":50534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":48,"baud":38400,"n":49,"note":"ack 02","oracle_only":true}
+{"t_ms":51034,"t_us":51034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":51034,"t_us":51034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":51034,"t_us":51034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":56034,"t_us":56034100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":56034,"t_us":56034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":50,"note":"exit","w":"T10"}
+{"t_ms":56034,"t_us":56034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":56056,"t_us":56056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":51,"note":"ack 02","re":50}
+{"t_ms":57534,"t_us":57534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":52,"note":"stop","w":"T5"}
+{"t_ms":57556,"t_us":57556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":53,"note":"ack 02","re":52}
+{"t_ms":59034,"t_us":59034100,"ch":"panel","dir":"tx","hex":"0d2400006a370000000000003a0a","baud":38400,"n":54,"note":"download login","oracle_only":true,"origin":"internal"}
+{"t_ms":59037,"t_us":59037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":8}
+{"t_ms":59058,"t_us":59058780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":55,"note":"access denied: wrong download code","oracle_only":true,"re":54,"wants_ack":true}
+{"t_ms":59534,"t_us":59534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":55,"baud":38400,"n":56,"note":"ack 02","oracle_only":true}
+{"t_ms":60034,"t_us":60034100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":60034,"t_us":60034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":60034,"t_us":60034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":62000,"t_us":62000000,"ch":"note","k":"end","dropped_by_panel":1,"fatal":0,"first_violations":"min_gap: e1 came 30.2 ms after the previous frame | ack_missing: a5 A5 04 status | login_repeat_denied: a refused login was tried again with another code | login_repeat_denied: a refused login was tried again with another code | login_repeat_denied: a refused login was tried again with another code | login_repeat_denied: a refused login was tried again with another code | login_repeat_denied: a refused login was tried again with another code | login_repeat_denied: a refused login was tried again with another code","frames":56,"milestones":0,"missed":"","problems":"","seq_states":"InitialisePanel LookForPowerlinkBridge Reset WaitingForPanelDetails","sessions":0,"sub_ns_sleeps":0,"unexpected_violations":"","unsatisfied":"B0 42 read of the download code: not answered","violation_count":8,"violations":"ack_missing login_repeat_denied min_gap"}
+{"t_ms":62000,"t_us":62000000,"ch":"note","k":"script","text":"host: stop the master"}
+{"t_ms":62000,"t_us":62000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"close"}
+{"t_ms":62000,"t_us":62000000,"ch":"state","k":"master","by":"script","ha_state":"unavailable","master":"down","mode":"NONE"}

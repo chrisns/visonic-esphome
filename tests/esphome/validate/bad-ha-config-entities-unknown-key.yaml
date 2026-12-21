@@ -1,0 +1,11 @@
+# EXPECT: is not one of the curated keys
+# RULE: SCHEMA
+# ha-surface.md 2.3: this version builds the curated entities only.
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    enabled: true
+    allow_write: false
+    allow_enrol: false
+    entities: [EE_USER_CODE_1]

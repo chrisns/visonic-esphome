@@ -1,0 +1,197 @@
+# Shared package: everything a Visonic PowerMaster PowerLink build needs, whatever the
+# panel model. A panel file (examples/panels/*.yaml or examples/visonic-powermaster.yaml)
+# pulls this in with `packages:` and sets the substitutions below.
+#
+# Secrets: every `!secret` name used here must be in a secrets.yaml beside the YAML you
+# compile (ESPHome looks there when this folder has none). Copy examples/secrets.example.yaml
+# to secrets.yaml and fill it in. Never commit secrets.yaml.
+#
+# The component refuses some settings on purpose (docs/design/yaml-schema.md lists every
+# rule): codes written in the YAML instead of `!secret`, an API without a key, a Wi-Fi or
+# API reboot timeout that could restart the alarm master, a fallback access point, a
+# captive portal or web server, log levels above DEBUG, and a panel UART on the log pins.
+
+substitutions:
+  # The ESPHome node name: lower case, digits and hyphens. Shown in Home Assistant.
+  name: visonic
+  friendly_name: Visonic
+  # Where the component comes from. Pin a release tag (github://chrisns/visonic-esphome@v1.0.0)
+  # for a build that does not change under you. `make examples` points this at the checkout.
+  visonic_source: github://chrisns/visonic-esphome@main
+  # The ESP32 pins wired to the panel's serial (PowerLink) connector. The README links the
+  # wiring diagrams. These are UART2's default pins swapped (UART2 defaults to RX GPIO16 and
+  # TX GPIO17; the ESP32 can route any UART to them). Fine on a WROOM-32 board; on an
+  # ESP32-WROVER module GPIO16 and GPIO17 drive the PSRAM, so pick two other free pins there.
+  # Never GPIO1 or GPIO3 (the boot log).
+  panel_rx_pin: GPIO17
+  panel_tx_pin: GPIO16
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+# A classic ESP32 with 4 MB of flash (esp32dev, WROOM-32). RAM is the tight resource:
+# leave out components you do not need.
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: ${visonic_source}
+    components: [visonic, visonic_core]
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Power saving adds latency to every panel round trip.
+  power_save_mode: none
+  # Must be written out. 0s: a Wi-Fi outage never reboots the alarm master. The panel
+  # link keeps running without Wi-Fi.
+  reboot_timeout: 0s
+
+# INFO is enough day to day. DEBUG is the highest level the component allows.
+logger:
+  level: INFO
+
+api:
+  # Home Assistant being away must never reboot the alarm master.
+  reboot_timeout: 0s
+  # Required: an API without a key would let anyone on the network command the alarm.
+  # Generate one with `openssl rand -base64 32`.
+  encryption:
+    key: !secret api_encryption_key
+  # The component's actions and the events it fires need both of these.
+  custom_services: true
+  homeassistant_services: true
+
+# Updates over the network, encrypted with the API key. The component refuses an OTA
+# without `encryption:`: the firmware image carries the alarm codes.
+ota:
+  - platform: esphome
+    encryption:
+
+mdns:
+
+uart:
+  id: panel_uart
+  rx_pin: ${panel_rx_pin}
+  tx_pin: ${panel_tx_pin}
+  # Every start begins at 9600. The firmware moves the panel to 38400 itself.
+  baud_rate: 9600
+  rx_buffer_size: 2048
+  tx_buffer_size: 512
+
+visonic:
+  uart_id: panel_uart
+  # master: this ESP32 is the panel's PowerLink module (the default).
+  # observer: listen only; the transmit code is compiled out.
+  mode: master
+  # Take the PowerLink line and run the master. Off, the build only runs its self-checks.
+  run_master: true
+  panel:
+    # The installer's download code (4 hex digits) and one of the panel's user codes
+    # (4 digits). Both are build secrets: they must come from secrets.yaml.
+    download_code: !secret visonic_download_code
+    user_code: !secret visonic_user_code
+    # maps: the settings maps baked into the build, one per panel software revision. Not
+    # set here: each panel file sets it for its model (packages join lists, so a list here
+    # would be added to the panel file's). The firmware logs the map name it wants at start.
+    # full: labels and option names in Home Assistant. lean: numbers only, less flash.
+    map_variant: full
+    # auto: try the last working baud first. 9600: never send the baud change.
+    baud: auto
+  # How long the firmware waits at boot before it takes the line (default 20s and 90s).
+  boot:
+    hold: 20s
+    hold_zone_list: 90s
+  zones:
+    # How many zone slots to build entities for (1 to 64). Each costs RAM: match your panel.
+    slots: 36
+    # The entities each zone gets: state, trigger, battery_low, trouble, tamper. The bypass
+    # switch is not listed here: home_assistant: allow_bypass: true adds it to every zone.
+    entities: [state, trigger, battery_low, trouble]
+    # The default device class of a zone's state sensor, and per zone overrides.
+    device_class: window
+    # Group each zone's entities under its own Home Assistant device. The component declares
+    # the devices (visonic_zone_NN_device): no esphome: devices: list is needed.
+    sub_devices: false
+    overrides:
+      1: {device_class: door}
+  home_assistant:
+    # What Home Assistant may ask the panel to do. Every flag defaults to false.
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: false
+    allow_panic: false
+    allow_siren: false
+    allow_capture_request: true
+    # Arm without the exit delay when Home Assistant arms.
+    arm_home_instant: false
+    arm_away_instant: false
+  # The Visonic PowerManage cloud uplink (the role of the PL3.1 module). Off by default.
+  # To turn it on you need the cloud host and ports your installer or app uses, and the
+  # panel id: see https://chrisns.github.io/visonic-esphome/cloud.html
+  cloud:
+    enabled: false
+    # host: your-powermanage-host.example
+    # port: 5001
+    # https_port: 8443
+    # tls_verify: ca
+    # ca_certificate: |
+    #   -----BEGIN CERTIFICATE-----
+    #   ...
+    allow_arm: false
+    allow_mute: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+  # Panel configuration: read settings over the download protocol (installer mode).
+  config:
+    enabled: true
+    # Write settings, and enrol or remove devices. Off unless you need them.
+    allow_write: false
+    allow_enrol: false
+  # PIR camera captures (Visonic Next CAM PG2 and similar).
+  captures:
+    # 2 to 8 (0 is refused in this version). Each slot costs slot_size bytes of RAM.
+    slots: 2
+    slot_size: 16384
+    # A small HTTP endpoint on the LAN that serves the last captures to Home Assistant,
+    # to requests that carry the token in an X-Capture-Token header. Off by default.
+    endpoint:
+      enabled: false
+      port: 8080
+      # Read even while the endpoint is off, so secrets.yaml needs a value either way.
+      token: !secret visonic_capture_token
+
+# Stock diagnostics, useful when something goes wrong. Remove what you do not want.
+debug:
+  update_interval: 60s
+
+button:
+  - platform: restart
+    name: Restart
+
+sensor:
+  - platform: uptime
+    name: Uptime
+  - platform: wifi_signal
+    name: Wi-Fi signal
+  - platform: debug
+    free:
+      name: Heap free
+    min_free:
+      name: Heap low water
+    block:
+      name: Heap largest block
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Reset reason
+  - platform: wifi_info
+    ip_address:
+      name: IP address

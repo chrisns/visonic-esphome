@@ -1,0 +1,9 @@
+# EXPECT: advanced.ack_policy: only spaced is built
+# RULE: SCHEMA
+# set_ack_policy has no caller: any other value is refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  advanced:
+    bench: true
+    ack_policy: prompt

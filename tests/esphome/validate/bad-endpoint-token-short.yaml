@@ -1,0 +1,10 @@
+# EXPECT: captures.endpoint.token must be 16 to 64 printable ASCII characters
+# RULE: CHECK-g
+# Sixteen characters is the floor.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    endpoint:
+      enabled: true
+      <<: !include ../build/secrets/vcore_token_short.yaml

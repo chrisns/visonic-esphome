@@ -1,0 +1,9 @@
+# EXPECT: stream_server uses uart .panel_uart.
+# RULE: R5
+# The shape of today's bridge: one UART, and a stream_server that does not name it.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !remove other_uart
+stream_server:
+  - port: 6638

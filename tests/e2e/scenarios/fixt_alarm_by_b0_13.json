@@ -1,0 +1,15 @@
+{
+  "kind": "boot",
+  "about": "Test review F3, MO-35: armed away, an intruder alarm that the panel reports only by the B0 13 triggered-zone bitmap, then the disarm. The mock panel in its firmware profile judges every acknowledgement (unsolicited_ack: violation).",
+  "panel": {"set": {"alarm_report": "b0_13"}},
+  "steps": [
+    {"after_log": "master test: arm away answered SUCCESS", "timeout_s": 120, "panel": "alarm intruder"}
+  ],
+  "wait_for": "master test: PASS",
+  "timeout_s": 180,
+  "firmware": {
+    "env": {"VCORE_MASTER_TEST": "arm_cycle"},
+    "first_boot": "vcore-host-master"
+  },
+  "cloud": {"profile": "no_cloud"}
+}

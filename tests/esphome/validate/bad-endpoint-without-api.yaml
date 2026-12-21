@@ -1,0 +1,17 @@
+# EXPECT: captures.endpoint.enabled needs api
+# RULE: SCHEMA
+# The endpoint is built with the Home Assistant surface, and that needs `api:`. Without it
+# no listener exists while the boot summary says endpoint=on.
+packages:
+  base: !include base.yaml
+api: !remove
+ota:
+  - id: !extend ota_main
+    encryption:
+      key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="
+visonic:
+  captures:
+    endpoint:
+      enabled: true
+      port: 8080
+      <<: !include ../build/secrets/vcore_capture_token.yaml

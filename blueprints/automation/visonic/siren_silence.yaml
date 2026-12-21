@@ -1,0 +1,104 @@
+blueprint:
+  name: "Visonic: silence the siren from a notification"
+  description: >-
+    When the siren sounds, sends a push with a "Silence siren" button. Pressing it asks the
+    panel to mute the siren through the firmware's `panel_command` action (command `mute`).
+    The alarm stays in alarm: disarm it to end the alarm.
+
+    Needs `home_assistant: allow_mute: true` in the firmware's YAML. Without it, and with
+    neither `allow_panic` nor `allow_siren` on, the firmware does not register
+    `panel_command` at all, so the button's run fails with an unknown action in the
+    automation's trace. With one of those on, the firmware refuses `mute` and fires
+    `esphome.visonic_command_failed`.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/siren_silence.yaml
+  input:
+    alarm_panel:
+      name: Alarm panel
+      description: >-
+        The firmware's alarm panel entity. Only events from its board count: another ESPHome
+        node that fires the same event names is ignored.
+      selector:
+        entity:
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+    node_name:
+      name: ESPHome node name
+      description: >-
+        The node's name as its actions are named, with "-" written as "_". For actions
+        named `esphome.visonic_panel_command`, enter `visonic`.
+      default: visonic
+      selector:
+        text: {}
+    notify_device:
+      name: Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    wait_minutes:
+      name: How long the button works
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+
+mode: single
+
+triggers:
+  - trigger: event
+    event_type: esphome.visonic_alarm_event
+    event_data:
+      type: siren_on
+
+variables:
+  alarm_panel: !input alarm_panel
+  # The board's device id; every esphome.* event carries the id of the node that fired it.
+  alarm_device: "{{ device_id(alarm_panel) or '' }}"
+  node: !input node_name
+  notify_device: !input notify_device
+  wait_minutes: !input wait_minutes
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+
+conditions:
+  - condition: template
+    value_template: "{{ alarm_device != '' and trigger.event.data.get('device_id') == alarm_device }}"
+
+actions:
+  - variables:
+      action_id: "VISONIC_SILENCE_{{ now().timestamp() | int }}"
+  - action: "{{ notify_service }}"
+    data:
+      title: Siren sounding
+      message: >-
+        {{ trigger.event.data.get('cause') or 'The alarm siren is on' }}. Tap to silence the siren.
+      data:
+        tag: visonic-siren
+        group: visonic-alarm
+        actions:
+          - action: "{{ action_id }}"
+            title: Silence siren
+            destructive: true
+  - wait_for_trigger:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: "{{ action_id }}"
+      - trigger: event
+        event_type: esphome.visonic_alarm_event
+        event_data:
+          type: siren_off
+          device_id: "{{ alarm_device }}"
+    timeout:
+      minutes: "{{ wait_minutes | int }}"
+    continue_on_timeout: false
+  - if: "{{ wait.trigger is not none and wait.trigger.event.event_type == 'mobile_app_notification_action' }}"
+    then:
+      - action: "esphome.{{ node | slugify }}_panel_command"
+        data:
+          command: mute

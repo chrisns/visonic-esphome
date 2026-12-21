@@ -1,0 +1,9 @@
+# EXPECT-OK
+# RULE: CHECK-l
+# With bench: true the block is accepted, and the build prints what it sets.
+packages:
+  base: !include base.yaml
+visonic:
+  advanced:
+    bench: true
+    image_ack: two_step

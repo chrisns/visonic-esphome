@@ -1,0 +1,8 @@
+# EXPECT: inline_wait|25
+# RULE: SCHEMA
+# yaml-schema.md 3.8: must stay under the API's 30 s.
+packages:
+  base: !include base.yaml
+visonic:
+  actions:
+    inline_wait: 28s

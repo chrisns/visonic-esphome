@@ -1,0 +1,7 @@
+# EXPECT: config.entities needs config.enabled
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    entities: [EE_SQUAWK_OPTION]

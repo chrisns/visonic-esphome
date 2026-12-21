@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 660" width="640" height="660" role="img" aria-labelledby="wo-title wo-desc" font-family="'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="wo-title">Wiring an ESP32 to the panel's serial connector</title>
+  <desc id="wo-desc">Three wires join the ESP32 board to the alarm panel's serial connector. ESP32 GPIO16, the UART TX pin, goes to the panel's RX pin. The panel's TX pin goes to ESP32 GPIO17, the UART RX pin. GND goes to GND. The two data wires cross over. A fourth wire takes power from the panel's 3.75 V supply pin to the ESP32's 3V3 pin through a Schottky diode, with the diode's band towards the ESP32, so the board sees about 3.4 V and stays up on the panel's battery. Never wire 3.75 V straight to 3V3. Alternatively leave the fourth wire off and power the ESP32 from USB.</desc>
+  <!-- Colours are @chrisns/design tokens as hex (an SVG in an img tag cannot read CSS variables):
+       ink #14110F, ink-2 #2A2622, ink-3 #5C544C, paper-2 #EBE4D8, paper-3 #DDD3C2, bone #FBF8F2,
+       pink #E5197F, pink-deep #B30E61, info #1E4FA8. -->
+  <defs>
+    <marker id="wo-arrow-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E5197F"/></marker>
+    <marker id="wo-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E4FA8"/></marker>
+  </defs>
+  <rect width="640" height="660" fill="#FBF8F2"/>
+
+  <!-- ESP32 board -->
+  <rect x="16" y="16" width="224" height="376" rx="4" fill="#EBE4D8" stroke="#14110F" stroke-width="2"/>
+  <text x="32" y="50" font-size="24" font-weight="700" fill="#14110F">ESP32 board</text>
+  <text x="32" y="76" font-size="18" fill="#5C544C">WROOM-32</text>
+
+  <!-- Panel connector -->
+  <rect x="400" y="16" width="224" height="376" rx="4" fill="#EBE4D8" stroke="#14110F" stroke-width="2"/>
+  <text x="608" y="50" font-size="24" font-weight="700" fill="#14110F" text-anchor="end">Alarm panel</text>
+  <text x="608" y="76" font-size="18" fill="#5C544C" text-anchor="end">serial connector</text>
+
+  <!-- ESP pins (pads on the right edge) -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#14110F">
+    <text x="220" y="138" font-size="20" font-weight="700" text-anchor="end">GPIO16</text>
+    <text x="220" y="160" font-size="18" text-anchor="end" fill="#5C544C">UART TX</text>
+    <text x="220" y="218" font-size="20" font-weight="700" text-anchor="end">GPIO17</text>
+    <text x="220" y="240" font-size="18" text-anchor="end" fill="#5C544C">UART RX</text>
+    <text x="220" y="294" font-size="20" font-weight="700" text-anchor="end">GND</text>
+    <text x="220" y="358" font-size="20" font-weight="700" text-anchor="end">3V3</text>
+  </g>
+  <g fill="#FBF8F2" stroke="#14110F" stroke-width="2">
+    <rect x="232" y="138" width="16" height="16"/>
+    <rect x="232" y="218" width="16" height="16"/>
+    <rect x="232" y="280" width="16" height="16"/>
+    <rect x="232" y="344" width="16" height="16"/>
+  </g>
+
+  <!-- Panel pins (pads on the left edge) -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#14110F">
+    <text x="420" y="138" font-size="20" font-weight="700">TX</text>
+    <text x="420" y="160" font-size="18" fill="#5C544C">data out</text>
+    <text x="420" y="218" font-size="20" font-weight="700">RX</text>
+    <text x="420" y="240" font-size="18" fill="#5C544C">data in</text>
+    <text x="420" y="294" font-size="20" font-weight="700">GND</text>
+    <text x="420" y="358" font-size="20" font-weight="700">3.75 V</text>
+    <text x="420" y="380" font-size="18" fill="#5C544C">supply</text>
+  </g>
+  <g fill="#FBF8F2" stroke="#14110F" stroke-width="2">
+    <rect x="392" y="138" width="16" height="16"/>
+    <rect x="392" y="218" width="16" height="16"/>
+    <rect x="392" y="280" width="16" height="16"/>
+    <rect x="392" y="344" width="16" height="16"/>
+  </g>
+
+  <!-- Wires: data crosses over -->
+  <path d="M248 146 C320 146 320 226 388 226" fill="none" stroke="#E5197F" stroke-width="5" stroke-linecap="round" marker-end="url(#wo-arrow-pink)"/>
+  <path d="M392 146 C320 146 320 226 252 226" fill="none" stroke="#1E4FA8" stroke-width="5" stroke-linecap="round" marker-end="url(#wo-arrow-blue)"/>
+  <path d="M248 288 H392" fill="none" stroke="#14110F" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="102" font-size="18" font-weight="600" text-anchor="middle" fill="#14110F">TX and RX</text>
+  <text x="320" y="122" font-size="18" font-weight="600" text-anchor="middle" fill="#14110F">cross over</text>
+  <text x="320" y="278" font-size="18" text-anchor="middle" fill="#5C544C">ground</text>
+
+  <!-- Power: panel 3.75 V to ESP 3V3 through a Schottky diode, band towards the ESP32 -->
+  <path d="M248 352 H306 M334 352 H392" fill="none" stroke="#B30E61" stroke-width="5" stroke-linecap="round"/>
+  <path d="M334 338 L334 366 L308 352 Z" fill="#B30E61"/>
+  <path d="M306 336 V368" stroke="#B30E61" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="326" font-size="18" text-anchor="middle" fill="#B30E61">diode</text>
+  <text x="320" y="392" font-size="16" text-anchor="middle" fill="#5C544C">1N5817 or SS14</text>
+
+  <!-- ESP USB port and supply -->
+  <rect x="88" y="380" width="80" height="24" rx="3" fill="#FBF8F2" stroke="#14110F" stroke-width="2"/>
+  <text x="128" y="398" font-size="18" font-weight="700" text-anchor="middle" fill="#14110F" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">USB</text>
+  <path d="M128 404 V448" stroke="#14110F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="16" y="448" width="224" height="72" rx="4" fill="#FBF8F2" stroke="#14110F" stroke-width="2"/>
+  <text x="128" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#14110F">USB 5 V supply</text>
+  <text x="128" y="503" font-size="18" text-anchor="middle" fill="#5C544C">instead of the diode</text>
+
+  <g font-size="18" fill="#14110F">
+    <text x="272" y="466"><tspan font-weight="700">Four wires:</tspan> TX, RX, GND,</text>
+    <text x="272" y="492">and 3.75 V through the diode.</text>
+    <text x="272" y="516">Or three wires and USB power.</text>
+  </g>
+
+  <!-- Warning banner -->
+  <rect x="16" y="548" width="608" height="96" rx="4" fill="#FBF8F2" stroke="#B30E61" stroke-width="3"/>
+  <rect x="16" y="548" width="10" height="96" fill="#B30E61"/>
+  <circle cx="64" cy="596" r="20" fill="#B30E61"/>
+  <text x="64" y="604" font-size="24" font-weight="800" text-anchor="middle" fill="#FBF8F2">!</text>
+  <text x="100" y="584" font-size="20" font-weight="800" fill="#B30E61">Never wire 3.75 V straight to 3V3.</text>
+  <text x="100" y="608" font-size="18" fill="#14110F">It is above the ESP32's 3.6 V limit and can</text>
+  <text x="100" y="632" font-size="18" fill="#14110F">overheat the board. Fit the diode, band to the ESP32.</text>
+</svg>

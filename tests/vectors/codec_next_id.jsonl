@@ -1,0 +1,9 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "codec_next_id", "reflects": "pl31.codec.next_msg_id", "count": 8, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "codec-06-0001", "fn": "codec_next_id", "src": "designed", "msg_id": 0, "x_next": 1}
+{"id": "codec-06-0002", "fn": "codec_next_id", "src": "designed", "msg_id": 10000, "x_next": 1}
+{"id": "codec-06-0003", "fn": "codec_next_id", "src": "tests", "msg_id": 1, "x_next": 2}
+{"id": "codec-06-0004", "fn": "codec_next_id", "src": "designed", "msg_id": 2, "x_next": 3}
+{"id": "codec-06-0005", "fn": "codec_next_id", "src": "designed", "msg_id": 4999, "x_next": 5000}
+{"id": "codec-06-0006", "fn": "codec_next_id", "src": "designed", "msg_id": 5000, "x_next": 5001}
+{"id": "codec-06-0007", "fn": "codec_next_id", "src": "designed", "msg_id": 9998, "x_next": 9999}
+{"id": "codec-06-0008", "fn": "codec_next_id", "src": "tests", "msg_id": 9999, "x_next": 1}

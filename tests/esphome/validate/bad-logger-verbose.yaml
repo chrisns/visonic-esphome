@@ -1,0 +1,7 @@
+# EXPECT: logger level is VERBOSE
+# RULE: R3
+# Above DEBUG, ESPHome components print raw traffic.
+packages:
+  base: !include base.yaml
+logger:
+  level: VERBOSE

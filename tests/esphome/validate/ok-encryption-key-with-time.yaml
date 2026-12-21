@@ -1,0 +1,11 @@
+# EXPECT-OK
+# RULE: R17
+# With a clock the key is accepted.
+packages:
+  base: !include base.yaml
+time:
+  - platform: sntp
+    servers: [192.0.2.123]
+visonic:
+  cloud:
+    <<: !include ../build/secrets/vcore_encryption_key.yaml

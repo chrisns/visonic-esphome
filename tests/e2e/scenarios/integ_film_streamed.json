@@ -1,0 +1,30 @@
+{
+  "kind": "boot",
+  "about": "Integration: as integ_strict, under the film_streamed profile. The cloud arms and disarms, then asks zone 4 (the mock panel's camera) for a capture; each file is posted as it completes with the declared count and offered to Home Assistant on the capture shelf; Home Assistant arms and disarms through the panel model. Zero violations on both mocks. The firmware profile's resend regime (every file sent three times, acknowledged or not) is kept, with its 37 s interval cut to 4 s so that an eleven file capture fits the run.",
+  "wait_for": "integration test: PASS",
+  "timeout_s": 500,
+  "firmware": {
+    "env": {
+      "VCORE_INTEG_TEST": "1"
+    },
+    "first_boot": "vcore-host-integ"
+  },
+  "cloud": {
+    "profile": "film_streamed",
+    "args": [
+      "--script",
+      "status,arm,disarm,capture",
+      "--expect",
+      "arm=answer",
+      "--capture-zone",
+      "4",
+      "--until-met",
+      "400"
+    ]
+  },
+  "panel": {
+    "set": {
+      "image_resend_after_s": 4
+    }
+  }
+}

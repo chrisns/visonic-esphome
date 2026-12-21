@@ -1,0 +1,18 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# The placeholder options, written out the way docs/design/yaml-schema.md names them.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: [pmax_8_63]
+  zones:
+    slots: 30
+  captures:
+    slots: 2
+    slot_size: 16384
+  home_assistant:
+    allow_arm: true
+    allow_disarm: false
+  cloud:
+    allow_download: true

@@ -1,0 +1,9 @@
+# EXPECT: captive_portal must not be in this build|wifi must not have .ap:.
+# RULE: R10
+# A captive portal, and the access point it needs, on an alarm.
+packages:
+  base: !include base.yaml
+wifi:
+  ap:
+    ssid: "dummy-ap"
+captive_portal:

@@ -1,0 +1,78 @@
+# EXPECT: one .visonic:. block only
+# RULE: R16
+# One panel line, so one block. A list of two is refused.
+esphome:
+  name: vcore-validate-two
+  friendly_name: Vcore validate
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+  - source:
+      type: local
+      path: stub_components
+    components: [stream_server]
+
+wifi:
+  ssid: "dummy-ssid"
+  password: "dummy-password"
+  reboot_timeout: 0s
+
+logger:
+  level: DEBUG
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="
+  custom_services: true
+  homeassistant_services: true
+
+ota:
+  - platform: esphome
+    id: ota_main
+    password: "dummy-ota"
+
+uart:
+  - id: panel_uart
+    rx_pin: GPIO17
+    tx_pin: GPIO16
+    baud_rate: 9600
+    rx_buffer_size: 2048
+    tx_buffer_size: 512
+  - id: other_uart
+    rx_pin: GPIO25
+    tx_pin: GPIO26
+    baud_rate: 9600
+
+visonic:
+  - uart_id: panel_uart
+    panel:
+      download_code: "5678"
+      user_code: "1234"
+    home_assistant:
+      allow_arm: false
+      allow_disarm: false
+      allow_bypass: false
+      allow_mute: false
+      allow_panic: false
+      allow_siren: false
+      allow_capture_request: false
+  - uart_id: other_uart
+    panel:
+      download_code: "5678"
+      user_code: "1234"
+    home_assistant:
+      allow_arm: false
+      allow_disarm: false
+      allow_bypass: false
+      allow_mute: false
+      allow_panic: false
+      allow_siren: false
+      allow_capture_request: false

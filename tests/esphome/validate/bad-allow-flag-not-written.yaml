@@ -1,0 +1,8 @@
+# EXPECT: home_assistant.allow_siren is not written in the YAML
+# RULE: R20
+# On a device build every allow flag is a choice somebody made. A default nobody wrote is not one.
+packages:
+  base: !include base.yaml
+visonic:
+  home_assistant:
+    allow_siren: !remove

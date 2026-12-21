@@ -1,0 +1,8 @@
+# EXPECT: must be 8 data bits, no parity, 1 stop bit
+# RULE: R13
+# The panel's serial format is 8N1.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    stop_bits: 2

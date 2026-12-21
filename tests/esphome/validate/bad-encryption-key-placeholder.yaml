@@ -1,0 +1,11 @@
+# EXPECT: cloud.encryption_key is the placeholder from examples/secrets.example.yaml
+# RULE: CODES
+# An all-zero key is the example file's placeholder, and no key at all to anyone who reads it.
+packages:
+  base: !include base.yaml
+time:
+  - platform: sntp
+    servers: [192.0.2.123]
+visonic:
+  cloud:
+    <<: !include ../build/secrets/vcore_encryption_key_zero.yaml

@@ -1,0 +1,36 @@
+# PowerMaster-30: one build of the Visonic PowerMaster PowerLink firmware.
+# The model this project runs on live, every day.
+#
+# Compile:   esphome compile examples/panels/powermaster-30.yaml
+# Secrets:   copy examples/secrets.example.yaml to examples/panels/secrets.yaml first.
+# All the shared settings are in ../common/visonic-base.yaml; override any of them below.
+
+substitutions:
+  name: visonic-pm30
+  friendly_name: Visonic PowerMaster-30
+
+packages:
+  visonic: !include ../common/visonic-base.yaml
+
+visonic:
+  panel:
+    # The panel model. It stands in for the panel's own type until the panel reports it,
+    # and sets the zone count the firmware expects.
+    type: powermaster_30
+    # Every settings map this repository has for the PowerMaster-30 family (pmax_8_*),
+    # one per panel software revision. The maps are read-only data: they cost flash, not
+    # RAM, and the firmware picks the one that matches the panel. Keep the whole list unless
+    # you need the flash.
+    maps: [
+        pmax_8_2, pmax_8_3, pmax_8_6, pmax_8_8, pmax_8_15, pmax_8_16, pmax_8_18, pmax_8_19,
+        pmax_8_20, pmax_8_21, pmax_8_30, pmax_8_31, pmax_8_32, pmax_8_33, pmax_8_35,
+        pmax_8_36, pmax_8_45, pmax_8_46, pmax_8_47, pmax_8_48, pmax_8_49, pmax_8_51,
+        pmax_8_52, pmax_8_53, pmax_8_54, pmax_8_56, pmax_8_57, pmax_8_58, pmax_8_59,
+        pmax_8_60, pmax_8_62, pmax_8_63, pmax_8_64, pmax_8_66, pmax_8_67, pmax_8_68,
+        pmax_8_71, pmax_8_72, pmax_8_73, pmax_8_80, pmax_8_81, pmax_8_85, pmax_8_86,
+        pmax_8_87, pmax_8_90, pmax_8_92, pmax_8_100, pmax_8_101, pmax_8_105, pmax_8_115,
+        pmax_8_116, pmax_8_117, pmax_8_125, pmax_8_126, pmax_8_127, pmax_8_136, pmax_8_140,
+        pmax_8_141, pmax_8_142, pmax_8_143, pmax_8_144, pmax_8_145, pmax_8_146, pmax_8_147,
+        pmax_8_150, pmax_8_151, pmax_8_152, pmax_8_153, pmax_8_158, pmax_8_159, pmax_8_163,
+        pmax_8_170, pmax_8_171, pmax_8_173, pmax_8_174, pmax_8_175
+    ]

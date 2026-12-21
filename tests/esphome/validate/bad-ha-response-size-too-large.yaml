@@ -1,0 +1,8 @@
+# EXPECT: 16380
+# RULE: SCHEMA
+# yaml-schema.md 3.8: at most a quarter of the 65,521 bytes the API carries.
+packages:
+  base: !include base.yaml
+visonic:
+  actions:
+    response_size: 20000

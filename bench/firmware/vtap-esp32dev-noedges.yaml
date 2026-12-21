@@ -1,0 +1,14 @@
+# vtap, FALLBACK capture build for a classic ESP32 dev board: UART path only.
+#
+# Use this only if the loopback test shows that edge capture does not work on your board and
+# the normal build cannot be used. Without edges the tap follows a rate switch late (the first
+# two bursts after a switch are lost as frames) and time stamps come from the UART interrupt
+# only. See bench/README.md section 10.
+packages:
+  base: !include vtap-esp32dev.yaml
+
+esphome:
+  name: vtap-esp32dev-noedges
+
+vtap:
+  edge_capture: false

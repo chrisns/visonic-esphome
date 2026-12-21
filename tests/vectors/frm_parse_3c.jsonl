@@ -1,0 +1,79 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "frm_parse_3c", "reflects": "panel_config.frames.parse_3c", "count": 78, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "frm-17-0001", "fn": "frm_parse_3c", "src": "designed", "frame": "0d0243ba0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0002", "fn": "frm_parse_3c", "src": "designed", "frame": "0d0243bb0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0003", "fn": "frm_parse_3c", "src": "designed", "frame": "0d02fd0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0004", "fn": "frm_parse_3c", "src": "designed", "frame": "0d06f90a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0005", "fn": "frm_parse_3c", "src": "designed", "frame": "0d08f70a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0006", "fn": "frm_parse_3c", "src": "designed", "frame": "0d09f60a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0007", "fn": "frm_parse_3c", "src": "designed", "frame": "0d0bf40a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0008", "fn": "frm_parse_3c", "src": "designed", "frame": "0d0ff00a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0009", "fn": "frm_parse_3c", "src": "designed", "frame": "0d24000056780000000000000d0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0010", "fn": "frm_parse_3c", "src": "designed", "frame": "0d2500000000000000000000da0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0011", "fn": "frm_parse_3c", "src": "designed", "frame": "0d3c", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0012", "fn": "frm_parse_3c", "src": "designed", "frame": "0d3cfd0a00003f080100000073", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0013", "fn": "frm_parse_3c", "src": "tests", "frame": "0d3cfd0a00003f0801000000730a", "x_ok": true, "x_panel_type": 8, "x_revision": 63}
+{"id": "frm-17-0014", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0d3d000404fe4ba0735c0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0015", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0d3e00041000b00000000000fc0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0016", "fn": "frm_parse_3c", "src": "designed", "frame": "0d3f00041067", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0017", "fn": "frm_parse_3c", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbe", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0018", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0019", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0d3f440a0a0a0d0a0d0a0d0a0d0a0df40a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0020", "fn": "frm_parse_3c", "src": "designed", "frame": "0da10000001234070000000043cd0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0021", "fn": "frm_parse_3c", "src": "designed", "frame": "0da10000051234070000000043c80a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0022", "fn": "frm_parse_3c", "src": "designed", "frame": "0da20000080000000000000043120a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0023", "fn": "frm_parse_3c", "src": "designed", "frame": "0da200003f0000000000000043da0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0024", "fn": "frm_parse_3c", "src": "designed", "frame": "0da50002050000000000000043100a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0025", "fn": "frm_parse_3c", "src": "designed", "frame": "0da5000400210a0d0000000043da0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0026", "fn": "frm_parse_3c", "src": "designed", "frame": "0da5000400210a0d0000000043db0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0027", "fn": "frm_parse_3c", "src": "designed", "frame": "0da7ff03015500000000000043bb0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0028", "fn": "frm_parse_3c", "src": "designed", "frame": "0da7ff03015500000000000043bc0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0029", "fn": "frm_parse_3c", "src": "designed", "frame": "0dab03001e00312e3000000043600a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0030", "fn": "frm_parse_3c", "src": "designed", "frame": "0dab0a00005678000000000043380a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0031", "fn": "frm_parse_3c", "src": "designed", "frame": "0dab0e00171e00000301050043c40a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0032", "fn": "frm_parse_3c", "src": "designed", "frame": "0dad0a00000000000000000043050a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0033", "fn": "frm_parse_3c", "src": "designed", "frame": "0dad0b0501ffff000000000043fd0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0034", "fn": "frm_parse_3c", "src": "designed", "frame": "0dad0d0b000000000000000043f60a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0035", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0002510567801ff08ff0931323334353637040043840a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0036", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0037", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c052d0004000243a10a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0038", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c05360004000343970a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0039", "fn": "frm_parse_3c", "src": "designed", "frame": "0db001170806ff080003243542433f0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0040", "fn": "frm_parse_3c", "src": "designed", "frame": "0db00124010543e00a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0041", "fn": "frm_parse_3c", "src": "designed", "frame": "0db00135010043d40a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0042", "fn": "frm_parse_3c", "src": "designed", "frame": "0db001350702ff08ff026b0043570a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0043", "fn": "frm_parse_3c", "src": "designed", "frame": "0db001420b02ff080c062d0000000f0043650a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0044", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0023509ff08ff046b00040122432d0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0045", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0024215ff080c102d0040000800000004000000020001022343ec0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0046", "fn": "frm_parse_3c", "src": "designed", "frame": "0db00306020d0043f30a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0047", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0031707ff08000224352043670a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0048", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db003240bff08ff060102030405062443920a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0049", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db003350043d30a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0050", "fn": "frm_parse_3c", "src": "designed", "frame": "0db00335020000", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0051", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0033506ff08ff016b2043390a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0052", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0033506ff08ff096b0043510a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0053", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0033507ff08ff026b002043370a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0054", "fn": "frm_parse_3c", "src": "designed", "frame": "0db0033509ff08ff042d01040121436a0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0055", "fn": "frm_parse_3c", "src": "designed", "frame": "0db0033509ff08ff045800041e2143230a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0056", "fn": "frm_parse_3c", "src": "designed", "frame": "0db0033509ff08ff046b00041e", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0057", "fn": "frm_parse_3c", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0058", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff05080001123421434c0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0059", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff0554000156782143770a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0061", "fn": "frm_parse_3c", "src": "designed", "frame": "0db0033511ff08ff046b000401ff08ff04580004022243b90a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0062", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0033571ff08ff0460000401ff08ff0461000402ff08ff0462000403ff08ff0463000404ff08ff0464000405ff08ff0465000406ff08ff0466000407ff08ff0467000408ff08ff0468000409ff08ff046900040aff08ff046a00040bff08ff046b00040cff08ff046c00040dff08ff046d00040e2243550a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0063", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034206ff080c012d20435e0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0064", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034212ff080c0d000000000000000000000000002043730a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0065", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034213ff080c0e2d004000080000000400000000002343f40a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0066", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034214ff080c0f2d00400008000000040009000100012343e70a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0067", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000000020001022343eb0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0068", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000a00020001022343e10a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0069", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102e0040000800000004000000020001022343ea0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0070", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c10360040000800000004000000020001022343e20a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0071", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0034219ff080c142d004000080000000400040006000102030405062343c90a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0072", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0035807ff08ff02010220437c0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0073", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0042509567801ff080302040043f80a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0074", "fn": "frm_parse_3c", "src": "designed", "frame": "0df401000000e4c00a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0075", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0df40300001500052101000000002c0102f704050700000102030100000a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0076", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0df405001040efaa33e511b4531e682975597772f4ccc4b1f9a7fb92410a58621c32445eb7f33f4f9c6cff5477f7d8ff1c605ca5c75743f0a3298eb68eabe80f1d784ea2dc5d00000a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0077", "fn": "frm_parse_3c", "src": "designed", "frame": "0df407000104050a01008dcb0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0078", "fn": "frm_parse_3c", "src": "designed", "frame": "0df41000010400050a018e6d0a", "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-17-0079", "fn": "frm_parse_3c", "src": "designed", "synthetic": true, "frame": "0db0033512ff08ff046b000401ff08ff0508000412342243c30a", "x_ok": false, "x_err": "ValueError"}

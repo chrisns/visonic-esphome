@@ -1,0 +1,13 @@
+# EXPECT: uart uses uart .panel_uart. .*through .id:.
+# RULE: R5
+# The stock action uart.write inside a second UART's debug sequence, aimed at the panel UART.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend other_uart
+    debug:
+      direction: BOTH
+      sequence:
+        - uart.write:
+            id: panel_uart
+            data: [0x0D]

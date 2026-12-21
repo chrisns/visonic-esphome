@@ -1,0 +1,14 @@
+# EXPECT-OK
+# RULE: R19
+# An observer sends nothing, so it needs no code, and it need not write the allow flags.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_pin: !remove
+visonic:
+  mode: observer
+  panel:
+    download_code: !remove
+    user_code: !remove
+  home_assistant: !remove

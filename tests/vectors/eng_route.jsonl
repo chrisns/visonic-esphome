@@ -1,0 +1,120 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "eng_route", "reflects": "panel_config.engine.PanelConfigEngine._route, needs_session", "count": 119, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "eng-01-0001", "fn": "eng_route", "src": "designed", "setting": "EE_ACCOUNT_TEL1", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0002", "fn": "eng_route", "src": "designed", "setting": "EE_AREA_CODE", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0003", "fn": "eng_route", "src": "designed", "setting": "EE_AUTOTEST_TIME_HOUR", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0004", "fn": "eng_route", "src": "designed", "setting": "EE_BACKUP_KEYPADS_SQUAWK+9", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0005", "fn": "eng_route", "src": "designed", "setting": "EE_BELL_TIME", "x_route": "scalar", "x_index": 107, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0006", "fn": "eng_route", "src": "designed", "setting": "EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0007", "fn": "eng_route", "src": "designed", "setting": "EE_CELL_NET_APN", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0008", "fn": "eng_route", "src": "designed", "setting": "EE_CELL_NET_USER_CODE", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0009", "fn": "eng_route", "src": "designed", "setting": "EE_CHIME_SIGNAL_VOL_LEVEL", "x_route": "scalar", "x_index": 299, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0010", "fn": "eng_route", "src": "designed", "setting": "EE_CODE_VERSION", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0011", "fn": "eng_route", "src": "designed", "setting": "EE_CONFIRM_BEEPS_VOL_LEVEL", "x_route": "scalar", "x_index": 301, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0012", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_CONTACT_ALARM_LED+12", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0013", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_CONTACT_INPUT_145", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0014", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_ALARM_LED+51", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0015", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_ANTI_CLOAK38", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0016", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_ANTI_MASKING_AM2", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0017", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_ANTI_MASKING_AM63", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0018", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_CAM_AC_POWER_CONNECT9", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0019", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_CAM_IMAGE_BRIGHTNESS16", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0020", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_CAM_IMAGE_COLOUR41", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0021", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_CAM_IMAGE_CONTRAST34", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0022", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_CAM_IMAGE_RESOLUTION59", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0023", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_CAM_MICROPFONE52", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0024", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_DETECT_RANGE+8", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0025", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_DISARM_ACTIVITY+0", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0026", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_DISARM_ACTIVITY+124", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0027", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_DISARM_ACTIVITY+2", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0028", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_EVENT_COUNTER+26", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0029", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_MOTION_MW_RANGE27", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0030", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SAFETY_SMOKE_BURG_SIREN+30", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0031", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SAFETY_SMOKE_FIRE_SIREN+48", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0032", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SAFETY_SMOKE_FLOOD_SIREN23", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0033", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SAFETY_SMOKE_GAS_CO_SIREN+5", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0034", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SHOCK_ALARM_LED+6", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0035", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SHOCK_EXT_INPUT+60", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0036", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+35", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0037", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SHOCK_REED_SW+24", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0038", "fn": "eng_route", "src": "designed", "setting": "EE_DETECTOR_SHOCK_SENSITIVITY+17", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0039", "fn": "eng_route", "src": "designed", "setting": "EE_DET_CONT_REED_SWITCH_N1+42", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0040", "fn": "eng_route", "src": "designed", "setting": "EE_DET_MOTION_ALARM_HOURS+37", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0041", "fn": "eng_route", "src": "designed", "setting": "EE_DET_MOTION_IMAGE_QUALITY20", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0042", "fn": "eng_route", "src": "designed", "setting": "EE_DET_MOTION_MW_ANTY_MASKING+55", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0043", "fn": "eng_route", "src": "designed", "setting": "EE_DET_MOTION_OUTDOOR_ANTI_M+19", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0044", "fn": "eng_route", "src": "designed", "setting": "EE_DET_MOTION_PIR_SENSITIVITY+44", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0045", "fn": "eng_route", "src": "designed", "setting": "EE_DET_TEMP_COLD13", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0046", "fn": "eng_route", "src": "designed", "setting": "EE_DET_TEMP_FREEZER 49", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0047", "fn": "eng_route", "src": "designed", "setting": "EE_DET_TEMP_FREEZING 31", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0048", "fn": "eng_route", "src": "designed", "setting": "EE_DET_TEMP_VERY_HOT56", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0049", "fn": "eng_route", "src": "designed", "setting": "EE_ENTRY_DELAY1", "x_route": "scalar", "x_index": 237, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0050", "fn": "eng_route", "src": "designed", "setting": "EE_ENTRY_DELAY2", "x_route": "scalar", "x_index": 238, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0051", "fn": "eng_route", "src": "designed", "setting": "EE_EXIT_DELAY", "x_route": "scalar", "x_index": 88, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0052", "fn": "eng_route", "src": "designed", "setting": "EE_EXIT_ENTRY_BEEPS_VOL_LEVEL", "x_route": "scalar", "x_index": 300, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0053", "fn": "eng_route", "src": "designed", "setting": "EE_FILM_REPORT_CHANNEL", "x_route": "scalar", "x_index": 225, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0054", "fn": "eng_route", "src": "designed", "setting": "EE_FIRST_RCVR_IP", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0055", "fn": "eng_route", "src": "designed", "setting": "EE_KEYFOBS_AUX_A+31", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0056", "fn": "eng_route", "src": "designed", "setting": "EE_KEYFOB_RFID+140", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0057", "fn": "eng_route", "src": "designed", "setting": "EE_KEYFOB_SUBTYPE+50", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0058", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPADS_BACKLIGHT+13", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0059", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPADS_BUTTON_STAR+2", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0060", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPADS_EXIT_ENTRY_BEEPS+31", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0061", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPADS_PIEZZO_SIREN+27", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0062", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPADS_SCREEN_SAVER+20", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0063", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPADS_TAMPERS+6", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0064", "fn": "eng_route", "src": "designed", "setting": "EE_KEYPAD_SUBTYPE+240", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0065", "fn": "eng_route", "src": "designed", "setting": "EE_KFB_ENROLLED_PARTITON+23+1", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0066", "fn": "eng_route", "src": "designed", "setting": "EE_KPD1W_ENROLLED_PARTITON+17+2", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0067", "fn": "eng_route", "src": "designed", "setting": "EE_KP_BEEPS_VOL_LEVEL", "x_route": "scalar", "x_index": 298, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0068", "fn": "eng_route", "src": "designed", "setting": "EE_MIC_AGC_ENABLE", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0069", "fn": "eng_route", "src": "designed", "setting": "EE_NONE_ACTIVE_TIME", "x_route": "scalar", "x_index": 98, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0070", "fn": "eng_route", "src": "designed", "setting": "EE_OUTSIDE_ACCESS_DIGIT", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0071", "fn": "eng_route", "src": "designed", "setting": "EE_PARTITIONIG_SET", "x_route": "scalar", "x_index": 48, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0072", "fn": "eng_route", "src": "designed", "setting": "EE_PEND_ENROLLED+130", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0073", "fn": "eng_route", "src": "designed", "setting": "EE_PEND_SUPERVISION+6", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0074", "fn": "eng_route", "src": "designed", "setting": "EE_PGM_5_OPTION", "x_route": "scalar", "x_index": 239, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0075", "fn": "eng_route", "src": "designed", "setting": "EE_SCREEN_SAVER", "x_route": "scalar", "x_index": 115, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0076", "fn": "eng_route", "src": "designed", "setting": "EE_SIREN_PARTITON+4+0", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0077", "fn": "eng_route", "src": "designed", "setting": "EE_SMOKE_FAST_MISS_ENAB", "x_route": "scalar", "x_index": 259, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0078", "fn": "eng_route", "src": "designed", "setting": "EE_SOAK_TEST_TIME", "x_route": "scalar", "x_index": 255, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0079", "fn": "eng_route", "src": "designed", "setting": "EE_SOAK_TEST_ZONE_ENABLE_TBL+0", "x_route": "table", "x_index": 256, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0080", "fn": "eng_route", "src": "designed", "setting": "EE_SOAK_TEST_ZONE_ENABLE_TBL+1", "x_route": "table", "x_index": 256, "x_element": 1, "x_needs_session": false}
+{"id": "eng-01-0081", "fn": "eng_route", "src": "designed", "setting": "EE_SOAK_TEST_ZONE_ENABLE_TBL+29", "x_route": "table", "x_index": 256, "x_element": 29, "x_needs_session": false}
+{"id": "eng-01-0082", "fn": "eng_route", "src": "designed", "setting": "EE_SOAK_TEST_ZONE_ENABLE_TBL+53", "x_route": "table", "x_index": 256, "x_element": 53, "x_needs_session": false}
+{"id": "eng-01-0083", "fn": "eng_route", "src": "designed", "setting": "EE_SOAK_TEST_ZONE_ENABLE_TBL+63", "x_route": "table", "x_index": 256, "x_element": 63, "x_needs_session": false}
+{"id": "eng-01-0084", "fn": "eng_route", "src": "designed", "setting": "EE_SQUAWK_OPTION", "x_route": "scalar", "x_index": 73, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0085", "fn": "eng_route", "src": "designed", "setting": "EE_STROBE_TIMER", "x_route": "scalar", "x_index": 108, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0086", "fn": "eng_route", "src": "designed", "setting": "EE_TEL1", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0087", "fn": "eng_route", "src": "designed", "setting": "EE_TROUBLE_BEEPS_VOL_LEVEL", "x_route": "scalar", "x_index": 302, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0088", "fn": "eng_route", "src": "designed", "setting": "EE_USER_PARTITION_LIST+12+1", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0089", "fn": "eng_route", "src": "designed", "setting": "EE_USER_PARTITION_LIST+27+2", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0090", "fn": "eng_route", "src": "designed", "setting": "EE_VOICE_OPTIONS", "x_route": "scalar", "x_index": 82, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0091", "fn": "eng_route", "src": "designed", "setting": "EE_VOICE_VOLUME_VOL_LEVEL", "x_route": "scalar", "x_index": 303, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0092", "fn": "eng_route", "src": "designed", "setting": "EE_ZONES_ENROLLED_PARTITON+0+0", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0093", "fn": "eng_route", "src": "designed", "setting": "EE_ZONES_ENROLLED_PARTITON+11+0", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0094", "fn": "eng_route", "src": "designed", "setting": "EE_ZONES_ENROLLED_PARTITON+29+1", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0095", "fn": "eng_route", "src": "designed", "setting": "EE_ZONES_ENROLLED_PARTITON+47+2", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0096", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_CHIME+0", "x_route": "table", "x_index": 51, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0097", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_CHIME+1", "x_route": "table", "x_index": 51, "x_element": 1, "x_needs_session": false}
+{"id": "eng-01-0098", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_CHIME+15", "x_route": "table", "x_index": 51, "x_element": 15, "x_needs_session": false}
+{"id": "eng-01-0099", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_CHIME+29", "x_route": "table", "x_index": 51, "x_element": 29, "x_needs_session": false}
+{"id": "eng-01-0100", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_CHIME+63", "x_route": "table", "x_index": 51, "x_element": 63, "x_needs_session": false}
+{"id": "eng-01-0101", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_DESCRIPT+0", "x_route": "table", "x_index": 50, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0102", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_DESCRIPT+1", "x_route": "table", "x_index": 50, "x_element": 1, "x_needs_session": false}
+{"id": "eng-01-0103", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_DESCRIPT+29", "x_route": "table", "x_index": 50, "x_element": 29, "x_needs_session": false}
+{"id": "eng-01-0104", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_DESCRIPT+4", "x_route": "table", "x_index": 50, "x_element": 4, "x_needs_session": false}
+{"id": "eng-01-0105", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_DESCRIPT+63", "x_route": "table", "x_index": 50, "x_element": 63, "x_needs_session": false}
+{"id": "eng-01-0106", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_ENROLLED+400", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0107", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_RFID+0", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0108", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_RFID+220", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0109", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_SUBTYPE+330", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0110", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_SWING_COUNT", "x_route": "scalar", "x_index": 94, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0111", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_TYPE+0", "x_route": "table", "x_index": 49, "x_element": 0, "x_needs_session": false}
+{"id": "eng-01-0112", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_TYPE+1", "x_route": "table", "x_index": 49, "x_element": 1, "x_needs_session": false}
+{"id": "eng-01-0113", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_TYPE+29", "x_route": "table", "x_index": 49, "x_element": 29, "x_needs_session": false}
+{"id": "eng-01-0114", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_TYPE+58", "x_route": "table", "x_index": 49, "x_element": 58, "x_needs_session": false}
+{"id": "eng-01-0115", "fn": "eng_route", "src": "designed", "setting": "EE_ZONE_TYPE+63", "x_route": "table", "x_index": 49, "x_element": 63, "x_needs_session": false}
+{"id": "eng-01-0116", "fn": "eng_route", "src": "designed", "setting": "PP_DOWNLOAD_CODE", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0117", "fn": "eng_route", "src": "designed", "setting": "PP_MASTER_INSTALLER_CODE", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0118", "fn": "eng_route", "src": "designed", "setting": "PP_USER_CODE_43", "x_route": "none", "x_needs_session": true}
+{"id": "eng-01-0119", "fn": "eng_route", "src": "designed", "setting": "PP_X10_STOP_HOUR_MIN", "x_route": "none", "x_needs_session": true}

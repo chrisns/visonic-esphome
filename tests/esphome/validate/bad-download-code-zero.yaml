@@ -1,0 +1,9 @@
+# EXPECT: panel.download_code is the value that turns the panel's download off
+# RULE: CODES
+# 0000 turns the panel's download off (examples/secrets.example.yaml says never 0000): a
+# build with it could never log in.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_download_code_zero.yaml

@@ -1,0 +1,7 @@
+# EXPECT: the logger writes to UART2, whose pins
+# RULE: R14
+# The panel is wired to GPIO16 and GPIO17, the default pins of UART2. A logger on UART2 would write log text to the panel.
+packages:
+  base: !include base.yaml
+logger:
+  hardware_uart: UART2

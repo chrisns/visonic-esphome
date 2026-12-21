@@ -1,0 +1,8 @@
+# EXPECT: panel.panel_id must be exactly 6 hex digits
+# RULE: CODES
+# A panel id is three bytes.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id_short.yaml

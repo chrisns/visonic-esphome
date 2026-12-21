@@ -1,0 +1,23 @@
+# EXPECT: home_assistant.allow_arm is on, and this build has no .api:.
+# RULE: SCHEMA
+# Written false the flag is accepted (rule R20 wants it written); on, it would allow nothing.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+  home_assistant:
+    allow_arm: true

@@ -1,0 +1,8 @@
+# EXPECT: is fixed by the design and cannot be overridden
+# RULE: SCHEMA
+# yaml-schema.md section 4: icon, disabled_by_default and internal only.
+packages:
+  base: !include base.yaml
+visonic:
+  entities:
+    panel_link: {device_class: problem}

@@ -1,0 +1,19 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: six status reads back to back, faster than the uplink may answer: each is answered or left unacknowledged for the resend (G-C09).",
+ "cloud": {
+  "profile": "burst",
+  "args": [
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

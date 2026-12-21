@@ -1,0 +1,9 @@
+# EXPECT-OK
+# RULE: R3
+# Levels at or below DEBUG are fine, per tag too.
+packages:
+  base: !include base.yaml
+logger:
+  level: DEBUG
+  logs:
+    visonic: INFO

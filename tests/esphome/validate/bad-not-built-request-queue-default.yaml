@@ -1,0 +1,8 @@
+# EXPECT: captures.request_queue is not built in this version
+# RULE: SCHEMA
+# Written at its old default it is still a queue that does not exist: refused.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    request_queue: 5

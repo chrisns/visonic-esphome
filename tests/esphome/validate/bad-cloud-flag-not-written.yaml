@@ -1,0 +1,17 @@
+# EXPECT: cloud.allow_images is not written in the YAML
+# RULE: R20
+# With the cloud role on, its six flags must be written too.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: true

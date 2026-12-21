@@ -1,0 +1,32 @@
+{
+  "kind": "boot",
+  "about": "Test review F3, MO-20 (BR-22): after the arm and disarm cycle the panel floods the line with status frames, five a second for 45 s, as in MO-20. After three 10 s windows of 30 or more the master writes nothing, acknowledgements included, for 120 to 180 s, then restarts warm and is back in PowerLink. The walker leaves this path unjudged after its first divergence; here the mock panel in its firmware profile judges every frame of it.",
+  "steps": [
+    {
+      "after_log": "master test: PASS",
+      "timeout_s": 150,
+      "panel": "flood 5 45"
+    }
+  ],
+  "wait_for": "master test: PASS[\\s\\S]*master mode: (?!POWERLINK)[\\s\\S]*master mode: POWERLINK",
+  "timeout_s": 480,
+  "firmware": {
+    "env": {
+      "VCORE_MASTER_TEST": "arm_cycle"
+    },
+    "first_boot": "vcore-host-master"
+  },
+  "cloud": {
+    "profile": "no_cloud"
+  },
+  "panel": {
+    "allow_violations": [
+      "ack_missing",
+      "alive"
+    ],
+    "why": {
+      "ack_missing": "boot-recovery.md row R19: in the flood silence nothing is written, acknowledgements included (S11). MO-20 shows the same on upstream (ack_missing a5, at most 120)",
+      "alive": "ruling R-36: the silence (120 to 180 s) is longer than the mock's 100 s alive rule, so the mock ends PowerLink while the master recovers. MO-20 shows the same (alive, at most 1)"
+    }
+  }
+}

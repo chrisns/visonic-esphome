@@ -1,0 +1,122 @@
+# Integration: the full firmware for esp32dev, COMPILE ONLY, for the size gate: the master
+# running (run_master), the cloud uplink on its line with every cloud flag on, the config engine,
+# the HA surface as the user's build has it (vcore-esp32-ha.yaml) and the capture arena.
+# Dummy credentials; the build secrets come from the dummy file esphome.sh writes.
+esphome:
+  name: vcore-esp32-full
+  friendly_name: Vcore esp32 full
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+wifi:
+  ssid: "dummy-ssid"
+  password: "dummy-password"
+  power_save_mode: none
+  reboot_timeout: 0s
+
+logger:
+  level: INFO
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="
+  custom_services: true
+  homeassistant_services: true
+
+ota:
+  - platform: esphome
+    encryption:
+
+mdns:
+
+uart:
+  id: panel_uart
+  rx_pin: GPIO17
+  tx_pin: GPIO16
+  baud_rate: 9600
+  rx_buffer_size: 2048
+  tx_buffer_size: 512
+
+visonic:
+  uart_id: panel_uart
+  run_master: true
+  panel:
+    <<: !include build/secrets/panel.yaml
+  zones:
+    slots: 36
+    overrides:
+      7: {device_class: door}
+  home_assistant:
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_panic: true
+    allow_siren: false
+    allow_capture_request: true
+  # Every cloud flag on, the full-feature configuration. The gates still apply in full.
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: true
+    allow_mute: true
+    allow_write: true
+    allow_download: true
+    allow_images: true
+    allow_code_reads: true
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: true
+  captures:
+    slots: 2
+    # The default size, kept by the static RAM ruling of 19 Dec 2026 (fixt): with the master,
+    # the uplink and the config engine all in, two slots of 16384 bytes put static RAM at about
+    # 160,000, under the gate of 170,000 restated from the board measurement. It was 12288
+    # while the gate was 152,500.
+    slot_size: 16384
+    endpoint:
+      enabled: true
+      port: 8080
+      <<: !include build/secrets/vcore_capture_token.yaml
+
+# The stock diagnostics of the user's YAML. Not part of the component.
+debug:
+  update_interval: 60s
+
+button:
+  - platform: restart
+    name: Restart
+
+sensor:
+  - platform: uptime
+    name: Uptime
+  - platform: wifi_signal
+    name: Wi-Fi signal
+  - platform: debug
+    free:
+      name: Heap free
+    min_free:
+      name: Heap low water
+    block:
+      name: Heap largest block
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Reset reason
+  - platform: wifi_info
+    ip_address:
+      name: IP address

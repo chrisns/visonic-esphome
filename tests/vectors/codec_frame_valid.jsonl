@@ -1,0 +1,337 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "codec_frame_valid", "reflects": "pl31.codec.panel_frame_valid", "count": 336, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "codec-03-0001", "fn": "codec_frame_valid", "src": "designed", "frame": "", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0002", "fn": "codec_frame_valid", "src": "designed", "frame": "", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0003", "fn": "codec_frame_valid", "src": "designed", "frame": "00ff4142", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0004", "fn": "codec_frame_valid", "src": "designed", "frame": "00ff4142", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0005", "fn": "codec_frame_valid", "src": "designed", "frame": "0243ba0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0006", "fn": "codec_frame_valid", "src": "designed", "frame": "0243ba0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0007", "fn": "codec_frame_valid", "src": "designed", "frame": "0a0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0008", "fn": "codec_frame_valid", "src": "designed", "frame": "0a0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0009", "fn": "codec_frame_valid", "src": "designed", "frame": "0c0243ba0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0010", "fn": "codec_frame_valid", "src": "designed", "frame": "0c0243ba0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0011", "fn": "codec_frame_valid", "src": "designed", "frame": "0c0ff00a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0012", "fn": "codec_frame_valid", "src": "designed", "frame": "0c0ff00a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0013", "fn": "codec_frame_valid", "src": "designed", "frame": "0c3cfd0a00003f0801000000730a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0014", "fn": "codec_frame_valid", "src": "designed", "frame": "0c3cfd0a00003f0801000000730a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0015", "fn": "codec_frame_valid", "src": "designed", "frame": "0c3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0016", "fn": "codec_frame_valid", "src": "designed", "frame": "0c3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0017", "fn": "codec_frame_valid", "src": "designed", "frame": "0ca10000051234070000000043c80a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0018", "fn": "codec_frame_valid", "src": "designed", "frame": "0ca10000051234070000000043c80a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0019", "fn": "codec_frame_valid", "src": "designed", "frame": "0ca5000400210a0d0000000043da0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0020", "fn": "codec_frame_valid", "src": "designed", "frame": "0ca5000400210a0d0000000043da0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0021", "fn": "codec_frame_valid", "src": "designed", "frame": "0cb000350a567801ff08ff036b000543810a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0022", "fn": "codec_frame_valid", "src": "designed", "frame": "0cb000350a567801ff08ff036b000543810a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0023", "fn": "codec_frame_valid", "src": "designed", "frame": "0cb001350702ff08ff026b0043570a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0024", "fn": "codec_frame_valid", "src": "designed", "frame": "0cb001350702ff08ff026b0043570a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0025", "fn": "codec_frame_valid", "src": "designed", "frame": "0cb0033509ff08ff046b00041e2143100a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0026", "fn": "codec_frame_valid", "src": "designed", "frame": "0cb0033509ff08ff046b00041e2143100a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0027", "fn": "codec_frame_valid", "src": "designed", "frame": "0cf407000104050a01008dcb0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0028", "fn": "codec_frame_valid", "src": "designed", "frame": "0cf407000104050a01008dcb0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0029", "fn": "codec_frame_valid", "src": "designed", "frame": "0d", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0030", "fn": "codec_frame_valid", "src": "designed", "frame": "0d", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0031", "fn": "codec_frame_valid", "src": "designed", "frame": "0d00110a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0032", "fn": "codec_frame_valid", "src": "designed", "frame": "0d00110a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0033", "fn": "codec_frame_valid", "src": "designed", "frame": "0d02", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0034", "fn": "codec_frame_valid", "src": "designed", "frame": "0d02", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0035", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243b90a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0036", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243b90a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0037", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0038", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0039", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0040", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0041", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba0a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0042", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba0a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0043", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba0b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0044", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243ba0b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0045", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243bb0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0046", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243bb0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0047", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243bc0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0048", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0243bc0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0049", "fn": "codec_frame_valid", "src": "designed", "frame": "0d02fd0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0050", "fn": "codec_frame_valid", "src": "designed", "frame": "0d02fd0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0051", "fn": "codec_frame_valid", "src": "designed", "frame": "0d06f90a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0052", "fn": "codec_frame_valid", "src": "designed", "frame": "0d06f90a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0053", "fn": "codec_frame_valid", "src": "designed", "frame": "0d08f70a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0054", "fn": "codec_frame_valid", "src": "designed", "frame": "0d08f70a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0055", "fn": "codec_frame_valid", "src": "designed", "frame": "0d09f60a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0056", "fn": "codec_frame_valid", "src": "designed", "frame": "0d09f60a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0057", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0bf40a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0058", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0bf40a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0059", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0d0d", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0060", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0d0d", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0061", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0f", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0062", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0f", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0063", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0fef0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0064", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0fef0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0065", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff0", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0066", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff0", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0067", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff00a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0068", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff00a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0069", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff00a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0070", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff00a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0071", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff00b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0072", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff00b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0073", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff10a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0074", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff10a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0075", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff20a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0076", "fn": "codec_frame_valid", "src": "designed", "frame": "0d0ff20a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0077", "fn": "codec_frame_valid", "src": "designed", "frame": "0d24000056780000000000000d0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0078", "fn": "codec_frame_valid", "src": "designed", "frame": "0d24000056780000000000000d0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0079", "fn": "codec_frame_valid", "src": "designed", "frame": "0d2500000000000000000000da0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0080", "fn": "codec_frame_valid", "src": "designed", "frame": "0d2500000000000000000000da0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0081", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3c", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0082", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3c", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0083", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3c0a00003f0801000000730a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0084", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3c0a00003f0801000000730a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0085", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd000a00003f0801000000730a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0086", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd000a00003f0801000000730a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0087", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0088", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0089", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000720a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0090", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000720a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0091", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f080100000073", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0092", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f080100000073", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0093", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0094", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0095", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0096", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0097", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0098", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0099", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000740a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0100", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000740a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0101", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000750a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0102", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000750a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0103", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3d000404fe4ba0735c0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0104", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3d000404fe4ba0735c0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0105", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3e00041000b00000000000fc0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0106", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3e00041000b00000000000fc0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0107", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0108", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0109", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f0000041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0110", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f0000041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0111", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38c", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0112", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38c", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0113", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41e0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0114", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41e0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0115", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0116", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0117", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0118", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0119", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0120", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0121", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0122", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0123", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb4200a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0124", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb4200a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0125", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb4210a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0126", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb4210a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0127", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0128", "fn": "codec_frame_valid", "src": "designed", "frame": "0d3f041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0129", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f440a0a0a0d0a0d0a0d0a0d0a0df40a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0130", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0d3f440a0a0a0d0a0d0a0d0a0d0a0df40a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0131", "fn": "codec_frame_valid", "src": "designed", "frame": "0da1", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0132", "fn": "codec_frame_valid", "src": "designed", "frame": "0da1", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0133", "fn": "codec_frame_valid", "src": "designed", "frame": "0da1000000051234070000000043c80a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0134", "fn": "codec_frame_valid", "src": "designed", "frame": "0da1000000051234070000000043c80a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0135", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000001234070000000043cd0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0136", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000001234070000000043cd0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0137", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0138", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0139", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c70a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0140", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c70a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0141", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c8", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0142", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c8", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0143", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c80a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0144", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c80a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0145", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c80a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0146", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c80a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0147", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c80b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0148", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c80b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0149", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c90a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0150", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043c90a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0151", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043ca0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0152", "fn": "codec_frame_valid", "src": "designed", "frame": "0da10000051234070000000043ca0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0153", "fn": "codec_frame_valid", "src": "designed", "frame": "0da100051234070000000043c80a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0154", "fn": "codec_frame_valid", "src": "designed", "frame": "0da100051234070000000043c80a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0155", "fn": "codec_frame_valid", "src": "tests", "frame": "0da20000080000000000000043120a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0156", "fn": "codec_frame_valid", "src": "designed", "frame": "0da20000080000000000000043120a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0157", "fn": "codec_frame_valid", "src": "designed", "frame": "0da200003f0000000000000043da0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0158", "fn": "codec_frame_valid", "src": "designed", "frame": "0da200003f0000000000000043da0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0159", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0160", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0161", "fn": "codec_frame_valid", "src": "designed", "frame": "0da500000400210a0d0000000043da0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0162", "fn": "codec_frame_valid", "src": "designed", "frame": "0da500000400210a0d0000000043da0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0163", "fn": "codec_frame_valid", "src": "designed", "frame": "0da50002050000000000000043100a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0164", "fn": "codec_frame_valid", "src": "designed", "frame": "0da50002050000000000000043100a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0165", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0166", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0167", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043d90a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0168", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043d90a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0169", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0170", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0171", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0172", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0173", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0174", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0175", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0176", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0177", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043db0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0178", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043db0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0179", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043dc0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0180", "fn": "codec_frame_valid", "src": "designed", "frame": "0da5000400210a0d0000000043dc0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0181", "fn": "codec_frame_valid", "src": "designed", "frame": "0da50400210a0d0000000043da0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0182", "fn": "codec_frame_valid", "src": "designed", "frame": "0da50400210a0d0000000043da0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0183", "fn": "codec_frame_valid", "src": "designed", "frame": "0da7ff03015500000000000043bb0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0184", "fn": "codec_frame_valid", "src": "designed", "frame": "0da7ff03015500000000000043bb0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0185", "fn": "codec_frame_valid", "src": "designed", "frame": "0da7ff03015500000000000043bc0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0186", "fn": "codec_frame_valid", "src": "designed", "frame": "0da7ff03015500000000000043bc0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0187", "fn": "codec_frame_valid", "src": "designed", "frame": "0dab03001e00312e3000000043600a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0188", "fn": "codec_frame_valid", "src": "designed", "frame": "0dab03001e00312e3000000043600a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0189", "fn": "codec_frame_valid", "src": "designed", "frame": "0dab0a00005678000000000043380a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0190", "fn": "codec_frame_valid", "src": "designed", "frame": "0dab0a00005678000000000043380a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0191", "fn": "codec_frame_valid", "src": "designed", "frame": "0dab0e00171e00000301050043c40a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0192", "fn": "codec_frame_valid", "src": "designed", "frame": "0dab0e00171e00000301050043c40a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0193", "fn": "codec_frame_valid", "src": "tests", "frame": "0dad0a00000000000000000043050a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0194", "fn": "codec_frame_valid", "src": "designed", "frame": "0dad0a00000000000000000043050a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0195", "fn": "codec_frame_valid", "src": "designed", "frame": "0dad0b0501ffff000000000043fd0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0196", "fn": "codec_frame_valid", "src": "designed", "frame": "0dad0b0501ffff000000000043fd0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0197", "fn": "codec_frame_valid", "src": "designed", "frame": "0dad0d0b000000000000000043f60a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0198", "fn": "codec_frame_valid", "src": "designed", "frame": "0dad0d0b000000000000000043f60a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0199", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0200", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0203", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db0002510567801ff08ff0931323334353637040043840a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0204", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db0002510567801ff08ff0931323334353637040043840a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0205", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0206", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0207", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543800a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0208", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543800a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0209", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b00054381", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0210", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b00054381", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0211", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0212", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0213", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0214", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0215", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543810b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0216", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543810b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0217", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543820a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0218", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543820a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0219", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543830a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0220", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543830a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0221", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c052d0004000243a10a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0222", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c052d0004000243a10a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0223", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c05360004000343970a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0224", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c05360004000343970a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0225", "fn": "codec_frame_valid", "src": "designed", "frame": "0db00100350702ff08ff026b0043570a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0226", "fn": "codec_frame_valid", "src": "designed", "frame": "0db00100350702ff08ff026b0043570a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0227", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001170806ff080003243542433f0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0228", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001170806ff080003243542433f0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0229", "fn": "codec_frame_valid", "src": "designed", "frame": "0db00124010543e00a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0230", "fn": "codec_frame_valid", "src": "designed", "frame": "0db00124010543e00a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0231", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0232", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0233", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043560a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0234", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043560a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0235", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b004357", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0236", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b004357", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0237", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0238", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0239", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0240", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0241", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0242", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0243", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043580a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0244", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043580a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0245", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043590a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0246", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043590a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0247", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001420b02ff080c062d0000000f0043650a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0248", "fn": "codec_frame_valid", "src": "designed", "frame": "0db001420b02ff080c062d0000000f0043650a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0249", "fn": "codec_frame_valid", "src": "designed", "frame": "0db003003509ff08ff046b00041e2143100a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0250", "fn": "codec_frame_valid", "src": "designed", "frame": "0db003003509ff08ff046b00041e2143100a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0251", "fn": "codec_frame_valid", "src": "designed", "frame": "0db00306020d0043f30a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0252", "fn": "codec_frame_valid", "src": "designed", "frame": "0db00306020d0043f30a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0253", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db003240bff08ff060102030405062443920a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0254", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db003240bff08ff060102030405062443920a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0255", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0256", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0257", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e21430f0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0258", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e21430f0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0259", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e214310", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0260", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e214310", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0261", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0262", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0263", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0264", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0265", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0266", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0267", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143110a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0268", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143110a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0269", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143120a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0270", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143120a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0271", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff05080001123421434c0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0272", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff05080001123421434c0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0273", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000000020001022343eb0a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0274", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000000020001022343eb0a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0275", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db0042509567801ff080302040043f80a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0276", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0db0042509567801ff080302040043f80a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0277", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0350702ff08ff026b0043570a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0278", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0350702ff08ff026b0043570a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0279", "fn": "codec_frame_valid", "src": "designed", "frame": "0db03509ff08ff046b00041e2143100a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0280", "fn": "codec_frame_valid", "src": "designed", "frame": "0db03509ff08ff046b00041e2143100a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0281", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0350a567801ff08ff036b000543810a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0282", "fn": "codec_frame_valid", "src": "designed", "frame": "0db0350a567801ff08ff036b000543810a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0283", "fn": "codec_frame_valid", "src": "designed", "frame": "0df4", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0284", "fn": "codec_frame_valid", "src": "designed", "frame": "0df4", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0285", "fn": "codec_frame_valid", "src": "designed", "frame": "0df4000104050a01008dcb0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0286", "fn": "codec_frame_valid", "src": "designed", "frame": "0df4000104050a01008dcb0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0287", "fn": "codec_frame_valid", "src": "designed", "frame": "0df401000000e4c00a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0288", "fn": "codec_frame_valid", "src": "designed", "frame": "0df401000000e4c00a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0289", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0df40300001500052101000000002c0102f704050700000102030100000a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0290", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0df40300001500052101000000002c0102f704050700000102030100000a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0291", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0df405001040efaa33e511b4531e682975597772f4ccc4b1f9a7fb92410a58621c32445eb7f33f4f9c6cff5477f7d8ff1c605ca5c75743f0a3298eb68eabe80f1d784ea2dc5d00000a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0292", "fn": "codec_frame_valid", "src": "designed", "synthetic": true, "frame": "0df405001040efaa33e511b4531e682975597772f4ccc4b1f9a7fb92410a58621c32445eb7f33f4f9c6cff5477f7d8ff1c605ca5c75743f0a3298eb68eabe80f1d784ea2dc5d00000a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0293", "fn": "codec_frame_valid", "src": "designed", "frame": "0df40700000104050a01008dcb0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0294", "fn": "codec_frame_valid", "src": "designed", "frame": "0df40700000104050a01008dcb0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0295", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0296", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0297", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008d620a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0298", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008d620a", "tolerant": true, "x_valid": true}
+{"id": "codec-03-0299", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dca0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0300", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dca0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0301", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0302", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0303", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0304", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0305", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb0a00", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0306", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb0a00", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0307", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb0b", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0308", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcb0b", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0309", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcc0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0310", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcc0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0311", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcd0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0312", "fn": "codec_frame_valid", "src": "designed", "frame": "0df407000104050a01008dcd0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0313", "fn": "codec_frame_valid", "src": "designed", "frame": "0df41000010400050a018e6d0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0314", "fn": "codec_frame_valid", "src": "designed", "frame": "0df41000010400050a018e6d0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0315", "fn": "codec_frame_valid", "src": "designed", "frame": "0dfd110a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0316", "fn": "codec_frame_valid", "src": "designed", "frame": "0dfd110a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0317", "fn": "codec_frame_valid", "src": "designed", "frame": "0ff00a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0318", "fn": "codec_frame_valid", "src": "designed", "frame": "0ff00a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0319", "fn": "codec_frame_valid", "src": "designed", "frame": "3cfd0a00003f0801000000730a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0320", "fn": "codec_frame_valid", "src": "designed", "frame": "3cfd0a00003f0801000000730a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0321", "fn": "codec_frame_valid", "src": "designed", "frame": "3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0322", "fn": "codec_frame_valid", "src": "designed", "frame": "3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0323", "fn": "codec_frame_valid", "src": "designed", "frame": "945e2457a8998aa01fe0d3d41c2e25114d4ee4e9d8762f167a15a973ebe97b288656972527f43fd2", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0324", "fn": "codec_frame_valid", "src": "designed", "frame": "945e2457a8998aa01fe0d3d41c2e25114d4ee4e9d8762f167a15a973ebe97b288656972527f43fd2", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0325", "fn": "codec_frame_valid", "src": "designed", "frame": "a10000051234070000000043c80a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0326", "fn": "codec_frame_valid", "src": "designed", "frame": "a10000051234070000000043c80a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0327", "fn": "codec_frame_valid", "src": "designed", "frame": "a5000400210a0d0000000043da0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0328", "fn": "codec_frame_valid", "src": "designed", "frame": "a5000400210a0d0000000043da0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0329", "fn": "codec_frame_valid", "src": "designed", "frame": "b000350a567801ff08ff036b000543810a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0330", "fn": "codec_frame_valid", "src": "designed", "frame": "b000350a567801ff08ff036b000543810a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0331", "fn": "codec_frame_valid", "src": "designed", "frame": "b001350702ff08ff026b0043570a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0332", "fn": "codec_frame_valid", "src": "designed", "frame": "b001350702ff08ff026b0043570a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0333", "fn": "codec_frame_valid", "src": "designed", "frame": "b0033509ff08ff046b00041e2143100a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0334", "fn": "codec_frame_valid", "src": "designed", "frame": "b0033509ff08ff046b00041e2143100a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0335", "fn": "codec_frame_valid", "src": "designed", "frame": "f407000104050a01008dcb0a", "tolerant": false, "x_valid": false}
+{"id": "codec-03-0336", "fn": "codec_frame_valid", "src": "designed", "frame": "f407000104050a01008dcb0a", "tolerant": true, "x_valid": false}
+{"id": "codec-03-0337", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a56780001ff08ff036b000543810a", "tolerant": false, "x_valid": true}
+{"id": "codec-03-0338", "fn": "codec_frame_valid", "src": "designed", "frame": "0db000350a56780001ff08ff036b000543810a", "tolerant": true, "x_valid": true}

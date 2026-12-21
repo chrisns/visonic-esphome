@@ -1,0 +1,8 @@
+# EXPECT: config.zone_entities needs config.enabled
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    zone_entities:
+      5: [reed_switch]

@@ -1,0 +1,8 @@
+# EXPECT: diagnostics.frame_log: only none is built
+# RULE: SCHEMA
+# Nothing logs frames from this option: any other value is refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  diagnostics:
+    frame_log: redacted

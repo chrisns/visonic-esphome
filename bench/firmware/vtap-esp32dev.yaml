@@ -1,0 +1,35 @@
+# vtap, capture build for a classic ESP32 dev board (esp32dev, WROOM module).
+#
+# Passive tap for the bench capture. See bench/README.md before wiring anything.
+#   GPIO34  <-  wire A: module TX to panel RX   (input-only pin: it has no output driver)
+#   GPIO35  <-  wire B: panel TX to module RX   (input-only pin: it has no output driver)
+#   GND     <-> panel and module ground
+# The record stream leaves on the board's own USB serial port at 921600 baud.
+#
+# No Wi-Fi, no API, no OTA, no secrets. The vtap component refuses to build with any of them.
+esphome:
+  name: vtap-esp32dev
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    log_level: NONE
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [vtap]
+
+# The USB port carries binary records, so no log text may be written to it.
+logger:
+  baud_rate: 0
+  level: NONE
+
+vtap:
+  tap_a_pin: 34
+  tap_b_pin: 35
+  output: uart0
+  output_baud: 921600
+  initial_baud: 9600

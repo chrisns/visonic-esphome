@@ -1,0 +1,21 @@
+# EXPECT: uart .panel_uart. sets allow_other_uses on its rx_pin
+# RULE: R5
+# A second UART on the panel's pins, with debug and a stream_server on it: every panel byte
+# to the log and to a TCP port. ESPHome allows a shared pin only when each user says
+# allow_other_uses, so the rule is that the panel UART never says it.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    rx_pin:
+      number: GPIO17
+      allow_other_uses: true
+  - id: spy_uart
+    rx_pin:
+      number: GPIO17
+      allow_other_uses: true
+    baud_rate: 9600
+    debug:
+stream_server:
+  - uart_id: spy_uart
+    port: 6639

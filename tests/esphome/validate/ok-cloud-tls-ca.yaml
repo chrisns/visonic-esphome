@@ -1,0 +1,24 @@
+# EXPECT-OK
+# RULE: CHECK-h
+# fixc (review 2, M4): tls_verify ca with a host name and one PEM root (a dummy body: never built).
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    tls_verify: ca
+    ca_certificate: |
+      -----BEGIN CERTIFICATE-----
+      ZHVtbXkgcm9vdCBmb3IgdmFsaWRhdGlvbiBvbmx5
+      -----END CERTIFICATE-----
+    port: 5001
+    https_port: 8443
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false

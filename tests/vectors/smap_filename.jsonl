@@ -1,0 +1,5 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "smap_filename", "reflects": "panel_config.settings_map.map_filename", "count": 4, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "smap-01-0001", "fn": "smap_filename", "src": "designed", "ptype": 0, "rev": 0, "x_name": "pmax_0_0.json"}
+{"id": "smap-01-0002", "fn": "smap_filename", "src": "designed", "ptype": 13, "rev": 171, "x_name": "pmax_13_171.json"}
+{"id": "smap-01-0003", "fn": "smap_filename", "src": "designed", "ptype": 7, "rev": 5, "x_name": "pmax_7_5.json"}
+{"id": "smap-01-0004", "fn": "smap_filename", "src": "tests", "ptype": 8, "rev": 63, "x_name": "pmax_8_63.json"}

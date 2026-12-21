@@ -1,0 +1,8 @@
+# EXPECT: wifi must not have .ap:.
+# RULE: R10
+# A fallback access point on an alarm is an open door.
+packages:
+  base: !include base.yaml
+wifi:
+  ap:
+    ssid: "dummy-ap"

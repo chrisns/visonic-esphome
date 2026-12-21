@@ -1,0 +1,37 @@
+{
+  "kind": "stall_gate",
+  "about": "The whole-job limit against the real mock: the reply is held back for 15 s and the job may take 8 s. It must end as a timeout at 8 s, free the worker then, and leave the stream alone.",
+  "panel": {
+    "set": {
+      "baud": 38400,
+      "image_first_s": 0.5,
+      "image_next_after_ack_s": 0.3,
+      "image_jpeg_bytes": 12000,
+      "image_resend_always": false
+    },
+    "profile": "firmware",
+    "why": {
+      "image_resend_always": "The gate's stand-in acknowledges after a count of bytes worked out in advance from one send of each file (tests/e2e/README.md). The resend regime of I13 would add sends that the count does not know. The regime itself is judged by MO-48 and the mock's own self-tests"
+    }
+  },
+  "cloud": {
+    "profile": "https_stall_15"
+  },
+  "steps": [
+    {
+      "after_log": "gate self-test READY",
+      "timeout_s": 20,
+      "panel": "capture 4 6"
+    }
+  ],
+  "gate": {
+    "zone": 4,
+    "pictures": 6,
+    "stall_s": 15,
+    "job_ms": 8000,
+    "expect_job": "timeout",
+    "inline": false,
+    "expect": "pass"
+  },
+  "timeout_s": 90
+}

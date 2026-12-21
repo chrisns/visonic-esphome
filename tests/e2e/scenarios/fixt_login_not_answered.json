@@ -1,0 +1,12 @@
+{
+  "kind": "boot",
+  "about": "Test review F3, MO-32: the panel does not answer the first start login at all. The master gives the stay up, waits its gap, logs in again inside its cap and reaches PowerLink, then arms and disarms. The mock panel in its firmware profile judges every login.",
+  "panel": {"set": {"ignore_login_next": 1}},
+  "wait_for": "master test: PASS",
+  "timeout_s": 240,
+  "firmware": {
+    "env": {"VCORE_MASTER_TEST": "arm_cycle"},
+    "first_boot": "vcore-host-master"
+  },
+  "cloud": {"profile": "no_cloud"}
+}

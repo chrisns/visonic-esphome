@@ -1,0 +1,68 @@
+{"schema":1,"kind":"parity_rules","oracle_tag":"esphome-port-oracle-1","rows":67}
+{"row":"window","rule":"T1","early_us":0,"late_us":20000,"what":"A command written when the host asked for it, or with the line idle","why":"parity.md T1. pyvisonic writes 150 ms after its last write, measured write to write. The port measures from the end of its last byte, so it may be up to one frame time later and never earlier"}
+{"row":"window","rule":"T2","early_us":0,"late_us":20000,"what":"A frame queued 150 ms behind the write before it: a block read, a keep-alive after an acknowledgement, a request after an ask-me","why":"parity.md T2, T7, T9, T11 and T12: all are 150 ms after the write before, write to write. As T1"}
+{"row":"window","rule":"T3","early_us":10000,"late_us":10000,"prompt_early_us":-1,"prompt_late_us":0,"what":"An acknowledgement of a panel frame","why":"parity.md T3, T4 and T5 under the spaced policy (ruling R-01): at once when the line is idle, 150 ms apart in a burst, held by a post-send delay. pyvisonic polls every 10 ms while a reply is awaited, so 10 ms either way. It is never before the frame it answers has arrived: the walker checks that apart from this window"}
+{"row":"window","rule":"T5","early_us":10000,"late_us":10000,"what":"A frame held by the post-send delay of the frame before it: STOP 1.5 s after EXIT, and what follows an EXIT, a STOP, an INIT, an ENROL or a set-baud","why":"parity.md T5 and T6: the delays are fixed (py_types_sending.py:47-98), and plus or minus 10 ms is the 10 ms poll of the send queue"}
+{"row":"window","rule":"T6a","early_us":2000000,"late_us":20000,"what":"The first frame the protocol sends in a start, after the baud probe has handed the port over","why":"parity.md K7. In the oracle it leaves 2.0 s after the hand-over, of which 1.0 s is a wait for bridge replies that the firmware does not send. So it may come at any time from the hand-over on, and not later than the oracle's plus T1"}
+{"row":"window","rule":"T6c","early_us":0,"late_us":1010000,"anchor":"T6a","after_us":10000000,"what":"The first login of a start","why":"Ruling R-29, settled: no login for 10 s after the EXIT of the boot, on every boot (timing-contract.md T-E03, kSessionGapMs). The oracle logs in 3.0 s after its EXIT, which is parity.md F3 and is not copied. The time is counted from the master's own EXIT of this start, not from the oracle's login. Not earlier than 10 s. Up to one tick later, because the firmware tests its gates on its tick"}
+{"row":"window","rule":"T8","early_us":1010000,"late_us":1010000,"what":"The master's own keep-alive to the panel","why":"parity.md T8 and K1: sent when 15 ticks have passed with no write. The tick is a 1 s sleep, not a clock: one tick plus one 10 ms poll either way"}
+{"row":"window","rule":"T9","early_us":150000,"late_us":150000,"prompt_early_us":-1,"prompt_late_us":0,"what":"The acknowledgement of a panel keep-alive","why":"parity.md T9 and K2: when the panel's keep-alive lands on the master's own keep-alive tick the acknowledgement moves by 140 ms, and which way is decided by scheduling"}
+{"row":"window","rule":"T10","early_us":1010000,"late_us":1010000,"what":"A frame the sequencer sends on its tick: a poll of the rota, a status request, an enrol, an exit while waiting","why":"parity.md T10, T14 and T19, K1 and K4: tick driven. One tick plus one 10 ms poll either way"}
+{"row":"window","rule":"T13","early_us":1010000,"late_us":1010000,"what":"A login that is not the first of its start: the second login of the pair. A login after a download stall is inside a region (parity.md D16): a correct master makes at most kStartLoginMax logins in a start, each after an EXIT and the gap, so upstream's repeat logins are not compared","why":"parity.md T13 and K3: tested on the tick. One tick plus one poll either way. The frames after it are compared from this login on, not in absolute time"}
+{"row":"window","rule":"T15","early_us":1010000,"late_us":1010000,"what":"The first frame after the connection manager has opened the port again","why":"parity.md T14, T15 and K4: the problem that closed the port is found on a tick, and the port is opened 90 s after that"}
+{"row":"window","rule":"T16","early_us":10000,"late_us":10000,"what":"A status request of the baud probe","why":"parity.md T16: one for each rate tried, 5.0 s apart"}
+{"row":"window","rule":"T17","early_us":0,"late_us":100000,"what":"A change of the UART rate","why":"parity.md T17: the port is re-rated 650 ms after the set-baud was written. Not earlier than the oracle, up to 100 ms later"}
+{"row":"window","rule":"T18a","early_us":0,"late_us":150000,"what":"The first image acknowledgement, F4 07","why":"parity.md T18: the oracle sends it when the last data frame is decoded. The firmware may wait up to 150 ms"}
+{"row":"window","rule":"T18b","early_us":120000,"late_us":1350000,"what":"The second image acknowledgement, F4 10","why":"parity.md T18 and D7: the oracle sends it 150 ms after the F4 07. The firmware sends it once the panel has answered the F4 07, which in the traces is 25 ms after it, so up to 120 ms earlier than the oracle, and not later than 1.5 s after the F4 07 (timing-contract.md T-A05)"}
+{"row":"tolerance","by":"rx","early_us":0,"late_us":0,"why":"A change that came with a frame from the panel. pyvisonic decodes a frame in the instant it arrives, and so must the port: after the master has taken the frame its state is the state of the trace (parity.md level 2)"}
+{"row":"tolerance","by":"cmd","early_us":0,"late_us":0,"why":"A change that came with a host command"}
+{"row":"tolerance","by":"script","early_us":0,"late_us":0,"why":"A change that came with the start or the stop of the master"}
+{"row":"tolerance","by":"tx","early_us":0,"late_us":0,"why":"A change that came with a frame the master sent. The trace is re-based on the time the master under test sent that frame, so no tolerance is needed"}
+{"row":"tolerance","by":"timer","early_us":1010000,"late_us":1010000,"why":"A change with no frame in its instant: one of the master's own timers. One tick plus one 10 ms poll either way, as the tick-driven frames"}
+{"row":"state","kind":"master","key":"master","must":true,"observer":true,"why":"up or down"}
+{"row":"state","kind":"master","key":"ha_state","must":true,"observer":true,"why":"what Home Assistant shows"}
+{"row":"state","kind":"master","key":"mode","must":true,"observer":false,"why":"the master's own mode. An observer has none"}
+{"row":"state","kind":"master","key":"p0_state","must":true,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_ready","must":true,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_bypass","must":true,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_siren","must":true,"observer":true,"why":"the flag that triggered comes from"}
+{"row":"state","kind":"master","key":"p0_siren_zone","must":true,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_alarm","must":true,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_trouble","must":true,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"zones","must":true,"observer":true,"why":"how many zones exist"}
+{"row":"state","kind":"master","key":"started","must":false,"observer":false,"why":"compared when the port has such a flag"}
+{"row":"state","kind":"master","key":"connected","must":false,"observer":false,"why":""}
+{"row":"state","kind":"master","key":"baud","must":false,"observer":false,"why":"the rate is compared on the line itself"}
+{"row":"state","kind":"master","key":"p0_memory","must":false,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_intruder","must":false,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_tamper","must":false,"observer":true,"why":""}
+{"row":"state","kind":"master","key":"p0_battery","must":false,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"open","must":true,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"bypass","must":true,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"tamper","must":true,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"lowbatt","must":true,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"trig","must":true,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"enrolled","must":true,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"gone","must":true,"observer":true,"why":"the zone was deleted"}
+{"row":"state","kind":"zone","key":"img_sha","must":true,"observer":true,"why":"the content of the image held, by hash: the first 16 hex digits of its SHA-256"}
+{"row":"state","kind":"zone","key":"img_len","must":false,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"img_audio","must":false,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"type","must":false,"observer":true,"why":""}
+{"row":"state","kind":"zone","key":"model","must":false,"observer":true,"why":""}
+{"row":"event","ev":"panel_change","compare":true,"why":"pyvisonic's panel callback: PANEL_UPDATE, STARTUP_SUCCESS, DOWNLOAD_SUCCESS, DOWNLOAD_TIMEOUT, IMAGE_UPDATE, WATCHDOG_TIMEOUT_RETRYING, PIN_REJECTED and the rest. Every condition is compared"}
+{"row":"event","ev":"sensor","compare":true,"why":"a zone was made or removed"}
+{"row":"event","ev":"sensor_change","compare":true,"why":"STATE, BYPASS, ARMED, TRIGGER, CAMERA, ENROLLED and the rest"}
+{"row":"event","ev":"problem","compare":true,"why":"the master reported a link problem"}
+{"row":"event","ev":"baud_saved","compare":true,"why":"the rate to store for the next start"}
+{"row":"event","ev":"connection","compare":false,"why":"a step of pyvisonic's connection manager. The firmware has no such object, and what it does on the line at each step is compared as frames"}
+{"row":"event","ev":"device","compare":false,"why":"pyvisonic makes an object for the keypad and one for the siren it finds in the panel memory. The firmware has no entity for either (ha-surface.md section 2)"}
+{"row":"event","ev":"switch","compare":false,"why":"an X10 switch object. Not ported"}
+{"row":"event","ev":"event_log","compare":false,"why":"always tagged oracle_only: the event log is not ported (ruling R-39)"}
+{"row":"event_key","key":"d_time","compare":false,"why":"pyvisonic's wall clock at the moment of the event. The time of the event is compared, by the tolerance of what it came with"}
+{"row":"event_key","key":"d_message","compare":false,"why":"a sentence for people, in pyvisonic's words"}
+{"row":"event_key","key":"by","compare":false,"why":"what the event came with: the walker uses it to pick the tolerance"}
+{"row":"limit","name":"ack_owed_us","value":200000,"why":"A frame that wants an acknowledgement and that the oracle left unanswered when its probe handed over (parity.md F1). The firmware acknowledges it (ruling R-35) and has this long. 150 ms of spacing after the probe's own write, and room for one loop pass"}
+{"row":"limit","name":"ack_never_later_us","value":4000000,"why":"No acknowledgement later than this after the frame it answers, whatever its window says. pyvisonic's worst is 3.1 s (parity.md T5). The mock panel gives up at 4 s"}
+{"row":"limit","name":"gate_quiet_us","value":2000000,"why":"After a command that was played with its gate off: how long the master is watched for a frame of that command"}
+{"row":"limit","name":"state_sample_us","value":250000,"why":"The cadence at which the decoded state is compared between frames. The oracle looks at its own state at the end of every instant, so a trace with no state line says that nothing changed"}
+{"row":"limit","name":"state_offset_us","value":125000,"why":"Where the cadence starts, so that a sample does not land on pyvisonic's 10 ms and 1 s grid"}

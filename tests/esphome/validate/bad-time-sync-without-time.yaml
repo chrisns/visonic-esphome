@@ -1,0 +1,8 @@
+# EXPECT: time_sync needs a .time:. component
+# RULE: SCHEMA
+# fixm (review 2 F3): the clock write needs a trusted clock and a time zone.
+packages:
+  base: !include base.yaml
+visonic:
+  run_master: true
+  time_sync: true

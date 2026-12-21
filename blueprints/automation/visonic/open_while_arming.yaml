@@ -1,0 +1,88 @@
+blueprint:
+  name: "Visonic: door or window left open"
+  description: >-
+    Warns when the alarm starts arming (its exit delay) while a door or window is open, and,
+    if you set a number of minutes, when one has been open that long at any time. Pick the
+    firmware's zone binary sensors (`binary_sensor.<node>_zone_NN`, or
+    `binary_sensor.zone_NN_zone_NN` with `zones.sub_devices: true` on a fresh install) for
+    your doors and windows, or any other contact sensors.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/open_while_arming.yaml
+  input:
+    alarm_panel:
+      name: Alarm panel
+      description: >-
+        The firmware's alarm panel entity. Only events from its board count: another ESPHome
+        node that fires the same event names is ignored.
+      selector:
+        entity:
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+    contacts:
+      name: Doors and windows
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: binary_sensor
+              device_class: [door, window, opening, garage_door]
+    open_minutes:
+      name: Open for (minutes)
+      description: Warn when one is open this long. 0 warns only when arming.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 240
+          unit_of_measurement: min
+    notify_device:
+      name: Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event
+    event_type: esphome.visonic_alarm_event
+    event_data:
+      type: exit_delay
+    id: arming
+  - trigger: state
+    entity_id: !input contacts
+    to: "on"
+    for:
+      minutes: !input open_minutes
+    id: open_long
+
+variables:
+  alarm_panel: !input alarm_panel
+  # The board's device id; every esphome.* event carries the id of the node that fired it.
+  alarm_device: "{{ device_id(alarm_panel) or '' }}"
+  contacts: !input contacts
+  open_minutes: !input open_minutes
+  notify_device: !input notify_device
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+  open_now: "{{ contacts | select('is_state', 'on') | map('state_attr', 'friendly_name') | list }}"
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ (trigger.id == 'arming' and alarm_device != '' and trigger.event.data.get('device_id') == alarm_device and open_now | length > 0) or (trigger.id == 'open_long' and open_minutes | int(0) > 0) }}
+
+actions:
+  - action: "{{ notify_service }}"
+    data:
+      title: "{{ 'Arming with something open' if trigger.id == 'arming' else 'Left open' }}"
+      message: >-
+        {% if trigger.id == 'arming' %}Open: {{ open_now | join(', ') }}.
+        {% else %}{{ trigger.to_state.name }} has been open for {{ open_minutes | int }} minutes.{% endif %}
+      data:
+        tag: "visonic-open-{{ trigger.id }}"
+        group: visonic-alarm

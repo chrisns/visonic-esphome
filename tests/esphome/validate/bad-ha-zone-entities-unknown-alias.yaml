@@ -1,0 +1,12 @@
+# EXPECT: Unknown value 'glass_break_sensitivity'
+# RULE: SCHEMA
+# Glass-break sensitivity is in no panel map: there is no such setting to build.
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false
+    zone_entities:
+      4: [glass_break_sensitivity]

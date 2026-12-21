@@ -1,0 +1,8 @@
+# EXPECT: zones.device_class: auto is not supported in this release
+# RULE: SCHEMA
+# ha-surface.md 3.3: auto stays a build error until a host test has proven it.
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    device_class: auto

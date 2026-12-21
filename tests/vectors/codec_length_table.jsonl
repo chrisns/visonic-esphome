@@ -1,0 +1,289 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "codec_length_table", "reflects": "pl31.codec.PANEL_LENGTHS, PANEL_F4_LENGTHS", "count": 288, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "codec-12-0001", "fn": "codec_length_table", "src": "designed", "cls": 0, "sub": -1, "x_known": false}
+{"id": "codec-12-0002", "fn": "codec_length_table", "src": "designed", "cls": 1, "sub": -1, "x_known": false}
+{"id": "codec-12-0003", "fn": "codec_length_table", "src": "designed", "cls": 10, "sub": -1, "x_known": false}
+{"id": "codec-12-0004", "fn": "codec_length_table", "src": "designed", "cls": 100, "sub": -1, "x_known": false}
+{"id": "codec-12-0005", "fn": "codec_length_table", "src": "designed", "cls": 101, "sub": -1, "x_known": false}
+{"id": "codec-12-0006", "fn": "codec_length_table", "src": "designed", "cls": 102, "sub": -1, "x_known": false}
+{"id": "codec-12-0007", "fn": "codec_length_table", "src": "designed", "cls": 103, "sub": -1, "x_known": false}
+{"id": "codec-12-0008", "fn": "codec_length_table", "src": "designed", "cls": 104, "sub": -1, "x_known": false}
+{"id": "codec-12-0009", "fn": "codec_length_table", "src": "designed", "cls": 105, "sub": -1, "x_known": false}
+{"id": "codec-12-0010", "fn": "codec_length_table", "src": "designed", "cls": 106, "sub": -1, "x_known": false}
+{"id": "codec-12-0011", "fn": "codec_length_table", "src": "designed", "cls": 107, "sub": -1, "x_known": false}
+{"id": "codec-12-0012", "fn": "codec_length_table", "src": "designed", "cls": 108, "sub": -1, "x_known": false}
+{"id": "codec-12-0013", "fn": "codec_length_table", "src": "designed", "cls": 109, "sub": -1, "x_known": false}
+{"id": "codec-12-0014", "fn": "codec_length_table", "src": "designed", "cls": 11, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0015", "fn": "codec_length_table", "src": "designed", "cls": 110, "sub": -1, "x_known": false}
+{"id": "codec-12-0016", "fn": "codec_length_table", "src": "designed", "cls": 111, "sub": -1, "x_known": false}
+{"id": "codec-12-0017", "fn": "codec_length_table", "src": "designed", "cls": 112, "sub": -1, "x_known": false}
+{"id": "codec-12-0018", "fn": "codec_length_table", "src": "designed", "cls": 113, "sub": -1, "x_known": false}
+{"id": "codec-12-0019", "fn": "codec_length_table", "src": "designed", "cls": 114, "sub": -1, "x_known": false}
+{"id": "codec-12-0020", "fn": "codec_length_table", "src": "designed", "cls": 115, "sub": -1, "x_known": false}
+{"id": "codec-12-0021", "fn": "codec_length_table", "src": "designed", "cls": 116, "sub": -1, "x_known": false}
+{"id": "codec-12-0022", "fn": "codec_length_table", "src": "designed", "cls": 117, "sub": -1, "x_known": false}
+{"id": "codec-12-0023", "fn": "codec_length_table", "src": "designed", "cls": 118, "sub": -1, "x_known": false}
+{"id": "codec-12-0024", "fn": "codec_length_table", "src": "designed", "cls": 119, "sub": -1, "x_known": false}
+{"id": "codec-12-0025", "fn": "codec_length_table", "src": "designed", "cls": 12, "sub": -1, "x_known": false}
+{"id": "codec-12-0026", "fn": "codec_length_table", "src": "designed", "cls": 120, "sub": -1, "x_known": false}
+{"id": "codec-12-0027", "fn": "codec_length_table", "src": "designed", "cls": 121, "sub": -1, "x_known": false}
+{"id": "codec-12-0028", "fn": "codec_length_table", "src": "designed", "cls": 122, "sub": -1, "x_known": false}
+{"id": "codec-12-0029", "fn": "codec_length_table", "src": "designed", "cls": 123, "sub": -1, "x_known": false}
+{"id": "codec-12-0030", "fn": "codec_length_table", "src": "designed", "cls": 124, "sub": -1, "x_known": false}
+{"id": "codec-12-0031", "fn": "codec_length_table", "src": "designed", "cls": 125, "sub": -1, "x_known": false}
+{"id": "codec-12-0032", "fn": "codec_length_table", "src": "designed", "cls": 126, "sub": -1, "x_known": false}
+{"id": "codec-12-0033", "fn": "codec_length_table", "src": "designed", "cls": 127, "sub": -1, "x_known": false}
+{"id": "codec-12-0034", "fn": "codec_length_table", "src": "designed", "cls": 128, "sub": -1, "x_known": false}
+{"id": "codec-12-0035", "fn": "codec_length_table", "src": "designed", "cls": 129, "sub": -1, "x_known": false}
+{"id": "codec-12-0036", "fn": "codec_length_table", "src": "designed", "cls": 13, "sub": -1, "x_known": false}
+{"id": "codec-12-0037", "fn": "codec_length_table", "src": "designed", "cls": 130, "sub": -1, "x_known": false}
+{"id": "codec-12-0038", "fn": "codec_length_table", "src": "designed", "cls": 131, "sub": -1, "x_known": false}
+{"id": "codec-12-0039", "fn": "codec_length_table", "src": "designed", "cls": 132, "sub": -1, "x_known": false}
+{"id": "codec-12-0040", "fn": "codec_length_table", "src": "designed", "cls": 133, "sub": -1, "x_known": false}
+{"id": "codec-12-0041", "fn": "codec_length_table", "src": "designed", "cls": 134, "sub": -1, "x_known": false}
+{"id": "codec-12-0042", "fn": "codec_length_table", "src": "designed", "cls": 135, "sub": -1, "x_known": false}
+{"id": "codec-12-0043", "fn": "codec_length_table", "src": "designed", "cls": 136, "sub": -1, "x_known": false}
+{"id": "codec-12-0044", "fn": "codec_length_table", "src": "designed", "cls": 137, "sub": -1, "x_known": false}
+{"id": "codec-12-0045", "fn": "codec_length_table", "src": "designed", "cls": 138, "sub": -1, "x_known": false}
+{"id": "codec-12-0046", "fn": "codec_length_table", "src": "designed", "cls": 139, "sub": -1, "x_known": false}
+{"id": "codec-12-0047", "fn": "codec_length_table", "src": "designed", "cls": 14, "sub": -1, "x_known": false}
+{"id": "codec-12-0048", "fn": "codec_length_table", "src": "designed", "cls": 140, "sub": -1, "x_known": false}
+{"id": "codec-12-0049", "fn": "codec_length_table", "src": "designed", "cls": 141, "sub": -1, "x_known": false}
+{"id": "codec-12-0050", "fn": "codec_length_table", "src": "designed", "cls": 142, "sub": -1, "x_known": false}
+{"id": "codec-12-0051", "fn": "codec_length_table", "src": "designed", "cls": 143, "sub": -1, "x_known": false}
+{"id": "codec-12-0052", "fn": "codec_length_table", "src": "designed", "cls": 144, "sub": -1, "x_known": false}
+{"id": "codec-12-0053", "fn": "codec_length_table", "src": "designed", "cls": 145, "sub": -1, "x_known": false}
+{"id": "codec-12-0054", "fn": "codec_length_table", "src": "designed", "cls": 146, "sub": -1, "x_known": false}
+{"id": "codec-12-0055", "fn": "codec_length_table", "src": "designed", "cls": 147, "sub": -1, "x_known": false}
+{"id": "codec-12-0056", "fn": "codec_length_table", "src": "designed", "cls": 148, "sub": -1, "x_known": false}
+{"id": "codec-12-0057", "fn": "codec_length_table", "src": "designed", "cls": 149, "sub": -1, "x_known": false}
+{"id": "codec-12-0058", "fn": "codec_length_table", "src": "designed", "cls": 15, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0059", "fn": "codec_length_table", "src": "designed", "cls": 150, "sub": -1, "x_known": false}
+{"id": "codec-12-0060", "fn": "codec_length_table", "src": "designed", "cls": 151, "sub": -1, "x_known": false}
+{"id": "codec-12-0061", "fn": "codec_length_table", "src": "designed", "cls": 152, "sub": -1, "x_known": false}
+{"id": "codec-12-0062", "fn": "codec_length_table", "src": "designed", "cls": 153, "sub": -1, "x_known": false}
+{"id": "codec-12-0063", "fn": "codec_length_table", "src": "designed", "cls": 154, "sub": -1, "x_known": false}
+{"id": "codec-12-0064", "fn": "codec_length_table", "src": "designed", "cls": 155, "sub": -1, "x_known": false}
+{"id": "codec-12-0065", "fn": "codec_length_table", "src": "designed", "cls": 156, "sub": -1, "x_known": false}
+{"id": "codec-12-0066", "fn": "codec_length_table", "src": "designed", "cls": 157, "sub": -1, "x_known": false}
+{"id": "codec-12-0067", "fn": "codec_length_table", "src": "designed", "cls": 158, "sub": -1, "x_known": false}
+{"id": "codec-12-0068", "fn": "codec_length_table", "src": "designed", "cls": 159, "sub": -1, "x_known": false}
+{"id": "codec-12-0069", "fn": "codec_length_table", "src": "designed", "cls": 16, "sub": -1, "x_known": false}
+{"id": "codec-12-0070", "fn": "codec_length_table", "src": "designed", "cls": 160, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0071", "fn": "codec_length_table", "src": "designed", "cls": 161, "sub": -1, "x_known": false}
+{"id": "codec-12-0072", "fn": "codec_length_table", "src": "designed", "cls": 162, "sub": -1, "x_known": false}
+{"id": "codec-12-0073", "fn": "codec_length_table", "src": "designed", "cls": 163, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0074", "fn": "codec_length_table", "src": "designed", "cls": 164, "sub": -1, "x_known": false}
+{"id": "codec-12-0075", "fn": "codec_length_table", "src": "designed", "cls": 165, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0076", "fn": "codec_length_table", "src": "designed", "cls": 166, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0077", "fn": "codec_length_table", "src": "designed", "cls": 167, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0078", "fn": "codec_length_table", "src": "designed", "cls": 168, "sub": -1, "x_known": false}
+{"id": "codec-12-0079", "fn": "codec_length_table", "src": "designed", "cls": 169, "sub": -1, "x_known": false}
+{"id": "codec-12-0080", "fn": "codec_length_table", "src": "designed", "cls": 17, "sub": -1, "x_known": false}
+{"id": "codec-12-0081", "fn": "codec_length_table", "src": "designed", "cls": 170, "sub": -1, "x_known": false}
+{"id": "codec-12-0082", "fn": "codec_length_table", "src": "designed", "cls": 171, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0083", "fn": "codec_length_table", "src": "designed", "cls": 172, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0084", "fn": "codec_length_table", "src": "designed", "cls": 173, "sub": -1, "x_known": true, "x_length": 15, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0085", "fn": "codec_length_table", "src": "designed", "cls": 174, "sub": -1, "x_known": false}
+{"id": "codec-12-0086", "fn": "codec_length_table", "src": "designed", "cls": 175, "sub": -1, "x_known": false}
+{"id": "codec-12-0087", "fn": "codec_length_table", "src": "designed", "cls": 176, "sub": -1, "x_known": true, "x_length": 8, "x_varpos": 4, "x_flexible": 2, "x_check": true}
+{"id": "codec-12-0088", "fn": "codec_length_table", "src": "designed", "cls": 177, "sub": -1, "x_known": false}
+{"id": "codec-12-0089", "fn": "codec_length_table", "src": "designed", "cls": 178, "sub": -1, "x_known": false}
+{"id": "codec-12-0090", "fn": "codec_length_table", "src": "designed", "cls": 179, "sub": -1, "x_known": false}
+{"id": "codec-12-0091", "fn": "codec_length_table", "src": "designed", "cls": 18, "sub": -1, "x_known": false}
+{"id": "codec-12-0092", "fn": "codec_length_table", "src": "designed", "cls": 180, "sub": -1, "x_known": false}
+{"id": "codec-12-0093", "fn": "codec_length_table", "src": "designed", "cls": 181, "sub": -1, "x_known": false}
+{"id": "codec-12-0094", "fn": "codec_length_table", "src": "designed", "cls": 182, "sub": -1, "x_known": false}
+{"id": "codec-12-0095", "fn": "codec_length_table", "src": "designed", "cls": 183, "sub": -1, "x_known": false}
+{"id": "codec-12-0096", "fn": "codec_length_table", "src": "designed", "cls": 184, "sub": -1, "x_known": false}
+{"id": "codec-12-0097", "fn": "codec_length_table", "src": "designed", "cls": 185, "sub": -1, "x_known": false}
+{"id": "codec-12-0098", "fn": "codec_length_table", "src": "designed", "cls": 186, "sub": -1, "x_known": false}
+{"id": "codec-12-0099", "fn": "codec_length_table", "src": "designed", "cls": 187, "sub": -1, "x_known": false}
+{"id": "codec-12-0100", "fn": "codec_length_table", "src": "designed", "cls": 188, "sub": -1, "x_known": false}
+{"id": "codec-12-0101", "fn": "codec_length_table", "src": "designed", "cls": 189, "sub": -1, "x_known": false}
+{"id": "codec-12-0102", "fn": "codec_length_table", "src": "designed", "cls": 19, "sub": -1, "x_known": false}
+{"id": "codec-12-0103", "fn": "codec_length_table", "src": "designed", "cls": 190, "sub": -1, "x_known": false}
+{"id": "codec-12-0104", "fn": "codec_length_table", "src": "designed", "cls": 191, "sub": -1, "x_known": false}
+{"id": "codec-12-0105", "fn": "codec_length_table", "src": "designed", "cls": 192, "sub": -1, "x_known": true, "x_length": 5, "x_varpos": 2, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0106", "fn": "codec_length_table", "src": "designed", "cls": 193, "sub": -1, "x_known": false}
+{"id": "codec-12-0107", "fn": "codec_length_table", "src": "designed", "cls": 194, "sub": -1, "x_known": false}
+{"id": "codec-12-0108", "fn": "codec_length_table", "src": "designed", "cls": 195, "sub": -1, "x_known": false}
+{"id": "codec-12-0109", "fn": "codec_length_table", "src": "designed", "cls": 196, "sub": -1, "x_known": false}
+{"id": "codec-12-0110", "fn": "codec_length_table", "src": "designed", "cls": 197, "sub": -1, "x_known": false}
+{"id": "codec-12-0111", "fn": "codec_length_table", "src": "designed", "cls": 198, "sub": -1, "x_known": false}
+{"id": "codec-12-0112", "fn": "codec_length_table", "src": "designed", "cls": 199, "sub": -1, "x_known": false}
+{"id": "codec-12-0113", "fn": "codec_length_table", "src": "designed", "cls": 2, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0114", "fn": "codec_length_table", "src": "designed", "cls": 20, "sub": -1, "x_known": false}
+{"id": "codec-12-0115", "fn": "codec_length_table", "src": "designed", "cls": 200, "sub": -1, "x_known": false}
+{"id": "codec-12-0116", "fn": "codec_length_table", "src": "designed", "cls": 201, "sub": -1, "x_known": false}
+{"id": "codec-12-0117", "fn": "codec_length_table", "src": "designed", "cls": 202, "sub": -1, "x_known": false}
+{"id": "codec-12-0118", "fn": "codec_length_table", "src": "designed", "cls": 203, "sub": -1, "x_known": false}
+{"id": "codec-12-0119", "fn": "codec_length_table", "src": "designed", "cls": 204, "sub": -1, "x_known": false}
+{"id": "codec-12-0120", "fn": "codec_length_table", "src": "designed", "cls": 205, "sub": -1, "x_known": false}
+{"id": "codec-12-0121", "fn": "codec_length_table", "src": "designed", "cls": 206, "sub": -1, "x_known": false}
+{"id": "codec-12-0122", "fn": "codec_length_table", "src": "designed", "cls": 207, "sub": -1, "x_known": false}
+{"id": "codec-12-0123", "fn": "codec_length_table", "src": "designed", "cls": 208, "sub": -1, "x_known": false}
+{"id": "codec-12-0124", "fn": "codec_length_table", "src": "designed", "cls": 209, "sub": -1, "x_known": false}
+{"id": "codec-12-0125", "fn": "codec_length_table", "src": "designed", "cls": 21, "sub": -1, "x_known": false}
+{"id": "codec-12-0126", "fn": "codec_length_table", "src": "designed", "cls": 210, "sub": -1, "x_known": false}
+{"id": "codec-12-0127", "fn": "codec_length_table", "src": "designed", "cls": 211, "sub": -1, "x_known": false}
+{"id": "codec-12-0128", "fn": "codec_length_table", "src": "designed", "cls": 212, "sub": -1, "x_known": false}
+{"id": "codec-12-0129", "fn": "codec_length_table", "src": "designed", "cls": 213, "sub": -1, "x_known": false}
+{"id": "codec-12-0130", "fn": "codec_length_table", "src": "designed", "cls": 214, "sub": -1, "x_known": false}
+{"id": "codec-12-0131", "fn": "codec_length_table", "src": "designed", "cls": 215, "sub": -1, "x_known": false}
+{"id": "codec-12-0132", "fn": "codec_length_table", "src": "designed", "cls": 216, "sub": -1, "x_known": false}
+{"id": "codec-12-0133", "fn": "codec_length_table", "src": "designed", "cls": 217, "sub": -1, "x_known": false}
+{"id": "codec-12-0134", "fn": "codec_length_table", "src": "designed", "cls": 218, "sub": -1, "x_known": false}
+{"id": "codec-12-0135", "fn": "codec_length_table", "src": "designed", "cls": 219, "sub": -1, "x_known": false}
+{"id": "codec-12-0136", "fn": "codec_length_table", "src": "designed", "cls": 22, "sub": -1, "x_known": false}
+{"id": "codec-12-0137", "fn": "codec_length_table", "src": "designed", "cls": 220, "sub": -1, "x_known": false}
+{"id": "codec-12-0138", "fn": "codec_length_table", "src": "designed", "cls": 221, "sub": -1, "x_known": false}
+{"id": "codec-12-0139", "fn": "codec_length_table", "src": "designed", "cls": 222, "sub": -1, "x_known": false}
+{"id": "codec-12-0140", "fn": "codec_length_table", "src": "designed", "cls": 223, "sub": -1, "x_known": false}
+{"id": "codec-12-0141", "fn": "codec_length_table", "src": "designed", "cls": 224, "sub": -1, "x_known": true, "x_length": 11, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0142", "fn": "codec_length_table", "src": "designed", "cls": 225, "sub": -1, "x_known": true, "x_length": 7, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0143", "fn": "codec_length_table", "src": "designed", "cls": 226, "sub": -1, "x_known": false}
+{"id": "codec-12-0144", "fn": "codec_length_table", "src": "designed", "cls": 227, "sub": -1, "x_known": false}
+{"id": "codec-12-0145", "fn": "codec_length_table", "src": "designed", "cls": 228, "sub": -1, "x_known": false}
+{"id": "codec-12-0146", "fn": "codec_length_table", "src": "designed", "cls": 229, "sub": -1, "x_known": false}
+{"id": "codec-12-0147", "fn": "codec_length_table", "src": "designed", "cls": 23, "sub": -1, "x_known": false}
+{"id": "codec-12-0148", "fn": "codec_length_table", "src": "designed", "cls": 230, "sub": -1, "x_known": false}
+{"id": "codec-12-0149", "fn": "codec_length_table", "src": "designed", "cls": 231, "sub": -1, "x_known": false}
+{"id": "codec-12-0150", "fn": "codec_length_table", "src": "designed", "cls": 232, "sub": -1, "x_known": false}
+{"id": "codec-12-0151", "fn": "codec_length_table", "src": "designed", "cls": 233, "sub": -1, "x_known": false}
+{"id": "codec-12-0152", "fn": "codec_length_table", "src": "designed", "cls": 234, "sub": -1, "x_known": false}
+{"id": "codec-12-0153", "fn": "codec_length_table", "src": "designed", "cls": 235, "sub": -1, "x_known": false}
+{"id": "codec-12-0154", "fn": "codec_length_table", "src": "designed", "cls": 236, "sub": -1, "x_known": false}
+{"id": "codec-12-0155", "fn": "codec_length_table", "src": "designed", "cls": 237, "sub": -1, "x_known": false}
+{"id": "codec-12-0156", "fn": "codec_length_table", "src": "designed", "cls": 238, "sub": -1, "x_known": false}
+{"id": "codec-12-0157", "fn": "codec_length_table", "src": "designed", "cls": 239, "sub": -1, "x_known": false}
+{"id": "codec-12-0158", "fn": "codec_length_table", "src": "designed", "cls": 24, "sub": -1, "x_known": false}
+{"id": "codec-12-0159", "fn": "codec_length_table", "src": "designed", "cls": 240, "sub": -1, "x_known": false}
+{"id": "codec-12-0160", "fn": "codec_length_table", "src": "designed", "cls": 241, "sub": -1, "x_known": true, "x_length": 9, "x_varpos": 0, "x_flexible": 0, "x_check": false}
+{"id": "codec-12-0161", "fn": "codec_length_table", "src": "designed", "cls": 242, "sub": -1, "x_known": false}
+{"id": "codec-12-0162", "fn": "codec_length_table", "src": "designed", "cls": 243, "sub": -1, "x_known": false}
+{"id": "codec-12-0163", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": -1, "x_known": false}
+{"id": "codec-12-0164", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 0, "x_known": false}
+{"id": "codec-12-0165", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 10, "x_known": false}
+{"id": "codec-12-0166", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 11, "x_known": false}
+{"id": "codec-12-0167", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 12, "x_known": false}
+{"id": "codec-12-0168", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 13, "x_known": false}
+{"id": "codec-12-0169", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 14, "x_known": false}
+{"id": "codec-12-0170", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 15, "x_known": false}
+{"id": "codec-12-0171", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 16, "x_known": false}
+{"id": "codec-12-0172", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 17, "x_known": false}
+{"id": "codec-12-0173", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 18, "x_known": false}
+{"id": "codec-12-0174", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 19, "x_known": false}
+{"id": "codec-12-0175", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 1, "x_known": true, "x_length": 9, "x_varpos": 0, "x_flexible": 0, "x_check": false}
+{"id": "codec-12-0176", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 20, "x_known": false}
+{"id": "codec-12-0177", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 21, "x_known": true, "x_length": 12, "x_varpos": 0, "x_flexible": 0, "x_check": false}
+{"id": "codec-12-0178", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 22, "x_known": false}
+{"id": "codec-12-0179", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 23, "x_known": false}
+{"id": "codec-12-0180", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 24, "x_known": false}
+{"id": "codec-12-0181", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 25, "x_known": false}
+{"id": "codec-12-0182", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 26, "x_known": false}
+{"id": "codec-12-0183", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 27, "x_known": false}
+{"id": "codec-12-0184", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 28, "x_known": false}
+{"id": "codec-12-0185", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 29, "x_known": false}
+{"id": "codec-12-0186", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 2, "x_known": false}
+{"id": "codec-12-0187", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 30, "x_known": false}
+{"id": "codec-12-0188", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 31, "x_known": false}
+{"id": "codec-12-0189", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 3, "x_known": true, "x_length": 9, "x_varpos": 5, "x_flexible": 0, "x_check": false}
+{"id": "codec-12-0190", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 4, "x_known": false}
+{"id": "codec-12-0191", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 5, "x_known": true, "x_length": 9, "x_varpos": 5, "x_flexible": 0, "x_check": false}
+{"id": "codec-12-0192", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 6, "x_known": false}
+{"id": "codec-12-0193", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 7, "x_known": false}
+{"id": "codec-12-0194", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 8, "x_known": false}
+{"id": "codec-12-0195", "fn": "codec_length_table", "src": "designed", "cls": 244, "sub": 9, "x_known": false}
+{"id": "codec-12-0196", "fn": "codec_length_table", "src": "designed", "cls": 245, "sub": -1, "x_known": false}
+{"id": "codec-12-0197", "fn": "codec_length_table", "src": "designed", "cls": 246, "sub": -1, "x_known": false}
+{"id": "codec-12-0198", "fn": "codec_length_table", "src": "designed", "cls": 247, "sub": -1, "x_known": false}
+{"id": "codec-12-0199", "fn": "codec_length_table", "src": "designed", "cls": 248, "sub": -1, "x_known": false}
+{"id": "codec-12-0200", "fn": "codec_length_table", "src": "designed", "cls": 249, "sub": -1, "x_known": false}
+{"id": "codec-12-0201", "fn": "codec_length_table", "src": "designed", "cls": 25, "sub": -1, "x_known": false}
+{"id": "codec-12-0202", "fn": "codec_length_table", "src": "designed", "cls": 250, "sub": -1, "x_known": false}
+{"id": "codec-12-0203", "fn": "codec_length_table", "src": "designed", "cls": 251, "sub": -1, "x_known": false}
+{"id": "codec-12-0204", "fn": "codec_length_table", "src": "designed", "cls": 252, "sub": -1, "x_known": false}
+{"id": "codec-12-0205", "fn": "codec_length_table", "src": "designed", "cls": 253, "sub": -1, "x_known": false}
+{"id": "codec-12-0206", "fn": "codec_length_table", "src": "designed", "cls": 254, "sub": -1, "x_known": false}
+{"id": "codec-12-0207", "fn": "codec_length_table", "src": "designed", "cls": 255, "sub": -1, "x_known": false}
+{"id": "codec-12-0208", "fn": "codec_length_table", "src": "designed", "cls": 26, "sub": -1, "x_known": false}
+{"id": "codec-12-0209", "fn": "codec_length_table", "src": "designed", "cls": 27, "sub": -1, "x_known": false}
+{"id": "codec-12-0210", "fn": "codec_length_table", "src": "designed", "cls": 28, "sub": -1, "x_known": false}
+{"id": "codec-12-0211", "fn": "codec_length_table", "src": "designed", "cls": 29, "sub": -1, "x_known": false}
+{"id": "codec-12-0212", "fn": "codec_length_table", "src": "designed", "cls": 3, "sub": -1, "x_known": false}
+{"id": "codec-12-0213", "fn": "codec_length_table", "src": "designed", "cls": 30, "sub": -1, "x_known": false}
+{"id": "codec-12-0214", "fn": "codec_length_table", "src": "designed", "cls": 31, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0215", "fn": "codec_length_table", "src": "designed", "cls": 32, "sub": -1, "x_known": false}
+{"id": "codec-12-0216", "fn": "codec_length_table", "src": "designed", "cls": 33, "sub": -1, "x_known": false}
+{"id": "codec-12-0217", "fn": "codec_length_table", "src": "designed", "cls": 34, "sub": -1, "x_known": true, "x_length": 14, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0218", "fn": "codec_length_table", "src": "designed", "cls": 35, "sub": -1, "x_known": false}
+{"id": "codec-12-0219", "fn": "codec_length_table", "src": "designed", "cls": 36, "sub": -1, "x_known": false}
+{"id": "codec-12-0220", "fn": "codec_length_table", "src": "designed", "cls": 37, "sub": -1, "x_known": true, "x_length": 14, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0221", "fn": "codec_length_table", "src": "designed", "cls": 38, "sub": -1, "x_known": false}
+{"id": "codec-12-0222", "fn": "codec_length_table", "src": "designed", "cls": 39, "sub": -1, "x_known": false}
+{"id": "codec-12-0223", "fn": "codec_length_table", "src": "designed", "cls": 4, "sub": -1, "x_known": false}
+{"id": "codec-12-0224", "fn": "codec_length_table", "src": "designed", "cls": 40, "sub": -1, "x_known": false}
+{"id": "codec-12-0225", "fn": "codec_length_table", "src": "designed", "cls": 41, "sub": -1, "x_known": false}
+{"id": "codec-12-0226", "fn": "codec_length_table", "src": "designed", "cls": 42, "sub": -1, "x_known": false}
+{"id": "codec-12-0227", "fn": "codec_length_table", "src": "designed", "cls": 43, "sub": -1, "x_known": false}
+{"id": "codec-12-0228", "fn": "codec_length_table", "src": "designed", "cls": 44, "sub": -1, "x_known": false}
+{"id": "codec-12-0229", "fn": "codec_length_table", "src": "designed", "cls": 45, "sub": -1, "x_known": false}
+{"id": "codec-12-0230", "fn": "codec_length_table", "src": "designed", "cls": 46, "sub": -1, "x_known": false}
+{"id": "codec-12-0231", "fn": "codec_length_table", "src": "designed", "cls": 47, "sub": -1, "x_known": false}
+{"id": "codec-12-0232", "fn": "codec_length_table", "src": "designed", "cls": 48, "sub": -1, "x_known": false}
+{"id": "codec-12-0233", "fn": "codec_length_table", "src": "designed", "cls": 49, "sub": -1, "x_known": false}
+{"id": "codec-12-0234", "fn": "codec_length_table", "src": "designed", "cls": 5, "sub": -1, "x_known": false}
+{"id": "codec-12-0235", "fn": "codec_length_table", "src": "designed", "cls": 50, "sub": -1, "x_known": false}
+{"id": "codec-12-0236", "fn": "codec_length_table", "src": "designed", "cls": 51, "sub": -1, "x_known": true, "x_length": 14, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0237", "fn": "codec_length_table", "src": "designed", "cls": 52, "sub": -1, "x_known": false}
+{"id": "codec-12-0238", "fn": "codec_length_table", "src": "designed", "cls": 53, "sub": -1, "x_known": false}
+{"id": "codec-12-0239", "fn": "codec_length_table", "src": "designed", "cls": 54, "sub": -1, "x_known": false}
+{"id": "codec-12-0240", "fn": "codec_length_table", "src": "designed", "cls": 55, "sub": -1, "x_known": false}
+{"id": "codec-12-0241", "fn": "codec_length_table", "src": "designed", "cls": 56, "sub": -1, "x_known": false}
+{"id": "codec-12-0242", "fn": "codec_length_table", "src": "designed", "cls": 57, "sub": -1, "x_known": false}
+{"id": "codec-12-0243", "fn": "codec_length_table", "src": "designed", "cls": 58, "sub": -1, "x_known": false}
+{"id": "codec-12-0244", "fn": "codec_length_table", "src": "designed", "cls": 59, "sub": -1, "x_known": false}
+{"id": "codec-12-0245", "fn": "codec_length_table", "src": "designed", "cls": 6, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0246", "fn": "codec_length_table", "src": "designed", "cls": 60, "sub": -1, "x_known": true, "x_length": 14, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0247", "fn": "codec_length_table", "src": "designed", "cls": 61, "sub": -1, "x_known": false}
+{"id": "codec-12-0248", "fn": "codec_length_table", "src": "designed", "cls": 62, "sub": -1, "x_known": false}
+{"id": "codec-12-0249", "fn": "codec_length_table", "src": "designed", "cls": 63, "sub": -1, "x_known": true, "x_length": 7, "x_varpos": 4, "x_flexible": 5, "x_check": true}
+{"id": "codec-12-0250", "fn": "codec_length_table", "src": "designed", "cls": 64, "sub": -1, "x_known": false}
+{"id": "codec-12-0251", "fn": "codec_length_table", "src": "designed", "cls": 65, "sub": -1, "x_known": false}
+{"id": "codec-12-0252", "fn": "codec_length_table", "src": "designed", "cls": 66, "sub": -1, "x_known": false}
+{"id": "codec-12-0253", "fn": "codec_length_table", "src": "designed", "cls": 67, "sub": -1, "x_known": false}
+{"id": "codec-12-0254", "fn": "codec_length_table", "src": "designed", "cls": 68, "sub": -1, "x_known": false}
+{"id": "codec-12-0255", "fn": "codec_length_table", "src": "designed", "cls": 69, "sub": -1, "x_known": false}
+{"id": "codec-12-0256", "fn": "codec_length_table", "src": "designed", "cls": 7, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0257", "fn": "codec_length_table", "src": "designed", "cls": 70, "sub": -1, "x_known": false}
+{"id": "codec-12-0258", "fn": "codec_length_table", "src": "designed", "cls": 71, "sub": -1, "x_known": false}
+{"id": "codec-12-0259", "fn": "codec_length_table", "src": "designed", "cls": 72, "sub": -1, "x_known": false}
+{"id": "codec-12-0260", "fn": "codec_length_table", "src": "designed", "cls": 73, "sub": -1, "x_known": false}
+{"id": "codec-12-0261", "fn": "codec_length_table", "src": "designed", "cls": 74, "sub": -1, "x_known": false}
+{"id": "codec-12-0262", "fn": "codec_length_table", "src": "designed", "cls": 75, "sub": -1, "x_known": false}
+{"id": "codec-12-0263", "fn": "codec_length_table", "src": "designed", "cls": 76, "sub": -1, "x_known": false}
+{"id": "codec-12-0264", "fn": "codec_length_table", "src": "designed", "cls": 77, "sub": -1, "x_known": false}
+{"id": "codec-12-0265", "fn": "codec_length_table", "src": "designed", "cls": 78, "sub": -1, "x_known": false}
+{"id": "codec-12-0266", "fn": "codec_length_table", "src": "designed", "cls": 79, "sub": -1, "x_known": false}
+{"id": "codec-12-0267", "fn": "codec_length_table", "src": "designed", "cls": 8, "sub": -1, "x_known": true, "x_length": 0, "x_varpos": 0, "x_flexible": 0, "x_check": true}
+{"id": "codec-12-0268", "fn": "codec_length_table", "src": "designed", "cls": 80, "sub": -1, "x_known": false}
+{"id": "codec-12-0269", "fn": "codec_length_table", "src": "designed", "cls": 81, "sub": -1, "x_known": false}
+{"id": "codec-12-0270", "fn": "codec_length_table", "src": "designed", "cls": 82, "sub": -1, "x_known": false}
+{"id": "codec-12-0271", "fn": "codec_length_table", "src": "designed", "cls": 83, "sub": -1, "x_known": false}
+{"id": "codec-12-0272", "fn": "codec_length_table", "src": "designed", "cls": 84, "sub": -1, "x_known": false}
+{"id": "codec-12-0273", "fn": "codec_length_table", "src": "designed", "cls": 85, "sub": -1, "x_known": false}
+{"id": "codec-12-0274", "fn": "codec_length_table", "src": "designed", "cls": 86, "sub": -1, "x_known": false}
+{"id": "codec-12-0275", "fn": "codec_length_table", "src": "designed", "cls": 87, "sub": -1, "x_known": false}
+{"id": "codec-12-0276", "fn": "codec_length_table", "src": "designed", "cls": 88, "sub": -1, "x_known": false}
+{"id": "codec-12-0277", "fn": "codec_length_table", "src": "designed", "cls": 89, "sub": -1, "x_known": false}
+{"id": "codec-12-0278", "fn": "codec_length_table", "src": "designed", "cls": 9, "sub": -1, "x_known": false}
+{"id": "codec-12-0279", "fn": "codec_length_table", "src": "designed", "cls": 90, "sub": -1, "x_known": false}
+{"id": "codec-12-0280", "fn": "codec_length_table", "src": "designed", "cls": 91, "sub": -1, "x_known": false}
+{"id": "codec-12-0281", "fn": "codec_length_table", "src": "designed", "cls": 92, "sub": -1, "x_known": false}
+{"id": "codec-12-0282", "fn": "codec_length_table", "src": "designed", "cls": 93, "sub": -1, "x_known": false}
+{"id": "codec-12-0283", "fn": "codec_length_table", "src": "designed", "cls": 94, "sub": -1, "x_known": false}
+{"id": "codec-12-0284", "fn": "codec_length_table", "src": "designed", "cls": 95, "sub": -1, "x_known": false}
+{"id": "codec-12-0285", "fn": "codec_length_table", "src": "designed", "cls": 96, "sub": -1, "x_known": false}
+{"id": "codec-12-0286", "fn": "codec_length_table", "src": "designed", "cls": 97, "sub": -1, "x_known": false}
+{"id": "codec-12-0287", "fn": "codec_length_table", "src": "designed", "cls": 98, "sub": -1, "x_known": false}
+{"id": "codec-12-0288", "fn": "codec_length_table", "src": "designed", "cls": 99, "sub": -1, "x_known": false}

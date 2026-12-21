@@ -1,0 +1,7 @@
+# EXPECT: home_assistant.allow_arm is not written in the YAML
+# RULE: R20
+# The whole block left to its defaults.
+packages:
+  base: !include base.yaml
+visonic:
+  home_assistant: !remove

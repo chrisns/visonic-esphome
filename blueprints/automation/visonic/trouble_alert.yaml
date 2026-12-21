@@ -1,0 +1,132 @@
+blueprint:
+  name: "Visonic: low battery, tamper and trouble alerts"
+  description: >-
+    Pushes the panel's own trouble events as they happen: low battery, tamper, mains power,
+    radio jamming, lost communication and other trouble, with the device that reported it, and
+    a quieter push when each clears. Optionally sends a daily summary of every sensor you pick
+    that is still in trouble (for example each zone's `battery low`, `trouble` and `tamper`
+    sensors and `Panel trouble`).
+
+    It listens to `esphome.visonic_panel_event`, which the visonic-esphome firmware fires for
+    every panel event.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/trouble_alert.yaml
+  input:
+    alarm_panel:
+      name: Alarm panel
+      description: >-
+        The firmware's alarm panel entity. Only events from its board count: another ESPHome
+        node that fires the same event names is ignored.
+      selector:
+        entity:
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+    categories:
+      name: Which events
+      default: [battery, tamper, power, jamming, comms, trouble]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Low battery
+              value: battery
+            - label: Tamper
+              value: tamper
+            - label: Mains power
+              value: power
+            - label: Radio jamming
+              value: jamming
+            - label: Lost communication
+              value: comms
+            - label: Other trouble
+              value: trouble
+    include_restores:
+      name: Also push when it clears
+      default: true
+      selector:
+        boolean: {}
+    summary_sensors:
+      name: Sensors for the daily summary
+      description: Leave empty for no daily summary.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: esphome
+              domain: binary_sensor
+              device_class: [battery, problem, tamper]
+    summary_time:
+      name: Daily summary time
+      default: "09:00:00"
+      selector:
+        time: {}
+    notify_device:
+      name: Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: queued
+max: 20
+
+triggers:
+  - trigger: event
+    event_type: esphome.visonic_panel_event
+    event_data:
+      action: panelupdate
+    id: event
+  - trigger: time
+    at: !input summary_time
+    id: summary
+
+variables:
+  alarm_panel: !input alarm_panel
+  # The board's device id; every esphome.* event carries the id of the node that fired it.
+  alarm_device: "{{ device_id(alarm_panel) or '' }}"
+  categories: !input categories
+  include_restores: !input include_restores
+  summary_sensors: !input summary_sensors
+  notify_device: !input notify_device
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+  in_trouble: "{{ summary_sensors | select('is_state', 'on') | map('state_attr', 'friendly_name') | list }}"
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% if trigger.id == 'summary' %}{{ in_trouble | length > 0 }}
+      {% else %}{{ alarm_device != '' and trigger.event.data.get('device_id') == alarm_device
+                   and trigger.event.data.get('category') in categories
+                   and (include_restores or trigger.event.data.get('restore') != '1') }}{% endif %}
+
+actions:
+  - if: "{{ trigger.id == 'summary' }}"
+    then:
+      - action: "{{ notify_service }}"
+        data:
+          title: Alarm needs attention
+          message: "{{ in_trouble | join(', ') }}."
+          data:
+            tag: visonic-trouble-summary
+            group: visonic-trouble
+    else:
+      - variables:
+          d: "{{ trigger.event.data }}"
+          restore: "{{ d.get('restore') == '1' }}"
+          title: >-
+            {{ {'tamper': 'Alarm tamper', 'battery': 'Alarm battery', 'power': 'Alarm power',
+                'jamming': 'Alarm radio jamming', 'comms': 'Alarm communication',
+                'trouble': 'Alarm trouble'}.get(d.category, 'Alarm') ~ (' cleared' if restore else '') }}
+      - action: "{{ notify_service }}"
+        data:
+          title: "{{ title }}"
+          message: "{{ d.event }}: {{ d.name }}."
+          data:
+            tag: "visonic-{{ d.category }}-{{ d.get('zone') or d.name }}"
+            group: visonic-trouble
+            push:
+              interruption-level: "{{ 'passive' if restore else 'active' }}"

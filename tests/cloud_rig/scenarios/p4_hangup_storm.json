@@ -1,0 +1,19 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: the cloud hangs up 2 s after every status read. The uplink redials after 1 s each time and never loses a keep-alive.",
+ "cloud": {
+  "profile": "hangup_storm",
+  "args": [
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

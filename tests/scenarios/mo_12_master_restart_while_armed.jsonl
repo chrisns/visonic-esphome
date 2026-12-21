@@ -1,0 +1,725 @@
+{"description":"Armed away, then the master is stopped for 20 s and started again, as a host restart does. The strict panel refuses a download login while armed, so the master gets access denied and asks again with the same code every few seconds without end: it never learns the panel state. After 60 s somebody disarms at the keypad and the master then starts normally. That a real panel refuses the login while armed is a guess.","download_code_given":true,"epoch":"2026-03-14T09:26:53","exact_time":true,"expect_violations":"ack_missing: ab (at most 4); ack_missing: b0 B0 03 42 (at most 2); login_while_armed (at most 6); min_gap: e1 (at most 2)","hash_seed":0,"id":"MO-12","kind":"scenario","leans_on":"D01(parser) D09(live) D11(live) D14(live) D15(live) L04(guess) L05(live) L06(guess) L08(live) P01(live) P02(guess) S01(parser) S13(parser) S14(parser) S17(guess) S02(guess) D04(guess) L03(guess) R02(guess) R06(parser)","leans_on_tags":"live 7, parser 5, guess 8","master":"pyvisonic 4.1.6","master_baud":38400,"name":"master_restart_while_armed","oracle_tag":"esphome-port-oracle-1","panel_baud":38400,"random_seed":20261217,"schema":1,"state_offset_us":125000,"state_sample_us":250000,"tie_rule":"first armed first"}
+{"t_ms":0,"t_us":0,"ch":"note","k":"script","text":"host: start the master, saved baud 38400"}
+{"t_ms":0,"t_us":0,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_PROTOCOL"}
+{"t_ms":0,"t_us":0,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_TRANSPORT"}
+{"t_ms":0,"t_us":0,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"open"}
+{"t_ms":0,"t_us":0,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"n":1,"note":"status request mask 08","w":"T16"}
+{"t_ms":0,"t_us":0,"ch":"state","k":"master","baud":38400,"by":"script","connected":false,"ha_state":"unknown","master":"up","mode":"PAUSED","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":0,"t_us":0,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"none"}
+{"t_ms":0,"t_us":0,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":0}
+{"t_ms":25,"t_us":25200,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":2,"note":"ack 02 43","re":1}
+{"t_ms":34,"t_us":34100,"ch":"panel","dir":"rx","hex":"0da50004000100000000000043120a","baud":38400,"n":3,"note":"A5 04 status","re":1,"unacked":"handover","wants_ack":true}
+{"t_ms":34,"t_us":34100,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"rx","ev":"connection","status":"CONNECTED"}
+{"t_ms":34,"t_us":34100,"ch":"note","k":"seq","counter":0,"frm":"Invalid","to":"LookForPowerlinkBridge"}
+{"t_ms":34,"t_us":34100,"ch":"panel","dir":"tx","hex":"0de1010043d90a","baud":38400,"n":4,"note":"bridge status probe","oracle_only":true}
+{"t_ms":34,"t_us":34100,"ch":"state","k":"master","baud":38400,"by":"rx","connected":false,"ha_state":"unknown","master":"up","mode":"STARTING","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":34,"t_us":34100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"LookForPowerlinkBridge"}
+{"t_ms":35,"t_us":35920,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":1}
+{"t_ms":224,"t_us":224100,"ch":"panel","dir":"tx","hex":"0de1010143d80a","baud":38400,"n":5,"note":"bridge status probe","oracle_only":true}
+{"t_ms":414,"t_us":414100,"ch":"panel","dir":"tx","hex":"0db001420b02ff080c060f000000ffff43920a","baud":38400,"n":6,"note":"B0 settings read 000f","oracle_only":true}
+{"t_ms":440,"t_us":440340,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":7,"note":"ack 02 43","oracle_only":true,"re":6}
+{"t_ms":452,"t_us":452880,"ch":"panel","dir":"rx","hex":"0db0034215ff08ff100f0001001000000001010000010056784143670a","baud":38400,"n":8,"note":"B0 03 42 setting 000f (download code)","oracle_only":true,"re":6,"wants_ack":true}
+{"t_ms":604,"t_us":604100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":8,"baud":38400,"n":9,"note":"ack 02","oracle_only":true}
+{"t_ms":1034,"t_us":1034100,"ch":"note","k":"seq","counter":0,"frm":"LookForPowerlinkBridge","to":"Reset"}
+{"t_ms":1034,"t_us":1034100,"ch":"note","k":"seq","counter":0,"frm":"Invalid","to":"InitialisePanel"}
+{"t_ms":1034,"t_us":1034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":2034,"t_us":2034100,"ch":"note","k":"seq","counter":0,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":2034,"t_us":2034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":10,"note":"exit","w":"T6a"}
+{"t_ms":2034,"t_us":2034100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":2056,"t_us":2056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":11,"note":"ack 02","re":10}
+{"t_ms":3534,"t_us":3534100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":12,"note":"stop","w":"T5"}
+{"t_ms":3556,"t_us":3556180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":13,"note":"ack 02","re":12}
+{"t_ms":4452,"t_us":4452880,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":2}
+{"t_ms":5034,"t_us":5034100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":14,"note":"download login","origin":"internal","w":"T6c"}
+{"t_ms":5037,"t_us":5037740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"24","status":7,"violations":2}
+{"t_ms":5058,"t_us":5058780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":15,"note":"ack 02","re":14}
+{"t_ms":5067,"t_us":5067420,"ch":"panel","dir":"rx","hex":"0d3cfd0a00003f0801000000730a","baud":38400,"n":16,"note":"3C panel info","re":14,"wants_ack":true}
+{"t_ms":5067,"t_us":5067420,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"PowerMaster 30","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":5076,"t_us":5076320,"ch":"panel","dir":"rx","hex":"0da70100006100000000000043b30a","baud":38400,"n":17,"note":"A7 installer programming","re":14,"wants_ack":true}
+{"t_ms":5534,"t_us":5534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":16,"baud":38400,"n":18,"note":"ack 02","w":"T3"}
+{"t_ms":5684,"t_us":5684100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":17,"baud":38400,"n":19,"note":"ack 02","w":"T3"}
+{"t_ms":6034,"t_us":6034100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"EPROMInitialiseDownload"}
+{"t_ms":6034,"t_us":6034100,"ch":"note","k":"seq","counter":0,"frm":"EPROMInitialiseDownload","to":"EPROMTriggerDownload"}
+{"t_ms":6034,"t_us":6034100,"ch":"note","k":"seq","counter":0,"frm":"EPROMTriggerDownload","to":"EPROMStartedDownload"}
+{"t_ms":6034,"t_us":6034100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":20,"note":"download login","origin":"internal","w":"T13"}
+{"t_ms":6034,"t_us":6034100,"ch":"state","k":"master","baud":38400,"by":"tx","connected":true,"ha_state":"unknown","master":"up","mode":"DOWNLOAD","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DOWNLOADING","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":6034,"t_us":6034100,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":0,"seq":"EPROMStartedDownload"}
+{"t_ms":6058,"t_us":6058780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":21,"note":"ack 02","re":20}
+{"t_ms":6067,"t_us":6067420,"ch":"panel","dir":"rx","hex":"0d3cfd0a00003f0801000000730a","baud":38400,"n":22,"note":"3C panel info","re":20,"wants_ack":true}
+{"t_ms":6184,"t_us":6184100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":22,"baud":38400,"n":23,"note":"ack 02","w":"T3"}
+{"t_ms":6334,"t_us":6334100,"ch":"panel","dir":"tx","hex":"0d3e04010100b000000000000b0a","baud":38400,"n":24,"note":"read block addr 260 len 1","w":"T2"}
+{"t_ms":6358,"t_us":6358780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":25,"note":"ack 02","re":24}
+{"t_ms":6365,"t_us":6365860,"ch":"panel","dir":"rx","hex":"0d3f04010101b90a","baud":38400,"n":26,"note":"3F block addr 260 len 1","re":24,"wants_ack":true}
+{"t_ms":6365,"t_us":6365860,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":1,"seq":"EPROMStartedDownload"}
+{"t_ms":6374,"t_us":6374100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":26,"baud":38400,"n":27,"note":"ack 02","w":"T3"}
+{"t_ms":6524,"t_us":6524100,"ch":"panel","dir":"tx","hex":"0d3e1c010100b00000000000f20a","baud":38400,"n":28,"note":"read block addr 284 len 1","w":"T2"}
+{"t_ms":6548,"t_us":6548780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":29,"note":"ack 02","re":28}
+{"t_ms":6555,"t_us":6555860,"ch":"panel","dir":"rx","hex":"0d3f1c010180220a","baud":38400,"n":30,"note":"3F block addr 284 len 1","re":28,"wants_ack":true}
+{"t_ms":6564,"t_us":6564100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":30,"baud":38400,"n":31,"note":"ack 02","w":"T3"}
+{"t_ms":6714,"t_us":6714100,"ch":"panel","dir":"tx","hex":"0d3e8b010100b00000000000830a","baud":38400,"n":32,"note":"read block addr 395 len 1","w":"T2"}
+{"t_ms":6738,"t_us":6738780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":33,"note":"ack 02","re":32}
+{"t_ms":6745,"t_us":6745860,"ch":"panel","dir":"rx","hex":"0d3f8b010100330a","baud":38400,"n":34,"note":"3F block addr 395 len 1","re":32,"wants_ack":true}
+{"t_ms":6754,"t_us":6754100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":34,"baud":38400,"n":35,"note":"ack 02","w":"T3"}
+{"t_ms":6904,"t_us":6904100,"ch":"panel","dir":"tx","hex":"0d3eac011000b00000000000530a","baud":38400,"n":36,"note":"read block addr 428 len 16","w":"T2"}
+{"t_ms":6928,"t_us":6928780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":37,"note":"ack 02","re":36}
+{"t_ms":6939,"t_us":6939760,"ch":"panel","dir":"rx","hex":"0d3fac01104d4f434b2050414e454c202020202020850a","baud":38400,"n":38,"note":"3F block addr 428 len 16","re":36,"wants_ack":true}
+{"t_ms":6944,"t_us":6944100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":38,"baud":38400,"n":39,"note":"ack 02","w":"T3"}
+{"t_ms":7034,"t_us":7034100,"ch":"note","k":"seq","counter":1,"frm":"EPROMStartedDownload","to":"EPROMDoingDownload"}
+{"t_ms":7034,"t_us":7034100,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":1,"seq":"EPROMDoingDownload"}
+{"t_ms":7094,"t_us":7094100,"ch":"panel","dir":"tx","hex":"0d3e0a028000b00000000000840a","baud":38400,"n":40,"note":"read block addr 522 len 128","w":"T2"}
+{"t_ms":7118,"t_us":7118780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":41,"note":"ack 02","re":40}
+{"t_ms":7158,"t_us":7158880,"ch":"panel","dir":"rx","hex":"0d3f0a0280123474105678567800000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcb0a","baud":38400,"n":42,"note":"3F block addr 522 len 128","re":40,"wants_ack":true}
+{"t_ms":7158,"t_us":7158880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":2,"seq":"EPROMDoingDownload"}
+{"t_ms":7164,"t_us":7164100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":42,"baud":38400,"n":43,"note":"ack 02","w":"T3"}
+{"t_ms":7314,"t_us":7314100,"ch":"panel","dir":"tx","hex":"0d3e8a025f00b00000000000250a","baud":38400,"n":44,"note":"read block addr 650 len 95","w":"T2"}
+{"t_ms":7338,"t_us":7338780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":45,"note":"ack 02","re":44}
+{"t_ms":7370,"t_us":7370300,"ch":"panel","dir":"rx","hex":"0d3f8a025fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d40a","baud":38400,"n":46,"note":"3F block addr 650 len 95","re":44,"wants_ack":true}
+{"t_ms":7374,"t_us":7374100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":46,"baud":38400,"n":47,"note":"ack 02","w":"T3"}
+{"t_ms":7524,"t_us":7524100,"ch":"panel","dir":"tx","hex":"0d3e00035100b00000000000bc0a","baud":38400,"n":48,"note":"read block addr 768 len 81","w":"T2"}
+{"t_ms":7548,"t_us":7548780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":49,"note":"ack 02","re":48}
+{"t_ms":7576,"t_us":7576660,"ch":"panel","dir":"rx","hex":"0d3f0003510000000000000000000000000000000000010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101012c0a","baud":38400,"n":50,"note":"3F block addr 768 len 81","re":48,"wants_ack":true}
+{"t_ms":7576,"t_us":7576660,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":3,"seq":"EPROMDoingDownload"}
+{"t_ms":7584,"t_us":7584100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":50,"baud":38400,"n":51,"note":"ack 02","w":"T3"}
+{"t_ms":7734,"t_us":7734100,"ch":"panel","dir":"tx","hex":"0d3e30040800b00000000000d40a","baud":38400,"n":52,"note":"read block addr 1072 len 8","w":"T2"}
+{"t_ms":7758,"t_us":7758780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":53,"note":"ack 02","re":52}
+{"t_ms":7767,"t_us":7767680,"ch":"panel","dir":"rx","hex":"0d3f3004080000000000013f083c0a","baud":38400,"n":54,"note":"3F block addr 1072 len 8","re":52,"wants_ack":true}
+{"t_ms":7767,"t_us":7767680,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":4,"seq":"EPROMDoingDownload"}
+{"t_ms":7774,"t_us":7774100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":54,"baud":38400,"n":55,"note":"ack 02","w":"T3"}
+{"t_ms":7924,"t_us":7924100,"ch":"panel","dir":"tx","hex":"0d3e00094000b00000000000c70a","baud":38400,"n":56,"note":"read block addr 2304 len 64","w":"T2"}
+{"t_ms":7948,"t_us":7948780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":57,"note":"ack 02","re":56}
+{"t_ms":7972,"t_us":7972240,"ch":"panel","dir":"rx","hex":"0d3f00094004070c0c070b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000420a","baud":38400,"n":58,"note":"3F block addr 2304 len 64","re":56,"wants_ack":true}
+{"t_ms":7972,"t_us":7972240,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":5,"seq":"EPROMDoingDownload"}
+{"t_ms":7974,"t_us":7974100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":58,"baud":38400,"n":59,"note":"ack 02","w":"T3"}
+{"t_ms":8124,"t_us":8124100,"ch":"panel","dir":"tx","hex":"0d3e60094000b00000000000670a","baud":38400,"n":60,"note":"read block addr 2400 len 64","w":"T2"}
+{"t_ms":8148,"t_us":8148780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":61,"note":"ack 02","re":60}
+{"t_ms":8172,"t_us":8172240,"ch":"panel","dir":"rx","hex":"0d3f6009400c1110130d0b1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1fb10a","baud":38400,"n":62,"note":"3F block addr 2400 len 64","re":60,"wants_ack":true}
+{"t_ms":8174,"t_us":8174100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":62,"baud":38400,"n":63,"note":"ack 02","w":"T3"}
+{"t_ms":8324,"t_us":8324100,"ch":"panel","dir":"tx","hex":"0d3e980a6000b000000000000e0a","baud":38400,"n":64,"note":"read block addr 2712 len 96","w":"T2"}
+{"t_ms":8348,"t_us":8348780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":65,"note":"ack 02","re":64}
+{"t_ms":8380,"t_us":8380560,"ch":"panel","dir":"rx","hex":"0d3f980a60123424680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ea0a","baud":38400,"n":66,"note":"3F block addr 2712 len 96","re":64,"wants_ack":true}
+{"t_ms":8380,"t_us":8380560,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":6,"seq":"EPROMDoingDownload"}
+{"t_ms":8384,"t_us":8384100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":66,"baud":38400,"n":67,"note":"ack 02","w":"T3"}
+{"t_ms":8534,"t_us":8534100,"ch":"panel","dir":"tx","hex":"0d3e240b1b00b00000000000c60a","baud":38400,"n":68,"note":"read block addr 2852 len 27","w":"T2"}
+{"t_ms":8558,"t_us":8558780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":69,"note":"ack 02","re":68}
+{"t_ms":8572,"t_us":8572620,"ch":"panel","dir":"rx","hex":"0d3f240b1b1a2b3c00000000000000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f030a","baud":38400,"n":70,"note":"3F block addr 2852 len 27","re":68,"wants_ack":true}
+{"t_ms":8572,"t_us":8572620,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":7,"seq":"EPROMDoingDownload"}
+{"t_ms":8574,"t_us":8574100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":70,"baud":38400,"n":71,"note":"ack 02","w":"T3"}
+{"t_ms":8724,"t_us":8724100,"ch":"panel","dir":"tx","hex":"0d3e00198000b00000000000770a","baud":38400,"n":72,"note":"read block addr 6400 len 128","w":"T2"}
+{"t_ms":8748,"t_us":8748780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":73,"note":"ack 02","re":72}
+{"t_ms":8788,"t_us":8788880,"ch":"panel","dir":"rx","hex":"0d3f001980417474696320202020202020202020204261636b20646f6f7220202020202020426173656d656e74202020202020202042617468726f6f6d2020202020202020426564726f6f6d2020202020202020204368696c6420726f6f6d202020202020436c6f7365742020202020202020202044656e20202020202020202020202020590a","baud":38400,"n":74,"note":"3F block addr 6400 len 128","re":72,"wants_ack":true}
+{"t_ms":8788,"t_us":8788880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":8,"seq":"EPROMDoingDownload"}
+{"t_ms":8794,"t_us":8794100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":74,"baud":38400,"n":75,"note":"ack 02","w":"T3"}
+{"t_ms":8944,"t_us":8944100,"ch":"panel","dir":"tx","hex":"0d3e80198000b00000000000f60a","baud":38400,"n":76,"note":"read block addr 6528 len 128","w":"T2"}
+{"t_ms":8968,"t_us":8968780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":77,"note":"ack 02","re":76}
+{"t_ms":9008,"t_us":9008880,"ch":"panel","dir":"rx","hex":"0d3f80198044696e696e6720726f6f6d2020202020446f776e737461697273202020202020456d657267656e6379202020202020204669726520202020202020202020202046726f6e7420646f6f722020202020204761726167652020202020202020202047617261676520646f6f722020202020477565737420726f6f6d202020202020b60a","baud":38400,"n":78,"note":"3F block addr 6528 len 128","re":76,"wants_ack":true}
+{"t_ms":9014,"t_us":9014100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":78,"baud":38400,"n":79,"note":"ack 02","w":"T3"}
+{"t_ms":9164,"t_us":9164100,"ch":"panel","dir":"tx","hex":"0d3e001a8000b00000000000760a","baud":38400,"n":80,"note":"read block addr 6656 len 128","w":"T2"}
+{"t_ms":9188,"t_us":9188780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":81,"note":"ack 02","re":80}
+{"t_ms":9228,"t_us":9228880,"ch":"panel","dir":"rx","hex":"0d3f001a8048616c6c2020202020202020202020204b69746368656e2020202020202020204c61756e64727920726f6f6d202020204c6976696e6720726f6f6d20202020204d617374657220626174682020202020437573746f6d20312020202020202020437573746f6d20322020202020202020437573746f6d20332020202020202020c90a","baud":38400,"n":82,"note":"3F block addr 6656 len 128","re":80,"wants_ack":true}
+{"t_ms":9228,"t_us":9228880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":9,"seq":"EPROMDoingDownload"}
+{"t_ms":9234,"t_us":9234100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":82,"baud":38400,"n":83,"note":"ack 02","w":"T3"}
+{"t_ms":9384,"t_us":9384100,"ch":"panel","dir":"tx","hex":"0d3e801a7000b00000000000060a","baud":38400,"n":84,"note":"read block addr 6784 len 112","w":"T2"}
+{"t_ms":9408,"t_us":9408780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":85,"note":"ack 02","re":84}
+{"t_ms":9444,"t_us":9444720,"ch":"panel","dir":"rx","hex":"0d3f801a70437573746f6d20342020202020202020437573746f6d20352020202020202020437573746f6d20362020202020202020437573746f6d20372020202020202020437573746f6d20382020202020202020437573746f6d20392020202020202020437573746f6d20313020202020202020d50a","baud":38400,"n":86,"note":"3F block addr 6784 len 112","re":84,"wants_ack":true}
+{"t_ms":9454,"t_us":9454100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":86,"baud":38400,"n":87,"note":"ack 02","w":"T3"}
+{"t_ms":9604,"t_us":9604100,"ch":"panel","dir":"tx","hex":"0d3e02b58000b00000000000d80a","baud":38400,"n":88,"note":"read block addr 46338 len 128","w":"T2"}
+{"t_ms":9628,"t_us":9628780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":89,"note":"ack 02","re":88}
+{"t_ms":9668,"t_us":9668880,"ch":"panel","dir":"rx","hex":"0d3f02b5800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000880a","baud":38400,"n":90,"note":"3F block addr 46338 len 128","re":88,"wants_ack":true}
+{"t_ms":9668,"t_us":9668880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":10,"seq":"EPROMDoingDownload"}
+{"t_ms":9674,"t_us":9674100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":90,"baud":38400,"n":91,"note":"ack 02","w":"T3"}
+{"t_ms":9824,"t_us":9824100,"ch":"panel","dir":"tx","hex":"0d3e82b58000b00000000000580a","baud":38400,"n":92,"note":"read block addr 46466 len 128","w":"T2"}
+{"t_ms":9848,"t_us":9848780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":93,"note":"ack 02","re":92}
+{"t_ms":9888,"t_us":9888880,"ch":"panel","dir":"rx","hex":"0d3f82b5800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080a","baud":38400,"n":94,"note":"3F block addr 46466 len 128","re":92,"wants_ack":true}
+{"t_ms":9888,"t_us":9888880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":11,"seq":"EPROMDoingDownload"}
+{"t_ms":9894,"t_us":9894100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":94,"baud":38400,"n":95,"note":"ack 02","w":"T3"}
+{"t_ms":10044,"t_us":10044100,"ch":"panel","dir":"tx","hex":"0d3e02b64000b00000000000180a","baud":38400,"n":96,"note":"read block addr 46594 len 64","w":"T2"}
+{"t_ms":10068,"t_us":10068780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":97,"note":"ack 02","re":96}
+{"t_ms":10092,"t_us":10092240,"ch":"panel","dir":"rx","hex":"0d3f02b64000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c70a","baud":38400,"n":98,"note":"3F block addr 46594 len 64","re":96,"wants_ack":true}
+{"t_ms":10094,"t_us":10094100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":98,"baud":38400,"n":99,"note":"ack 02","w":"T3"}
+{"t_ms":10244,"t_us":10244100,"ch":"panel","dir":"tx","hex":"0d3ee2b68000b00000000000f60a","baud":38400,"n":100,"note":"read block addr 46818 len 128","w":"T2"}
+{"t_ms":10268,"t_us":10268780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":101,"note":"ack 02","re":100}
+{"t_ms":10308,"t_us":10308880,"ch":"panel","dir":"rx","hex":"0d3fe2b680312000000001972b020100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000412000000001972b02010000000000000000000000000000000000000000000000000000000000000000000000000000660a","baud":38400,"n":102,"note":"3F block addr 46818 len 128","re":100,"wants_ack":true}
+{"t_ms":10308,"t_us":10308880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":12,"seq":"EPROMDoingDownload"}
+{"t_ms":10314,"t_us":10314100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":102,"baud":38400,"n":103,"note":"ack 02","w":"T3"}
+{"t_ms":10464,"t_us":10464100,"ch":"panel","dir":"tx","hex":"0d3e62b78000b00000000000760a","baud":38400,"n":104,"note":"read block addr 46946 len 128","w":"T2"}
+{"t_ms":10488,"t_us":10488780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":105,"note":"ack 02","re":104}
+{"t_ms":10528,"t_us":10528880,"ch":"panel","dir":"rx","hex":"0d3f62b7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000260a","baud":38400,"n":106,"note":"3F block addr 46946 len 128","re":104,"wants_ack":true}
+{"t_ms":10534,"t_us":10534100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":106,"baud":38400,"n":107,"note":"ack 02","w":"T3"}
+{"t_ms":10684,"t_us":10684100,"ch":"panel","dir":"tx","hex":"0d3ee2b78000b00000000000f50a","baud":38400,"n":108,"note":"read block addr 47074 len 128","w":"T2"}
+{"t_ms":10708,"t_us":10708780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":109,"note":"ack 02","re":108}
+{"t_ms":10748,"t_us":10748880,"ch":"panel","dir":"rx","hex":"0d3fe2b7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a50a","baud":38400,"n":110,"note":"3F block addr 47074 len 128","re":108,"wants_ack":true}
+{"t_ms":10748,"t_us":10748880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":13,"seq":"EPROMDoingDownload"}
+{"t_ms":10754,"t_us":10754100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":110,"baud":38400,"n":111,"note":"ack 02","w":"T3"}
+{"t_ms":10904,"t_us":10904100,"ch":"panel","dir":"tx","hex":"0d3e62b88000b00000000000750a","baud":38400,"n":112,"note":"read block addr 47202 len 128","w":"T2"}
+{"t_ms":10928,"t_us":10928780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":113,"note":"ack 02","re":112}
+{"t_ms":10968,"t_us":10968880,"ch":"panel","dir":"rx","hex":"0d3f62b8800000000000000000000000000000000001200000002a972b020102200000002a972b0201032000000001972b0201042000000004972b0201052000000035972b0201062000000015972b020100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090a","baud":38400,"n":114,"note":"3F block addr 47202 len 128","re":112,"wants_ack":true}
+{"t_ms":10974,"t_us":10974100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":114,"baud":38400,"n":115,"note":"ack 02","w":"T3"}
+{"t_ms":11124,"t_us":11124100,"ch":"panel","dir":"tx","hex":"0d3ee2b88000b00000000000f40a","baud":38400,"n":116,"note":"read block addr 47330 len 128","w":"T2"}
+{"t_ms":11148,"t_us":11148780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":117,"note":"ack 02","re":116}
+{"t_ms":11188,"t_us":11188880,"ch":"panel","dir":"rx","hex":"0d3fe2b8800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a40a","baud":38400,"n":118,"note":"3F block addr 47330 len 128","re":116,"wants_ack":true}
+{"t_ms":11188,"t_us":11188880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":14,"seq":"EPROMDoingDownload"}
+{"t_ms":11194,"t_us":11194100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":118,"baud":38400,"n":119,"note":"ack 02","w":"T3"}
+{"t_ms":11344,"t_us":11344100,"ch":"panel","dir":"tx","hex":"0d3e62b98000b00000000000740a","baud":38400,"n":120,"note":"read block addr 47458 len 128","w":"T2"}
+{"t_ms":11368,"t_us":11368780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":121,"note":"ack 02","re":120}
+{"t_ms":11408,"t_us":11408880,"ch":"panel","dir":"rx","hex":"0d3f62b9800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000240a","baud":38400,"n":122,"note":"3F block addr 47458 len 128","re":120,"wants_ack":true}
+{"t_ms":11414,"t_us":11414100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":122,"baud":38400,"n":123,"note":"ack 02","w":"T3"}
+{"t_ms":11564,"t_us":11564100,"ch":"panel","dir":"tx","hex":"0d3ee2b98000b00000000000f30a","baud":38400,"n":124,"note":"read block addr 47586 len 128","w":"T2"}
+{"t_ms":11588,"t_us":11588780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":125,"note":"ack 02","re":124}
+{"t_ms":11628,"t_us":11628880,"ch":"panel","dir":"rx","hex":"0d3fe2b9800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a30a","baud":38400,"n":126,"note":"3F block addr 47586 len 128","re":124,"wants_ack":true}
+{"t_ms":11628,"t_us":11628880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":15,"seq":"EPROMDoingDownload"}
+{"t_ms":11634,"t_us":11634100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":126,"baud":38400,"n":127,"note":"ack 02","w":"T3"}
+{"t_ms":11784,"t_us":11784100,"ch":"panel","dir":"tx","hex":"0d3e62ba8000b00000000000730a","baud":38400,"n":128,"note":"read block addr 47714 len 128","w":"T2"}
+{"t_ms":11808,"t_us":11808780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":129,"note":"ack 02","re":128}
+{"t_ms":11848,"t_us":11848880,"ch":"panel","dir":"rx","hex":"0d3f62ba800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000230a","baud":38400,"n":130,"note":"3F block addr 47714 len 128","re":128,"wants_ack":true}
+{"t_ms":11854,"t_us":11854100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":130,"baud":38400,"n":131,"note":"ack 02","w":"T3"}
+{"t_ms":12004,"t_us":12004100,"ch":"panel","dir":"tx","hex":"0d3ee2ba1000b00000000000630a","baud":38400,"n":132,"note":"read block addr 47842 len 16","w":"T2"}
+{"t_ms":12028,"t_us":12028780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":133,"note":"ack 02","re":132}
+{"t_ms":12039,"t_us":12039760,"ch":"panel","dir":"rx","hex":"0d3fe2ba1000000000000000000000000000000000130a","baud":38400,"n":134,"note":"3F block addr 47842 len 16","re":132,"wants_ack":true}
+{"t_ms":12044,"t_us":12044100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":134,"baud":38400,"n":135,"note":"ack 02","w":"T3"}
+{"t_ms":12194,"t_us":12194100,"ch":"panel","dir":"tx","hex":"0d3e86c18000b00000000000480a","baud":38400,"n":136,"note":"read block addr 49542 len 128","w":"T2"}
+{"t_ms":12218,"t_us":12218780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":137,"note":"ack 02","re":136}
+{"t_ms":12258,"t_us":12258880,"ch":"panel","dir":"rx","hex":"0d3f86c1800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f70a","baud":38400,"n":138,"note":"3F block addr 49542 len 128","re":136,"wants_ack":true}
+{"t_ms":12258,"t_us":12258880,"ch":"state","k":"internal","download":false,"ident":"","logins":1,"model":"PowerMaster 30","pages":17,"seq":"EPROMDoingDownload"}
+{"t_ms":12264,"t_us":12264100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":138,"baud":38400,"n":139,"note":"ack 02","w":"T3"}
+{"t_ms":13034,"t_us":13034100,"ch":"note","k":"seq","counter":6,"frm":"EPROMDoingDownload","to":"EPROMDownloadComplete"}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"device","uid":"keypad_two_way_1"}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"device","uid":"siren_1"}
+{"t_ms":13034,"t_us":13034100,"ch":"note","k":"seq","counter":0,"frm":"EPROMDownloadComplete","to":"GettingB0SensorMessages"}
+{"t_ms":13034,"t_us":13034100,"ch":"note","k":"seq","counter":0,"frm":"GettingB0SensorMessages","to":"CreateSensors"}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":1}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":1}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":2}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":2}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":3}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":3}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":4}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":4}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":5}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":5}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":6}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":6}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"switch","id":0}
+{"t_ms":13034,"t_us":13034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"DOWNLOAD_SUCCESS","ev":"panel_change"}
+{"t_ms":13034,"t_us":13034100,"ch":"note","k":"seq","counter":0,"frm":"CreateSensors","to":"EPROMExitDownload"}
+{"t_ms":13034,"t_us":13034100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":140,"note":"exit","w":"T10"}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"master","baud":38400,"by":"tx","connected":true,"ha_state":"unknown","master":"up","mode":"STANDARD_PLUS","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DOWNLOADING","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":"none","tamper":false,"trig":0,"type":"delay_1","zone":1}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":"none","tamper":false,"trig":0,"type":"perimeter","zone":2}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next PG2","open":"none","tamper":false,"trig":0,"type":"interior","zone":3}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next CAM PG2","open":"none","tamper":false,"trig":0,"type":"interior","zone":4}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SD-304 PG2","open":"none","tamper":false,"trig":0,"type":"perimeter","zone":5}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SMD-426 PG2","open":"none","tamper":false,"trig":0,"type":"fire","zone":6}
+{"t_ms":13034,"t_us":13034100,"ch":"state","k":"internal","download":false,"ident":"1A2B3C","logins":1,"model":"PowerMaster 30","pages":17,"seq":"EPROMExitDownload"}
+{"t_ms":13035,"t_us":13035140,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":true,"open":"0000000000000000","ready":true,"session":"none","status":8,"violations":2}
+{"t_ms":13056,"t_us":13056180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":141,"note":"ack 02","re":140}
+{"t_ms":14534,"t_us":14534100,"ch":"panel","dir":"tx","hex":"0db001170601ff08ff012443bf0a","baud":38400,"n":142,"note":"B0 data request tags 24","w":"T5"}
+{"t_ms":14559,"t_us":14559040,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":143,"note":"ack 02 43","re":142}
+{"t_ms":14572,"t_us":14572880,"ch":"panel","dir":"rx","hex":"0db003241aff08ff150000000000000000071b090e031a0000010881000042438b0a","baud":38400,"n":144,"note":"B0 03 24 panel state","re":142,"wants_ack":true}
+{"t_ms":14572,"t_us":14572880,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":97,"d_name":0,"d_time":"2026-03-14T09:27:07.572880","ev":"panel_change"}
+{"t_ms":14572,"t_us":14572880,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"unknown","master":"up","mode":"STANDARD_PLUS","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"INSTALLER","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":14684,"t_us":14684100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":144,"baud":38400,"n":145,"note":"ack 02 43","w":"T3"}
+{"t_ms":15034,"t_us":15034100,"ch":"note","k":"seq","counter":2,"frm":"EPROMExitDownload","to":"EnrollingPowerlink"}
+{"t_ms":15034,"t_us":15034100,"ch":"note","k":"marker","text":"Trigger Powerlink Attempt"}
+{"t_ms":15034,"t_us":15034100,"ch":"note","k":"seq","counter":0,"frm":"EnrollingPowerlink","to":"WaitingForEnrolSuccess"}
+{"t_ms":15034,"t_us":15034100,"ch":"panel","dir":"tx","hex":"0dab0a00005678000000000043390a","baud":38400,"n":146,"note":"enrol","origin":"internal","w":"T10"}
+{"t_ms":15034,"t_us":15034100,"ch":"state","k":"internal","download":false,"ident":"1A2B3C","logins":1,"model":"PowerMaster 30","pages":17,"seq":"WaitingForEnrolSuccess"}
+{"t_ms":15038,"t_us":15038000,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":true,"open":"0000000000000000","ready":true,"session":"none","status":8,"violations":2}
+{"t_ms":15059,"t_us":15059300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":147,"note":"ack 02 43","re":146}
+{"t_ms":17041,"t_us":17041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":148,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":17041,"t_us":17041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":17041,"t_us":17041900,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"unknown","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"INSTALLER","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":17534,"t_us":17534100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":148,"baud":38400,"n":149,"note":"ack 02 43","w":"T9"}
+{"t_ms":17684,"t_us":17684100,"ch":"panel","dir":"tx","hex":"0dab06000000000000000000430c0a","baud":38400,"n":150,"note":"restore","w":"T2"}
+{"t_ms":17709,"t_us":17709300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":151,"note":"ack 02 43","re":150}
+{"t_ms":17718,"t_us":17718200,"ch":"panel","dir":"rx","hex":"0da50002000000000000000043150a","baud":38400,"n":152,"note":"A5 02 zones open, low battery","re":150,"wants_ack":true}
+{"t_ms":17718,"t_us":17718200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":1}
+{"t_ms":17718,"t_us":17718200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":2}
+{"t_ms":17718,"t_us":17718200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":3}
+{"t_ms":17718,"t_us":17718200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":4}
+{"t_ms":17718,"t_us":17718200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":5}
+{"t_ms":17718,"t_us":17718200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":6}
+{"t_ms":17718,"t_us":17718200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":false,"tamper":false,"trig":0,"type":"delay_1","zone":1}
+{"t_ms":17718,"t_us":17718200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":false,"tamper":false,"trig":0,"type":"perimeter","zone":2}
+{"t_ms":17718,"t_us":17718200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next PG2","open":false,"tamper":false,"trig":0,"type":"interior","zone":3}
+{"t_ms":17718,"t_us":17718200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next CAM PG2","open":false,"tamper":false,"trig":0,"type":"interior","zone":4}
+{"t_ms":17718,"t_us":17718200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SD-304 PG2","open":false,"tamper":false,"trig":0,"type":"perimeter","zone":5}
+{"t_ms":17718,"t_us":17718200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SMD-426 PG2","open":false,"tamper":false,"trig":0,"type":"fire","zone":6}
+{"t_ms":17727,"t_us":17727100,"ch":"panel","dir":"rx","hex":"0da500040801000000000000430a0a","baud":38400,"n":153,"note":"A5 04 status","re":150,"wants_ack":true}
+{"t_ms":17736,"t_us":17736000,"ch":"panel","dir":"rx","hex":"0da500063f0000000000000043d10a","baud":38400,"n":154,"note":"A5 06 zones enrolled, bypassed","re":150,"wants_ack":true}
+{"t_ms":17834,"t_us":17834100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":152,"baud":38400,"n":155,"note":"ack 02 43","w":"T3"}
+{"t_ms":17984,"t_us":17984100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":153,"baud":38400,"n":156,"note":"ack 02 43","w":"T3"}
+{"t_ms":18034,"t_us":18034100,"ch":"note","k":"seq","counter":3,"frm":"WaitingForEnrolSuccess","to":"DoingPowerlink"}
+{"t_ms":18034,"t_us":18034100,"ch":"state","k":"internal","download":false,"ident":"1A2B3C","logins":1,"model":"PowerMaster 30","pages":17,"seq":"DoingPowerlink"}
+{"t_ms":18044,"t_us":18044100,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":2}
+{"t_ms":18134,"t_us":18134100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":154,"baud":38400,"n":157,"note":"ack 02 43","w":"T3"}
+{"t_ms":18284,"t_us":18284100,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":158,"note":"keep-alive","w":"T2"}
+{"t_ms":18309,"t_us":18309300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":159,"note":"ack 02 43","re":158}
+{"t_ms":18434,"t_us":18434100,"ch":"panel","dir":"tx","hex":"0dab06000000000000000000430c0a","baud":38400,"n":160,"note":"restore","w":"T2"}
+{"t_ms":18459,"t_us":18459300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":161,"note":"ack 02 43","re":160}
+{"t_ms":18468,"t_us":18468200,"ch":"panel","dir":"rx","hex":"0da50002000000000000000043150a","baud":38400,"n":162,"note":"A5 02 zones open, low battery","re":160,"wants_ack":true}
+{"t_ms":18477,"t_us":18477100,"ch":"panel","dir":"rx","hex":"0da50004000100000000000043120a","baud":38400,"n":163,"note":"A5 04 status","re":160,"wants_ack":true}
+{"t_ms":18477,"t_us":18477100,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":85,"d_name":0,"d_time":"2026-03-14T09:27:11.477100","ev":"panel_change"}
+{"t_ms":18477,"t_us":18477100,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"disarmed","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DISARMED","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":18486,"t_us":18486000,"ch":"panel","dir":"rx","hex":"0da500063f0000000000000043d10a","baud":38400,"n":164,"note":"A5 06 zones enrolled, bypassed","re":160,"wants_ack":true}
+{"t_ms":18584,"t_us":18584100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":162,"baud":38400,"n":165,"note":"ack 02 43","w":"T3"}
+{"t_ms":18734,"t_us":18734100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":163,"baud":38400,"n":166,"note":"ack 02 43","w":"T3"}
+{"t_ms":18884,"t_us":18884100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":164,"baud":38400,"n":167,"note":"ack 02 43","w":"T3"}
+{"t_ms":19034,"t_us":19034100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"STARTUP_SUCCESS","ev":"panel_change"}
+{"t_ms":19034,"t_us":19034100,"ch":"panel","dir":"tx","hex":"0da20000200000000000000043f90a","baud":38400,"n":168,"note":"status request mask 20","w":"T2"}
+{"t_ms":19034,"t_us":19034100,"ch":"state","k":"master","baud":38400,"by":"tx","connected":true,"ha_state":"disarmed","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DISARMED","p0_tamper":false,"p0_trouble":"none","started":true,"zones":6}
+{"t_ms":19050,"t_us":19050000,"ch":"note","k":"script","text":"reached: mode=POWERLINK,started=True"}
+{"t_ms":19059,"t_us":19059300,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":169,"note":"ack 02 43","re":168}
+{"t_ms":19068,"t_us":19068200,"ch":"panel","dir":"rx","hex":"0da500063f0000000000000043d10a","baud":38400,"n":170,"note":"A5 06 zones enrolled, bypassed","re":168,"wants_ack":true}
+{"t_ms":19074,"t_us":19074100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":170,"baud":38400,"n":171,"note":"ack 02 43","w":"T3"}
+{"t_ms":20034,"t_us":20034100,"ch":"panel","dir":"tx","hex":"0db001170b01ff08ff06211d24372d1f43f30a","baud":38400,"cmp_hex":"0db001170b01ff08ff061d1f21242d3743f30a","n":172,"note":"B0 data request tags 21 1d 24 37 2d 1f","w":"T10"}
+{"t_ms":20060,"t_us":20060340,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":173,"note":"ack 02 43","re":172}
+{"t_ms":20070,"t_us":20070800,"ch":"panel","dir":"rx","hex":"0db0031d0dff0103083f000000000000004343510a","baud":38400,"n":174,"note":"B0 03 1d zones enrolled","re":172,"wants_ack":true}
+{"t_ms":20095,"t_us":20095820,"ch":"panel","dir":"rx","hex":"0db0031f45ff0803402a2a01043515000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004443720a","baud":38400,"n":175,"note":"B0 03 1f device types","re":172,"wants_ack":true}
+{"t_ms":20120,"t_us":20120840,"ch":"panel","dir":"rx","hex":"0db0032145ff0803400c1110130d0b1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f4543ad0a","baud":38400,"n":176,"note":"B0 03 21 zone names","re":172,"wants_ack":true}
+{"t_ms":20134,"t_us":20134680,"ch":"panel","dir":"rx","hex":"0db003241aff08ff1500000000000000000d1b090e031a000001008100004643890a","baud":38400,"n":177,"note":"B0 03 24 panel state","re":172,"wants_ack":true}
+{"t_ms":20159,"t_us":20159700,"ch":"panel","dir":"rx","hex":"0db0032d45ff08034004070c0c070b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004743cf0a","baud":38400,"n":178,"note":"B0 03 2d zone types","re":172,"wants_ack":true}
+{"t_ms":20168,"t_us":20168340,"ch":"panel","dir":"rx","hex":"0db0033706ff08ff010048437b0a","baud":38400,"n":179,"note":"B0 03 37 placeholder chunk","re":172,"wants_ack":true}
+{"t_ms":20184,"t_us":20184100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":174,"baud":38400,"n":180,"note":"ack 02 43","w":"T3"}
+{"t_ms":20334,"t_us":20334100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":175,"baud":38400,"n":181,"note":"ack 02 43","w":"T3"}
+{"t_ms":20484,"t_us":20484100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":176,"baud":38400,"n":182,"note":"ack 02 43","w":"T3"}
+{"t_ms":20634,"t_us":20634100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":177,"baud":38400,"n":183,"note":"ack 02 43","w":"T3"}
+{"t_ms":20784,"t_us":20784100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":178,"baud":38400,"n":184,"note":"ack 02 43","w":"T3"}
+{"t_ms":20934,"t_us":20934100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":179,"baud":38400,"n":185,"note":"ack 02 43","w":"T3"}
+{"t_ms":25350,"t_us":25350000,"ch":"host","dir":"rx","k":"command","args":"","cmd":"arm_away","origin":"ha","result":"SUCCESS"}
+{"t_ms":25350,"t_us":25350000,"ch":"panel","dir":"tx","hex":"0da10000051234070000000043c80a","baud":38400,"n":186,"note":"arm command mode 05","origin":"ha","w":"T1"}
+{"t_ms":25353,"t_us":25353900,"ch":"note","k":"mock","alarm":"none","arm":"exit_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":2,"violations":2}
+{"t_ms":25375,"t_us":25375200,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":187,"note":"ack 02 43","re":186}
+{"t_ms":25384,"t_us":25384100,"ch":"panel","dir":"rx","hex":"0da50004024100000000000043cf0a","baud":38400,"n":188,"note":"A5 04 status (exit delay, arming away)","re":186,"wants_ack":true}
+{"t_ms":25384,"t_us":25384100,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"arming","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"ARMING_AWAY","p0_tamper":false,"p0_trouble":"none","started":true,"zones":6}
+{"t_ms":25392,"t_us":25392740,"ch":"panel","dir":"rx","hex":"0db0033906ff08ff01244943540a","baud":38400,"n":189,"note":"B0 03 39 ask-me (exit delay, arming away)","re":186,"wants_ack":true}
+{"t_ms":25500,"t_us":25500000,"ch":"panel","dir":"tx","hex":"0db001170601ff08ff012443bf0a","baud":38400,"n":190,"note":"B0 data request tags 24","w":"T2"}
+{"t_ms":25503,"t_us":25503640,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":188,"baud":38400,"n":191,"note":"ack 02 43","w":"T3"}
+{"t_ms":25524,"t_us":25524940,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":192,"note":"ack 02 43","re":190}
+{"t_ms":25538,"t_us":25538780,"ch":"panel","dir":"rx","hex":"0db003241aff08ff150000000000000000121b090e031a000001028100004a437e0a","baud":38400,"n":193,"note":"B0 03 24 panel state","re":190,"wants_ack":true}
+{"t_ms":25650,"t_us":25650000,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":189,"baud":38400,"n":194,"note":"ack 02 43","w":"T3"}
+{"t_ms":25800,"t_us":25800000,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":193,"baud":38400,"n":195,"note":"ack 02 43","w":"T3"}
+{"t_ms":25950,"t_us":25950000,"ch":"panel","dir":"tx","hex":"0db001170601ff08ff012443bf0a","baud":38400,"n":196,"note":"B0 data request tags 24","w":"T2"}
+{"t_ms":25974,"t_us":25974940,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":197,"note":"ack 02 43","re":196}
+{"t_ms":25988,"t_us":25988780,"ch":"panel","dir":"rx","hex":"0db003241aff08ff150000000000000000121b090e031a000001028100004b437d0a","baud":38400,"n":198,"note":"B0 03 24 panel state","re":196,"wants_ack":true}
+{"t_ms":26100,"t_us":26100000,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":198,"baud":38400,"n":199,"note":"ack 02 43","w":"T3"}
+{"t_ms":37353,"t_us":37353900,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":2}
+{"t_ms":37357,"t_us":37357800,"ch":"panel","dir":"rx","hex":"0da50004054100000000000043cc0a","baud":38400,"n":200,"note":"A5 04 status (armed away)","wants_ack":true}
+{"t_ms":37357,"t_us":37357800,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":82,"d_name":0,"d_time":"2026-03-14T09:27:30.357800","ev":"panel_change"}
+{"t_ms":37357,"t_us":37357800,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"armed_away","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"ARMED_AWAY","p0_tamper":false,"p0_trouble":"none","started":true,"zones":6}
+{"t_ms":37357,"t_us":37357800,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":200,"baud":38400,"n":201,"note":"ack 02 43","w":"T3"}
+{"t_ms":37366,"t_us":37366700,"ch":"panel","dir":"rx","hex":"0da70100615200000000000043610a","baud":38400,"n":202,"note":"A7 armed away","wants_ack":true}
+{"t_ms":37366,"t_us":37366700,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":82,"d_name":97,"d_time":"2026-03-14T09:27:30.366700","ev":"panel_change"}
+{"t_ms":37375,"t_us":37375340,"ch":"panel","dir":"rx","hex":"0db0033906ff08ff01244c43510a","baud":38400,"n":203,"note":"B0 03 39 ask-me (armed away)","wants_ack":true}
+{"t_ms":37400,"t_us":37400000,"ch":"note","k":"script","text":"reached: p0_state=ARMED_AWAY"}
+{"t_ms":37507,"t_us":37507800,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":202,"baud":38400,"n":204,"note":"ack 02 43","w":"T3"}
+{"t_ms":37657,"t_us":37657800,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":203,"baud":38400,"n":205,"note":"ack 02 43","w":"T3"}
+{"t_ms":37807,"t_us":37807800,"ch":"panel","dir":"tx","hex":"0db001170601ff08ff012443bf0a","baud":38400,"n":206,"note":"B0 data request tags 24","w":"T2"}
+{"t_ms":37832,"t_us":37832740,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":207,"note":"ack 02 43","re":206}
+{"t_ms":37846,"t_us":37846580,"ch":"panel","dir":"rx","hex":"0db003241aff08ff1500000000000000001e1b090e031a000001058100004d436c0a","baud":38400,"n":208,"note":"B0 03 24 panel state","re":206,"wants_ack":true}
+{"t_ms":37846,"t_us":37846580,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":82,"d_name":0,"d_time":"2026-03-14T09:27:30.846580","ev":"panel_change"}
+{"t_ms":37957,"t_us":37957800,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":208,"baud":38400,"n":209,"note":"ack 02 43","w":"T3"}
+{"t_ms":47041,"t_us":47041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":210,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":47041,"t_us":47041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":47041,"t_us":47041900,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":210,"baud":38400,"n":211,"note":"ack 02 43","w":"T9"}
+{"t_ms":47191,"t_us":47191900,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":212,"note":"keep-alive","w":"T2"}
+{"t_ms":47217,"t_us":47217100,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":213,"note":"ack 02 43","re":212}
+{"t_ms":47600,"t_us":47600000,"ch":"note","k":"script","text":"host: stop the master"}
+{"t_ms":47600,"t_us":47600000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"close"}
+{"t_ms":47600,"t_us":47600000,"ch":"state","k":"master","by":"script","ha_state":"unavailable","master":"down","mode":"NONE"}
+{"t_ms":67600,"t_us":67600000,"ch":"note","k":"script","text":"host: start the master, saved baud 38400"}
+{"t_ms":67600,"t_us":67600000,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_PROTOCOL"}
+{"t_ms":67600,"t_us":67600000,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_TRANSPORT"}
+{"t_ms":67600,"t_us":67600000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"open"}
+{"t_ms":67600,"t_us":67600000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"n":214,"note":"status request mask 08","w":"T16"}
+{"t_ms":67600,"t_us":67600000,"ch":"state","k":"master","baud":38400,"by":"script","connected":false,"ha_state":"unknown","master":"up","mode":"PAUSED","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":67600,"t_us":67600000,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"none"}
+{"t_ms":67625,"t_us":67625200,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":215,"note":"ack 02 43","re":214}
+{"t_ms":67634,"t_us":67634100,"ch":"panel","dir":"rx","hex":"0da500040501000000000000430d0a","baud":38400,"n":216,"note":"A5 04 status","re":214,"unacked":"handover","wants_ack":true}
+{"t_ms":67634,"t_us":67634100,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"rx","ev":"connection","status":"CONNECTED"}
+{"t_ms":67634,"t_us":67634100,"ch":"note","k":"seq","counter":0,"frm":"Invalid","to":"LookForPowerlinkBridge"}
+{"t_ms":67634,"t_us":67634100,"ch":"panel","dir":"tx","hex":"0de1010043d90a","baud":38400,"n":217,"note":"bridge status probe","oracle_only":true}
+{"t_ms":67634,"t_us":67634100,"ch":"state","k":"master","baud":38400,"by":"rx","connected":false,"ha_state":"unknown","master":"up","mode":"STARTING","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":67634,"t_us":67634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"LookForPowerlinkBridge"}
+{"t_ms":67635,"t_us":67635920,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":3}
+{"t_ms":67824,"t_us":67824100,"ch":"panel","dir":"tx","hex":"0de1010143d80a","baud":38400,"n":218,"note":"bridge status probe","oracle_only":true}
+{"t_ms":68014,"t_us":68014100,"ch":"panel","dir":"tx","hex":"0db001420b02ff080c060f000000ffff43920a","baud":38400,"n":219,"note":"B0 settings read 000f","oracle_only":true}
+{"t_ms":68040,"t_us":68040340,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":220,"note":"ack 02 43","oracle_only":true,"re":219}
+{"t_ms":68052,"t_us":68052880,"ch":"panel","dir":"rx","hex":"0db0034215ff08ff100f0001001000000001010000010056784e435a0a","baud":38400,"n":221,"note":"B0 03 42 setting 000f (download code)","oracle_only":true,"re":219,"wants_ack":true}
+{"t_ms":68204,"t_us":68204100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":221,"baud":38400,"n":222,"note":"ack 02","oracle_only":true}
+{"t_ms":68634,"t_us":68634100,"ch":"note","k":"seq","counter":0,"frm":"LookForPowerlinkBridge","to":"Reset"}
+{"t_ms":68634,"t_us":68634100,"ch":"note","k":"seq","counter":0,"frm":"Invalid","to":"InitialisePanel"}
+{"t_ms":68634,"t_us":68634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":69634,"t_us":69634100,"ch":"note","k":"seq","counter":0,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":69634,"t_us":69634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":223,"note":"exit","w":"T6a"}
+{"t_ms":69634,"t_us":69634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":69656,"t_us":69656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":224,"note":"ack 02","re":223}
+{"t_ms":71134,"t_us":71134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":225,"note":"stop","w":"T5"}
+{"t_ms":71156,"t_us":71156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":226,"note":"ack 02","re":225}
+{"t_ms":72052,"t_us":72052880,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":4}
+{"t_ms":72634,"t_us":72634100,"ch":"note","k":"region","ctl":"begin","forbid":"24 09","frames":26,"id":"MO-12:region1","not_copied":12,"require":"ha_state=armed_away","then":"stop","why":"Upstream logs in on an armed panel every few seconds and never learns its state. A correct master reads the state before any login (safety invariant S3), sends no login while the panel is armed, and shows armed_away. What it does once the panel is disarmed is a new design with no oracle (parity.md D10)"}
+{"t_ms":72634,"t_us":72634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":227,"nc":"login_while_armed","note":"download login","origin":"internal","w":"T5"}
+{"t_ms":72637,"t_us":72637740,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":5}
+{"t_ms":72658,"t_us":72658780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":228,"nc":"login_while_armed","note":"access denied: armed","re":227,"wants_ack":true}
+{"t_ms":73134,"t_us":73134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":228,"baud":38400,"n":229,"nc":"login_while_armed","note":"ack 02","w":"T3"}
+{"t_ms":73634,"t_us":73634100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":73634,"t_us":73634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":73634,"t_us":73634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":77041,"t_us":77041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":230,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":77041,"t_us":77041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":77041,"t_us":77041900,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":230,"baud":38400,"n":231,"note":"ack 02","w":"T9"}
+{"t_ms":79634,"t_us":79634100,"ch":"note","k":"seq","counter":5,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":79634,"t_us":79634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":232,"note":"exit","w":"T10"}
+{"t_ms":79634,"t_us":79634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":79656,"t_us":79656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":233,"note":"ack 02","re":232}
+{"t_ms":81134,"t_us":81134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":234,"note":"stop","w":"T5"}
+{"t_ms":81156,"t_us":81156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":235,"note":"ack 02","re":234}
+{"t_ms":82634,"t_us":82634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":236,"nc":"login_while_armed","note":"download login","origin":"internal","w":"T5"}
+{"t_ms":82637,"t_us":82637740,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":6}
+{"t_ms":82658,"t_us":82658780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":237,"nc":"login_while_armed","note":"access denied: armed","re":236,"wants_ack":true}
+{"t_ms":83134,"t_us":83134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":237,"baud":38400,"n":238,"nc":"login_while_armed","note":"ack 02","w":"T3"}
+{"t_ms":83634,"t_us":83634100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":83634,"t_us":83634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":83634,"t_us":83634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":88634,"t_us":88634100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":88634,"t_us":88634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":239,"note":"exit","w":"T10"}
+{"t_ms":88634,"t_us":88634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":88656,"t_us":88656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":240,"note":"ack 02","re":239}
+{"t_ms":90134,"t_us":90134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":241,"note":"stop","w":"T5"}
+{"t_ms":90156,"t_us":90156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":242,"note":"ack 02","re":241}
+{"t_ms":91634,"t_us":91634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":243,"nc":"login_while_armed","note":"download login","origin":"internal","w":"T5"}
+{"t_ms":91637,"t_us":91637740,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":7}
+{"t_ms":91658,"t_us":91658780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":244,"nc":"login_while_armed","note":"access denied: armed","re":243,"wants_ack":true}
+{"t_ms":92134,"t_us":92134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":244,"baud":38400,"n":245,"nc":"login_while_armed","note":"ack 02","w":"T3"}
+{"t_ms":92634,"t_us":92634100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":92634,"t_us":92634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":92634,"t_us":92634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":97634,"t_us":97634100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":97634,"t_us":97634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":246,"note":"exit","w":"T10"}
+{"t_ms":97634,"t_us":97634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":97656,"t_us":97656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":247,"note":"ack 02","re":246}
+{"t_ms":99134,"t_us":99134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":248,"note":"stop","w":"T5"}
+{"t_ms":99156,"t_us":99156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":249,"note":"ack 02","re":248}
+{"t_ms":100634,"t_us":100634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":250,"nc":"login_while_armed","note":"download login","origin":"internal","w":"T5"}
+{"t_ms":100637,"t_us":100637740,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":8}
+{"t_ms":100658,"t_us":100658780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":251,"nc":"login_while_armed","note":"access denied: armed","re":250,"wants_ack":true}
+{"t_ms":101134,"t_us":101134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":251,"baud":38400,"n":252,"nc":"login_while_armed","note":"ack 02","w":"T3"}
+{"t_ms":101634,"t_us":101634100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":101634,"t_us":101634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":101634,"t_us":101634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":106634,"t_us":106634100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":106634,"t_us":106634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":253,"note":"exit","w":"T10"}
+{"t_ms":106634,"t_us":106634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":106656,"t_us":106656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":254,"note":"ack 02","re":253}
+{"t_ms":107041,"t_us":107041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":255,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":107041,"t_us":107041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":108134,"t_us":108134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":256,"note":"stop","w":"T5"}
+{"t_ms":108156,"t_us":108156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":257,"note":"ack 02","re":256}
+{"t_ms":109634,"t_us":109634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":258,"nc":"login_while_armed","note":"download login","origin":"internal","w":"T5"}
+{"t_ms":109637,"t_us":109637740,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":9}
+{"t_ms":109658,"t_us":109658780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":259,"nc":"login_while_armed","note":"access denied: armed","re":258,"wants_ack":true}
+{"t_ms":110134,"t_us":110134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":255,"baud":38400,"n":260,"note":"ack 02","w":"T9"}
+{"t_ms":110324,"t_us":110324100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":259,"baud":38400,"n":261,"nc":"login_while_armed","note":"ack 02","w":"T3"}
+{"t_ms":110634,"t_us":110634100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":110634,"t_us":110634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":110634,"t_us":110634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":115634,"t_us":115634100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":115634,"t_us":115634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":262,"note":"exit","w":"T10"}
+{"t_ms":115634,"t_us":115634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":115656,"t_us":115656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":263,"note":"ack 02","re":262}
+{"t_ms":117134,"t_us":117134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":264,"note":"stop","w":"T5"}
+{"t_ms":117156,"t_us":117156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":265,"note":"ack 02","re":264}
+{"t_ms":118634,"t_us":118634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":266,"nc":"login_while_armed","note":"download login","origin":"internal","w":"T5"}
+{"t_ms":118637,"t_us":118637740,"ch":"note","k":"mock","alarm":"none","arm":"armed_away","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":5,"violations":10}
+{"t_ms":118658,"t_us":118658780,"ch":"panel","dir":"rx","hex":"0d08f70a","baud":38400,"n":267,"nc":"login_while_armed","note":"access denied: armed","re":266,"wants_ack":true}
+{"t_ms":119134,"t_us":119134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":267,"baud":38400,"n":268,"nc":"login_while_armed","note":"ack 02","w":"T3"}
+{"t_ms":119634,"t_us":119634100,"ch":"note","k":"marker","text":"Moved on to next download code"}
+{"t_ms":119634,"t_us":119634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"InitialisePanel"}
+{"t_ms":119634,"t_us":119634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"InitialisePanel"}
+{"t_ms":124634,"t_us":124634100,"ch":"note","k":"seq","counter":4,"frm":"InitialisePanel","to":"WaitingForPanelDetails"}
+{"t_ms":124634,"t_us":124634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":269,"note":"exit","w":"T10"}
+{"t_ms":124634,"t_us":124634100,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":124656,"t_us":124656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":270,"note":"ack 02","re":269}
+{"t_ms":126134,"t_us":126134100,"ch":"panel","dir":"tx","hex":"0d0bf40a","baud":38400,"n":271,"note":"stop","w":"T5"}
+{"t_ms":126156,"t_us":126156180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":272,"note":"ack 02","re":271}
+{"t_ms":127600,"t_us":127600000,"ch":"note","k":"script","text":"the master has not got past the login"}
+{"t_ms":127600,"t_us":127600000,"ch":"note","k":"region","ctl":"end","id":"MO-12:region1"}
+{"t_ms":127600,"t_us":127600000,"ch":"note","k":"script","text":"panel: keypad_disarm"}
+{"t_ms":127600,"t_us":127600000,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":10}
+{"t_ms":127603,"t_us":127603900,"ch":"panel","dir":"rx","hex":"0da50004004100000000000043d10a","baud":38400,"n":273,"note":"A5 04 status (disarmed)","wants_ack":true}
+{"t_ms":127612,"t_us":127612800,"ch":"panel","dir":"rx","hex":"0da701006155000000000000435e0a","baud":38400,"n":274,"note":"A7 disarmed","wants_ack":true}
+{"t_ms":127621,"t_us":127621440,"ch":"panel","dir":"rx","hex":"0db0033906ff08ff01244f434e0a","baud":38400,"n":275,"note":"B0 03 39 ask-me (disarmed)","wants_ack":true}
+{"t_ms":127634,"t_us":127634100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":276,"note":"download login","origin":"internal","w":"T6c"}
+{"t_ms":127637,"t_us":127637740,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"24","status":7,"violations":10}
+{"t_ms":127658,"t_us":127658780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":277,"note":"ack 02","re":276}
+{"t_ms":127667,"t_us":127667420,"ch":"panel","dir":"rx","hex":"0d3cfd0a00003f0801000000730a","baud":38400,"n":278,"note":"3C panel info","re":276,"wants_ack":true}
+{"t_ms":127667,"t_us":127667420,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"PowerMaster 30","pages":0,"seq":"WaitingForPanelDetails"}
+{"t_ms":127676,"t_us":127676320,"ch":"panel","dir":"rx","hex":"0da70100006100000000000043b30a","baud":38400,"n":279,"note":"A7 installer programming","re":276,"wants_ack":true}
+{"t_ms":128134,"t_us":128134100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":273,"baud":38400,"n":280,"note":"ack 02","w":"T3"}
+{"t_ms":128284,"t_us":128284100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":274,"baud":38400,"n":281,"note":"ack 02","w":"T3"}
+{"t_ms":128434,"t_us":128434100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":275,"baud":38400,"n":282,"note":"ack 02","w":"T3"}
+{"t_ms":128584,"t_us":128584100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":278,"baud":38400,"n":283,"note":"ack 02","w":"T3"}
+{"t_ms":128634,"t_us":128634100,"ch":"note","k":"seq","counter":4,"frm":"WaitingForPanelDetails","to":"EPROMInitialiseDownload"}
+{"t_ms":128634,"t_us":128634100,"ch":"note","k":"seq","counter":0,"frm":"EPROMInitialiseDownload","to":"EPROMTriggerDownload"}
+{"t_ms":128634,"t_us":128634100,"ch":"note","k":"seq","counter":0,"frm":"EPROMTriggerDownload","to":"EPROMStartedDownload"}
+{"t_ms":128634,"t_us":128634100,"ch":"state","k":"master","baud":38400,"by":"timer","connected":true,"ha_state":"unknown","master":"up","mode":"DOWNLOAD","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DOWNLOADING","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":128634,"t_us":128634100,"ch":"state","k":"internal","download":false,"ident":"","logins":1,"model":"PowerMaster 30","pages":0,"seq":"EPROMStartedDownload"}
+{"t_ms":128734,"t_us":128734100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":279,"baud":38400,"n":284,"note":"ack 02","w":"T3"}
+{"t_ms":128884,"t_us":128884100,"ch":"panel","dir":"tx","hex":"0d24000056780000000000000d0a","baud":38400,"n":285,"note":"download login","origin":"internal","w":"T2"}
+{"t_ms":128884,"t_us":128884100,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":0,"seq":"EPROMStartedDownload"}
+{"t_ms":128908,"t_us":128908780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":286,"note":"ack 02","re":285}
+{"t_ms":128917,"t_us":128917420,"ch":"panel","dir":"rx","hex":"0d3cfd0a00003f0801000000730a","baud":38400,"n":287,"note":"3C panel info","re":285,"wants_ack":true}
+{"t_ms":129034,"t_us":129034100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":287,"baud":38400,"n":288,"note":"ack 02","w":"T3"}
+{"t_ms":129184,"t_us":129184100,"ch":"panel","dir":"tx","hex":"0d3e04010100b000000000000b0a","baud":38400,"n":289,"note":"read block addr 260 len 1","w":"T2"}
+{"t_ms":129208,"t_us":129208780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":290,"note":"ack 02","re":289}
+{"t_ms":129215,"t_us":129215860,"ch":"panel","dir":"rx","hex":"0d3f04010101b90a","baud":38400,"n":291,"note":"3F block addr 260 len 1","re":289,"wants_ack":true}
+{"t_ms":129215,"t_us":129215860,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":1,"seq":"EPROMStartedDownload"}
+{"t_ms":129224,"t_us":129224100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":291,"baud":38400,"n":292,"note":"ack 02","w":"T3"}
+{"t_ms":129374,"t_us":129374100,"ch":"panel","dir":"tx","hex":"0d3e1c010100b00000000000f20a","baud":38400,"n":293,"note":"read block addr 284 len 1","w":"T2"}
+{"t_ms":129398,"t_us":129398780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":294,"note":"ack 02","re":293}
+{"t_ms":129405,"t_us":129405860,"ch":"panel","dir":"rx","hex":"0d3f1c010180220a","baud":38400,"n":295,"note":"3F block addr 284 len 1","re":293,"wants_ack":true}
+{"t_ms":129414,"t_us":129414100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":295,"baud":38400,"n":296,"note":"ack 02","w":"T3"}
+{"t_ms":129564,"t_us":129564100,"ch":"panel","dir":"tx","hex":"0d3e8b010100b00000000000830a","baud":38400,"n":297,"note":"read block addr 395 len 1","w":"T2"}
+{"t_ms":129588,"t_us":129588780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":298,"note":"ack 02","re":297}
+{"t_ms":129595,"t_us":129595860,"ch":"panel","dir":"rx","hex":"0d3f8b010100330a","baud":38400,"n":299,"note":"3F block addr 395 len 1","re":297,"wants_ack":true}
+{"t_ms":129604,"t_us":129604100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":299,"baud":38400,"n":300,"note":"ack 02","w":"T3"}
+{"t_ms":129634,"t_us":129634100,"ch":"note","k":"seq","counter":1,"frm":"EPROMStartedDownload","to":"EPROMDoingDownload"}
+{"t_ms":129634,"t_us":129634100,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":1,"seq":"EPROMDoingDownload"}
+{"t_ms":129754,"t_us":129754100,"ch":"panel","dir":"tx","hex":"0d3eac011000b00000000000530a","baud":38400,"n":301,"note":"read block addr 428 len 16","w":"T2"}
+{"t_ms":129778,"t_us":129778780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":302,"note":"ack 02","re":301}
+{"t_ms":129789,"t_us":129789760,"ch":"panel","dir":"rx","hex":"0d3fac01104d4f434b2050414e454c202020202020850a","baud":38400,"n":303,"note":"3F block addr 428 len 16","re":301,"wants_ack":true}
+{"t_ms":129794,"t_us":129794100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":303,"baud":38400,"n":304,"note":"ack 02","w":"T3"}
+{"t_ms":129944,"t_us":129944100,"ch":"panel","dir":"tx","hex":"0d3e0a028000b00000000000840a","baud":38400,"n":305,"note":"read block addr 522 len 128","w":"T2"}
+{"t_ms":129968,"t_us":129968780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":306,"note":"ack 02","re":305}
+{"t_ms":130008,"t_us":130008880,"ch":"panel","dir":"rx","hex":"0d3f0a0280123474105678567800000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcb0a","baud":38400,"n":307,"note":"3F block addr 522 len 128","re":305,"wants_ack":true}
+{"t_ms":130008,"t_us":130008880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":2,"seq":"EPROMDoingDownload"}
+{"t_ms":130014,"t_us":130014100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":307,"baud":38400,"n":308,"note":"ack 02","w":"T3"}
+{"t_ms":130164,"t_us":130164100,"ch":"panel","dir":"tx","hex":"0d3e8a025f00b00000000000250a","baud":38400,"n":309,"note":"read block addr 650 len 95","w":"T2"}
+{"t_ms":130188,"t_us":130188780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":310,"note":"ack 02","re":309}
+{"t_ms":130220,"t_us":130220300,"ch":"panel","dir":"rx","hex":"0d3f8a025fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d40a","baud":38400,"n":311,"note":"3F block addr 650 len 95","re":309,"wants_ack":true}
+{"t_ms":130224,"t_us":130224100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":311,"baud":38400,"n":312,"note":"ack 02","w":"T3"}
+{"t_ms":130374,"t_us":130374100,"ch":"panel","dir":"tx","hex":"0d3e00035100b00000000000bc0a","baud":38400,"n":313,"note":"read block addr 768 len 81","w":"T2"}
+{"t_ms":130398,"t_us":130398780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":314,"note":"ack 02","re":313}
+{"t_ms":130426,"t_us":130426660,"ch":"panel","dir":"rx","hex":"0d3f0003510000000000000000000000000000000000010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101012c0a","baud":38400,"n":315,"note":"3F block addr 768 len 81","re":313,"wants_ack":true}
+{"t_ms":130426,"t_us":130426660,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":3,"seq":"EPROMDoingDownload"}
+{"t_ms":130434,"t_us":130434100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":315,"baud":38400,"n":316,"note":"ack 02","w":"T3"}
+{"t_ms":130584,"t_us":130584100,"ch":"panel","dir":"tx","hex":"0d3e30040800b00000000000d40a","baud":38400,"n":317,"note":"read block addr 1072 len 8","w":"T2"}
+{"t_ms":130608,"t_us":130608780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":318,"note":"ack 02","re":317}
+{"t_ms":130617,"t_us":130617680,"ch":"panel","dir":"rx","hex":"0d3f3004080000000000013f083c0a","baud":38400,"n":319,"note":"3F block addr 1072 len 8","re":317,"wants_ack":true}
+{"t_ms":130617,"t_us":130617680,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":4,"seq":"EPROMDoingDownload"}
+{"t_ms":130624,"t_us":130624100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":319,"baud":38400,"n":320,"note":"ack 02","w":"T3"}
+{"t_ms":130774,"t_us":130774100,"ch":"panel","dir":"tx","hex":"0d3e00094000b00000000000c70a","baud":38400,"n":321,"note":"read block addr 2304 len 64","w":"T2"}
+{"t_ms":130798,"t_us":130798780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":322,"note":"ack 02","re":321}
+{"t_ms":130822,"t_us":130822240,"ch":"panel","dir":"rx","hex":"0d3f00094004070c0c070b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000420a","baud":38400,"n":323,"note":"3F block addr 2304 len 64","re":321,"wants_ack":true}
+{"t_ms":130822,"t_us":130822240,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":5,"seq":"EPROMDoingDownload"}
+{"t_ms":130824,"t_us":130824100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":323,"baud":38400,"n":324,"note":"ack 02","w":"T3"}
+{"t_ms":130974,"t_us":130974100,"ch":"panel","dir":"tx","hex":"0d3e60094000b00000000000670a","baud":38400,"n":325,"note":"read block addr 2400 len 64","w":"T2"}
+{"t_ms":130998,"t_us":130998780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":326,"note":"ack 02","re":325}
+{"t_ms":131022,"t_us":131022240,"ch":"panel","dir":"rx","hex":"0d3f6009400c1110130d0b1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1fb10a","baud":38400,"n":327,"note":"3F block addr 2400 len 64","re":325,"wants_ack":true}
+{"t_ms":131024,"t_us":131024100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":327,"baud":38400,"n":328,"note":"ack 02","w":"T3"}
+{"t_ms":131174,"t_us":131174100,"ch":"panel","dir":"tx","hex":"0d3e980a6000b000000000000e0a","baud":38400,"n":329,"note":"read block addr 2712 len 96","w":"T2"}
+{"t_ms":131198,"t_us":131198780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":330,"note":"ack 02","re":329}
+{"t_ms":131230,"t_us":131230560,"ch":"panel","dir":"rx","hex":"0d3f980a60123424680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ea0a","baud":38400,"n":331,"note":"3F block addr 2712 len 96","re":329,"wants_ack":true}
+{"t_ms":131230,"t_us":131230560,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":6,"seq":"EPROMDoingDownload"}
+{"t_ms":131234,"t_us":131234100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":331,"baud":38400,"n":332,"note":"ack 02","w":"T3"}
+{"t_ms":131384,"t_us":131384100,"ch":"panel","dir":"tx","hex":"0d3e240b1b00b00000000000c60a","baud":38400,"n":333,"note":"read block addr 2852 len 27","w":"T2"}
+{"t_ms":131408,"t_us":131408780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":334,"note":"ack 02","re":333}
+{"t_ms":131422,"t_us":131422620,"ch":"panel","dir":"rx","hex":"0d3f240b1b1a2b3c00000000000000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f030a","baud":38400,"n":335,"note":"3F block addr 2852 len 27","re":333,"wants_ack":true}
+{"t_ms":131422,"t_us":131422620,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":7,"seq":"EPROMDoingDownload"}
+{"t_ms":131424,"t_us":131424100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":335,"baud":38400,"n":336,"note":"ack 02","w":"T3"}
+{"t_ms":131574,"t_us":131574100,"ch":"panel","dir":"tx","hex":"0d3e00198000b00000000000770a","baud":38400,"n":337,"note":"read block addr 6400 len 128","w":"T2"}
+{"t_ms":131598,"t_us":131598780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":338,"note":"ack 02","re":337}
+{"t_ms":131638,"t_us":131638880,"ch":"panel","dir":"rx","hex":"0d3f001980417474696320202020202020202020204261636b20646f6f7220202020202020426173656d656e74202020202020202042617468726f6f6d2020202020202020426564726f6f6d2020202020202020204368696c6420726f6f6d202020202020436c6f7365742020202020202020202044656e20202020202020202020202020590a","baud":38400,"n":339,"note":"3F block addr 6400 len 128","re":337,"wants_ack":true}
+{"t_ms":131638,"t_us":131638880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":8,"seq":"EPROMDoingDownload"}
+{"t_ms":131644,"t_us":131644100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":339,"baud":38400,"n":340,"note":"ack 02","w":"T3"}
+{"t_ms":131794,"t_us":131794100,"ch":"panel","dir":"tx","hex":"0d3e80198000b00000000000f60a","baud":38400,"n":341,"note":"read block addr 6528 len 128","w":"T2"}
+{"t_ms":131818,"t_us":131818780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":342,"note":"ack 02","re":341}
+{"t_ms":131858,"t_us":131858880,"ch":"panel","dir":"rx","hex":"0d3f80198044696e696e6720726f6f6d2020202020446f776e737461697273202020202020456d657267656e6379202020202020204669726520202020202020202020202046726f6e7420646f6f722020202020204761726167652020202020202020202047617261676520646f6f722020202020477565737420726f6f6d202020202020b60a","baud":38400,"n":343,"note":"3F block addr 6528 len 128","re":341,"wants_ack":true}
+{"t_ms":131864,"t_us":131864100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":343,"baud":38400,"n":344,"note":"ack 02","w":"T3"}
+{"t_ms":132014,"t_us":132014100,"ch":"panel","dir":"tx","hex":"0d3e001a8000b00000000000760a","baud":38400,"n":345,"note":"read block addr 6656 len 128","w":"T2"}
+{"t_ms":132038,"t_us":132038780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":346,"note":"ack 02","re":345}
+{"t_ms":132078,"t_us":132078880,"ch":"panel","dir":"rx","hex":"0d3f001a8048616c6c2020202020202020202020204b69746368656e2020202020202020204c61756e64727920726f6f6d202020204c6976696e6720726f6f6d20202020204d617374657220626174682020202020437573746f6d20312020202020202020437573746f6d20322020202020202020437573746f6d20332020202020202020c90a","baud":38400,"n":347,"note":"3F block addr 6656 len 128","re":345,"wants_ack":true}
+{"t_ms":132078,"t_us":132078880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":9,"seq":"EPROMDoingDownload"}
+{"t_ms":132084,"t_us":132084100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":347,"baud":38400,"n":348,"note":"ack 02","w":"T3"}
+{"t_ms":132234,"t_us":132234100,"ch":"panel","dir":"tx","hex":"0d3e801a7000b00000000000060a","baud":38400,"n":349,"note":"read block addr 6784 len 112","w":"T2"}
+{"t_ms":132258,"t_us":132258780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":350,"note":"ack 02","re":349}
+{"t_ms":132294,"t_us":132294720,"ch":"panel","dir":"rx","hex":"0d3f801a70437573746f6d20342020202020202020437573746f6d20352020202020202020437573746f6d20362020202020202020437573746f6d20372020202020202020437573746f6d20382020202020202020437573746f6d20392020202020202020437573746f6d20313020202020202020d50a","baud":38400,"n":351,"note":"3F block addr 6784 len 112","re":349,"wants_ack":true}
+{"t_ms":132304,"t_us":132304100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":351,"baud":38400,"n":352,"note":"ack 02","w":"T3"}
+{"t_ms":132454,"t_us":132454100,"ch":"panel","dir":"tx","hex":"0d3e02b58000b00000000000d80a","baud":38400,"n":353,"note":"read block addr 46338 len 128","w":"T2"}
+{"t_ms":132478,"t_us":132478780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":354,"note":"ack 02","re":353}
+{"t_ms":132518,"t_us":132518880,"ch":"panel","dir":"rx","hex":"0d3f02b5800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000880a","baud":38400,"n":355,"note":"3F block addr 46338 len 128","re":353,"wants_ack":true}
+{"t_ms":132518,"t_us":132518880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":10,"seq":"EPROMDoingDownload"}
+{"t_ms":132524,"t_us":132524100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":355,"baud":38400,"n":356,"note":"ack 02","w":"T3"}
+{"t_ms":132674,"t_us":132674100,"ch":"panel","dir":"tx","hex":"0d3e82b58000b00000000000580a","baud":38400,"n":357,"note":"read block addr 46466 len 128","w":"T2"}
+{"t_ms":132698,"t_us":132698780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":358,"note":"ack 02","re":357}
+{"t_ms":132738,"t_us":132738880,"ch":"panel","dir":"rx","hex":"0d3f82b5800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080a","baud":38400,"n":359,"note":"3F block addr 46466 len 128","re":357,"wants_ack":true}
+{"t_ms":132738,"t_us":132738880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":11,"seq":"EPROMDoingDownload"}
+{"t_ms":132744,"t_us":132744100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":359,"baud":38400,"n":360,"note":"ack 02","w":"T3"}
+{"t_ms":132894,"t_us":132894100,"ch":"panel","dir":"tx","hex":"0d3e02b64000b00000000000180a","baud":38400,"n":361,"note":"read block addr 46594 len 64","w":"T2"}
+{"t_ms":132918,"t_us":132918780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":362,"note":"ack 02","re":361}
+{"t_ms":132942,"t_us":132942240,"ch":"panel","dir":"rx","hex":"0d3f02b64000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c70a","baud":38400,"n":363,"note":"3F block addr 46594 len 64","re":361,"wants_ack":true}
+{"t_ms":132944,"t_us":132944100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":363,"baud":38400,"n":364,"note":"ack 02","w":"T3"}
+{"t_ms":133094,"t_us":133094100,"ch":"panel","dir":"tx","hex":"0d3ee2b68000b00000000000f60a","baud":38400,"n":365,"note":"read block addr 46818 len 128","w":"T2"}
+{"t_ms":133118,"t_us":133118780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":366,"note":"ack 02","re":365}
+{"t_ms":133158,"t_us":133158880,"ch":"panel","dir":"rx","hex":"0d3fe2b680312000000001972b020100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000412000000001972b02010000000000000000000000000000000000000000000000000000000000000000000000000000660a","baud":38400,"n":367,"note":"3F block addr 46818 len 128","re":365,"wants_ack":true}
+{"t_ms":133158,"t_us":133158880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":12,"seq":"EPROMDoingDownload"}
+{"t_ms":133164,"t_us":133164100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":367,"baud":38400,"n":368,"note":"ack 02","w":"T3"}
+{"t_ms":133314,"t_us":133314100,"ch":"panel","dir":"tx","hex":"0d3e62b78000b00000000000760a","baud":38400,"n":369,"note":"read block addr 46946 len 128","w":"T2"}
+{"t_ms":133338,"t_us":133338780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":370,"note":"ack 02","re":369}
+{"t_ms":133378,"t_us":133378880,"ch":"panel","dir":"rx","hex":"0d3f62b7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000260a","baud":38400,"n":371,"note":"3F block addr 46946 len 128","re":369,"wants_ack":true}
+{"t_ms":133384,"t_us":133384100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":371,"baud":38400,"n":372,"note":"ack 02","w":"T3"}
+{"t_ms":133534,"t_us":133534100,"ch":"panel","dir":"tx","hex":"0d3ee2b78000b00000000000f50a","baud":38400,"n":373,"note":"read block addr 47074 len 128","w":"T2"}
+{"t_ms":133558,"t_us":133558780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":374,"note":"ack 02","re":373}
+{"t_ms":133598,"t_us":133598880,"ch":"panel","dir":"rx","hex":"0d3fe2b7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a50a","baud":38400,"n":375,"note":"3F block addr 47074 len 128","re":373,"wants_ack":true}
+{"t_ms":133598,"t_us":133598880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":13,"seq":"EPROMDoingDownload"}
+{"t_ms":133604,"t_us":133604100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":375,"baud":38400,"n":376,"note":"ack 02","w":"T3"}
+{"t_ms":133754,"t_us":133754100,"ch":"panel","dir":"tx","hex":"0d3e62b88000b00000000000750a","baud":38400,"n":377,"note":"read block addr 47202 len 128","w":"T2"}
+{"t_ms":133778,"t_us":133778780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":378,"note":"ack 02","re":377}
+{"t_ms":133818,"t_us":133818880,"ch":"panel","dir":"rx","hex":"0d3f62b8800000000000000000000000000000000001200000002a972b020102200000002a972b0201032000000001972b0201042000000004972b0201052000000035972b0201062000000015972b020100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090a","baud":38400,"n":379,"note":"3F block addr 47202 len 128","re":377,"wants_ack":true}
+{"t_ms":133824,"t_us":133824100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":379,"baud":38400,"n":380,"note":"ack 02","w":"T3"}
+{"t_ms":133974,"t_us":133974100,"ch":"panel","dir":"tx","hex":"0d3ee2b88000b00000000000f40a","baud":38400,"n":381,"note":"read block addr 47330 len 128","w":"T2"}
+{"t_ms":133998,"t_us":133998780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":382,"note":"ack 02","re":381}
+{"t_ms":134038,"t_us":134038880,"ch":"panel","dir":"rx","hex":"0d3fe2b8800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a40a","baud":38400,"n":383,"note":"3F block addr 47330 len 128","re":381,"wants_ack":true}
+{"t_ms":134038,"t_us":134038880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":14,"seq":"EPROMDoingDownload"}
+{"t_ms":134044,"t_us":134044100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":383,"baud":38400,"n":384,"note":"ack 02","w":"T3"}
+{"t_ms":134194,"t_us":134194100,"ch":"panel","dir":"tx","hex":"0d3e62b98000b00000000000740a","baud":38400,"n":385,"note":"read block addr 47458 len 128","w":"T2"}
+{"t_ms":134218,"t_us":134218780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":386,"note":"ack 02","re":385}
+{"t_ms":134258,"t_us":134258880,"ch":"panel","dir":"rx","hex":"0d3f62b9800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000240a","baud":38400,"n":387,"note":"3F block addr 47458 len 128","re":385,"wants_ack":true}
+{"t_ms":134264,"t_us":134264100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":387,"baud":38400,"n":388,"note":"ack 02","w":"T3"}
+{"t_ms":134414,"t_us":134414100,"ch":"panel","dir":"tx","hex":"0d3ee2b98000b00000000000f30a","baud":38400,"n":389,"note":"read block addr 47586 len 128","w":"T2"}
+{"t_ms":134438,"t_us":134438780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":390,"note":"ack 02","re":389}
+{"t_ms":134478,"t_us":134478880,"ch":"panel","dir":"rx","hex":"0d3fe2b9800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a30a","baud":38400,"n":391,"note":"3F block addr 47586 len 128","re":389,"wants_ack":true}
+{"t_ms":134478,"t_us":134478880,"ch":"state","k":"internal","download":true,"ident":"","logins":1,"model":"PowerMaster 30","pages":15,"seq":"EPROMDoingDownload"}
+{"t_ms":134484,"t_us":134484100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":391,"baud":38400,"n":392,"note":"ack 02","w":"T3"}
+{"t_ms":134634,"t_us":134634100,"ch":"panel","dir":"tx","hex":"0d3e62ba8000b00000000000730a","baud":38400,"n":393,"note":"read block addr 47714 len 128","w":"T2"}
+{"t_ms":134658,"t_us":134658780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":394,"note":"ack 02","re":393}
+{"t_ms":134698,"t_us":134698880,"ch":"panel","dir":"rx","hex":"0d3f62ba800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000230a","baud":38400,"n":395,"note":"3F block addr 47714 len 128","re":393,"wants_ack":true}
+{"t_ms":134704,"t_us":134704100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":395,"baud":38400,"n":396,"note":"ack 02","w":"T3"}
+{"t_ms":134854,"t_us":134854100,"ch":"panel","dir":"tx","hex":"0d3ee2ba1000b00000000000630a","baud":38400,"n":397,"note":"read block addr 47842 len 16","w":"T2"}
+{"t_ms":134878,"t_us":134878780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":398,"note":"ack 02","re":397}
+{"t_ms":134889,"t_us":134889760,"ch":"panel","dir":"rx","hex":"0d3fe2ba1000000000000000000000000000000000130a","baud":38400,"n":399,"note":"3F block addr 47842 len 16","re":397,"wants_ack":true}
+{"t_ms":134894,"t_us":134894100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":399,"baud":38400,"n":400,"note":"ack 02","w":"T3"}
+{"t_ms":135044,"t_us":135044100,"ch":"panel","dir":"tx","hex":"0d3e86c18000b00000000000480a","baud":38400,"n":401,"note":"read block addr 49542 len 128","w":"T2"}
+{"t_ms":135068,"t_us":135068780,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":402,"note":"ack 02","re":401}
+{"t_ms":135108,"t_us":135108880,"ch":"panel","dir":"rx","hex":"0d3f86c1800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f70a","baud":38400,"n":403,"note":"3F block addr 49542 len 128","re":401,"wants_ack":true}
+{"t_ms":135108,"t_us":135108880,"ch":"state","k":"internal","download":false,"ident":"","logins":1,"model":"PowerMaster 30","pages":17,"seq":"EPROMDoingDownload"}
+{"t_ms":135114,"t_us":135114100,"ch":"panel","dir":"tx","hex":"0d02fd0a","ack_of":403,"baud":38400,"n":404,"note":"ack 02","w":"T3"}
+{"t_ms":135634,"t_us":135634100,"ch":"note","k":"seq","counter":6,"frm":"EPROMDoingDownload","to":"EPROMDownloadComplete"}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"device","uid":"keypad_two_way_1"}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"device","uid":"siren_1"}
+{"t_ms":135634,"t_us":135634100,"ch":"note","k":"seq","counter":0,"frm":"EPROMDownloadComplete","to":"GettingB0SensorMessages"}
+{"t_ms":135634,"t_us":135634100,"ch":"note","k":"seq","counter":0,"frm":"GettingB0SensorMessages","to":"CreateSensors"}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":1}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":1}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":2}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":2}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":3}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":3}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":4}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":4}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":5}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":5}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"sensor","zone":6}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"ENROLLED","ev":"sensor_change","zone":6}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","create":true,"ev":"switch","id":0}
+{"t_ms":135634,"t_us":135634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"DOWNLOAD_SUCCESS","ev":"panel_change"}
+{"t_ms":135634,"t_us":135634100,"ch":"note","k":"seq","counter":0,"frm":"CreateSensors","to":"EPROMExitDownload"}
+{"t_ms":135634,"t_us":135634100,"ch":"panel","dir":"tx","hex":"0d0ff00a","baud":38400,"n":405,"note":"exit","w":"T10"}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"master","baud":38400,"by":"tx","connected":true,"ha_state":"unknown","master":"up","mode":"STANDARD_PLUS","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DOWNLOADING","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":"none","tamper":false,"trig":0,"type":"delay_1","zone":1}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":"none","tamper":false,"trig":0,"type":"perimeter","zone":2}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next PG2","open":"none","tamper":false,"trig":0,"type":"interior","zone":3}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next CAM PG2","open":"none","tamper":false,"trig":0,"type":"interior","zone":4}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SD-304 PG2","open":"none","tamper":false,"trig":0,"type":"perimeter","zone":5}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"zone","by":"tx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SMD-426 PG2","open":"none","tamper":false,"trig":0,"type":"fire","zone":6}
+{"t_ms":135634,"t_us":135634100,"ch":"state","k":"internal","download":false,"ident":"1A2B3C","logins":1,"model":"PowerMaster 30","pages":17,"seq":"EPROMExitDownload"}
+{"t_ms":135635,"t_us":135635140,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":true,"open":"0000000000000000","ready":true,"session":"none","status":8,"violations":10}
+{"t_ms":135656,"t_us":135656180,"ch":"panel","dir":"rx","hex":"0d02fd0a","baud":38400,"n":406,"note":"ack 02","re":405}
+{"t_ms":137041,"t_us":137041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":407,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":137041,"t_us":137041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":137041,"t_us":137041900,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"unknown","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DOWNLOADING","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":137134,"t_us":137134100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":407,"baud":38400,"n":408,"note":"ack 02 43","w":"T9"}
+{"t_ms":137284,"t_us":137284100,"ch":"panel","dir":"tx","hex":"0db001170601ff08ff012443bf0a","baud":38400,"n":409,"note":"B0 data request tags 24","w":"T2"}
+{"t_ms":137309,"t_us":137309040,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":410,"note":"ack 02 43","re":409}
+{"t_ms":137322,"t_us":137322880,"ch":"panel","dir":"rx","hex":"0db003241aff08ff1500000000000000000a1d090e031a000001088100005043780a","baud":38400,"n":411,"note":"B0 03 24 panel state","re":409,"wants_ack":true}
+{"t_ms":137322,"t_us":137322880,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":97,"d_name":0,"d_time":"2026-03-14T09:29:10.322880","ev":"panel_change"}
+{"t_ms":137322,"t_us":137322880,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"unknown","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"INSTALLER","p0_tamper":false,"p0_trouble":"none","started":false,"zones":6}
+{"t_ms":137434,"t_us":137434100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":411,"baud":38400,"n":412,"note":"ack 02 43","w":"T3"}
+{"t_ms":137584,"t_us":137584100,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":413,"note":"keep-alive","w":"T2"}
+{"t_ms":137609,"t_us":137609300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":414,"note":"ack 02 43","re":413}
+{"t_ms":137634,"t_us":137634100,"ch":"note","k":"seq","counter":2,"frm":"EPROMExitDownload","to":"EnrollingPowerlink"}
+{"t_ms":137634,"t_us":137634100,"ch":"note","k":"seq","counter":0,"frm":"EnrollingPowerlink","to":"DoingPowerlink"}
+{"t_ms":137634,"t_us":137634100,"ch":"state","k":"internal","download":false,"ident":"1A2B3C","logins":1,"model":"PowerMaster 30","pages":17,"seq":"DoingPowerlink"}
+{"t_ms":137734,"t_us":137734100,"ch":"panel","dir":"tx","hex":"0dab06000000000000000000430c0a","baud":38400,"n":415,"note":"restore","w":"T2"}
+{"t_ms":137759,"t_us":137759300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":416,"note":"ack 02 43","re":415}
+{"t_ms":137768,"t_us":137768200,"ch":"panel","dir":"rx","hex":"0da50002000000000000000043150a","baud":38400,"n":417,"note":"A5 02 zones open, low battery","re":415,"wants_ack":true}
+{"t_ms":137768,"t_us":137768200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":1}
+{"t_ms":137768,"t_us":137768200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":2}
+{"t_ms":137768,"t_us":137768200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":3}
+{"t_ms":137768,"t_us":137768200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":4}
+{"t_ms":137768,"t_us":137768200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":5}
+{"t_ms":137768,"t_us":137768200,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"STATE","ev":"sensor_change","zone":6}
+{"t_ms":137768,"t_us":137768200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":false,"tamper":false,"trig":0,"type":"delay_1","zone":1}
+{"t_ms":137768,"t_us":137768200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"MC-302 PG2","open":false,"tamper":false,"trig":0,"type":"perimeter","zone":2}
+{"t_ms":137768,"t_us":137768200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next PG2","open":false,"tamper":false,"trig":0,"type":"interior","zone":3}
+{"t_ms":137768,"t_us":137768200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"Next CAM PG2","open":false,"tamper":false,"trig":0,"type":"interior","zone":4}
+{"t_ms":137768,"t_us":137768200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SD-304 PG2","open":false,"tamper":false,"trig":0,"type":"perimeter","zone":5}
+{"t_ms":137768,"t_us":137768200,"ch":"state","k":"zone","by":"rx","bypass":false,"enrolled":true,"lowbatt":false,"model":"SMD-426 PG2","open":false,"tamper":false,"trig":0,"type":"fire","zone":6}
+{"t_ms":137777,"t_us":137777100,"ch":"panel","dir":"rx","hex":"0da500040801000000000000430a0a","baud":38400,"n":418,"note":"A5 04 status","re":415,"wants_ack":true}
+{"t_ms":137786,"t_us":137786000,"ch":"panel","dir":"rx","hex":"0da500063f0000000000000043d10a","baud":38400,"n":419,"note":"A5 06 zones enrolled, bypassed","re":415,"wants_ack":true}
+{"t_ms":137884,"t_us":137884100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":417,"baud":38400,"n":420,"note":"ack 02 43","w":"T3"}
+{"t_ms":138034,"t_us":138034100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":418,"baud":38400,"n":421,"note":"ack 02 43","w":"T3"}
+{"t_ms":138184,"t_us":138184100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":419,"baud":38400,"n":422,"note":"ack 02 43","w":"T3"}
+{"t_ms":138634,"t_us":138634100,"ch":"host","dir":"tx","k":"event","by":"tx","cond":"STARTUP_SUCCESS","ev":"panel_change"}
+{"t_ms":138634,"t_us":138634100,"ch":"panel","dir":"tx","hex":"0db001170b01ff08ff06211d24372d1f43f30a","baud":38400,"cmp_hex":"0db001170b01ff08ff061d1f21242d3743f30a","n":423,"note":"B0 data request tags 21 1d 24 37 2d 1f","w":"T10"}
+{"t_ms":138634,"t_us":138634100,"ch":"state","k":"master","baud":38400,"by":"tx","connected":true,"ha_state":"unknown","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"INSTALLER","p0_tamper":false,"p0_trouble":"none","started":true,"zones":6}
+{"t_ms":138660,"t_us":138660340,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":424,"note":"ack 02 43","re":423}
+{"t_ms":138670,"t_us":138670800,"ch":"panel","dir":"rx","hex":"0db0031d0dff0103083f000000000000005143430a","baud":38400,"n":425,"note":"B0 03 1d zones enrolled","re":423,"wants_ack":true}
+{"t_ms":138695,"t_us":138695820,"ch":"panel","dir":"rx","hex":"0db0031f45ff0803402a2a01043515000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005243640a","baud":38400,"n":426,"note":"B0 03 1f device types","re":423,"wants_ack":true}
+{"t_ms":138720,"t_us":138720840,"ch":"panel","dir":"rx","hex":"0db0032145ff0803400c1110130d0b1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f53439f0a","baud":38400,"n":427,"note":"B0 03 21 zone names","re":423,"wants_ack":true}
+{"t_ms":138734,"t_us":138734680,"ch":"panel","dir":"rx","hex":"0db003241aff08ff1500000000000000000b1d090e031a000001088100005443730a","baud":38400,"n":428,"note":"B0 03 24 panel state","re":423,"wants_ack":true}
+{"t_ms":138759,"t_us":138759700,"ch":"panel","dir":"rx","hex":"0db0032d45ff08034004070c0c070b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005543c10a","baud":38400,"n":429,"note":"B0 03 2d zone types","re":423,"wants_ack":true}
+{"t_ms":138768,"t_us":138768340,"ch":"panel","dir":"rx","hex":"0db0033706ff08ff010056436d0a","baud":38400,"n":430,"note":"B0 03 37 placeholder chunk","re":423,"wants_ack":true}
+{"t_ms":138784,"t_us":138784100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":425,"baud":38400,"n":431,"note":"ack 02 43","w":"T3"}
+{"t_ms":138934,"t_us":138934100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":426,"baud":38400,"n":432,"note":"ack 02 43","w":"T3"}
+{"t_ms":139084,"t_us":139084100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":427,"baud":38400,"n":433,"note":"ack 02 43","w":"T3"}
+{"t_ms":139234,"t_us":139234100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":428,"baud":38400,"n":434,"note":"ack 02 43","w":"T3"}
+{"t_ms":139384,"t_us":139384100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":429,"baud":38400,"n":435,"note":"ack 02 43","w":"T3"}
+{"t_ms":139534,"t_us":139534100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":430,"baud":38400,"n":436,"note":"ack 02 43","w":"T3"}
+{"t_ms":140650,"t_us":140650000,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":38400,"bypass":"0000000000000000","capture":"none","enrolled":true,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":10}
+{"t_ms":153634,"t_us":153634100,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":437,"note":"keep-alive","w":"T8"}
+{"t_ms":153659,"t_us":153659300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":438,"note":"ack 02 43","re":437}
+{"t_ms":167041,"t_us":167041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":439,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":167041,"t_us":167041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":167041,"t_us":167041900,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":439,"baud":38400,"n":440,"note":"ack 02 43","w":"T9"}
+{"t_ms":167191,"t_us":167191900,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":441,"note":"keep-alive","w":"T2"}
+{"t_ms":167217,"t_us":167217100,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":442,"note":"ack 02 43","re":441}
+{"t_ms":181634,"t_us":181634100,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":443,"note":"keep-alive","w":"T8"}
+{"t_ms":181659,"t_us":181659300,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":444,"note":"ack 02 43","re":443}
+{"t_ms":183634,"t_us":183634100,"ch":"panel","dir":"tx","hex":"0db001170a01ff08ff05532427283843dc0a","baud":38400,"cmp_hex":"0db001170a01ff08ff05242728385343dc0a","n":445,"note":"B0 data request tags 53 24 27 28 38","w":"T10"}
+{"t_ms":183660,"t_us":183660080,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":446,"note":"ack 02 43","re":445}
+{"t_ms":183673,"t_us":183673920,"ch":"panel","dir":"rx","hex":"0db003241aff08ff150000000000000000381d090e031a0000010081000057434b0a","baud":38400,"n":447,"note":"B0 03 24 panel state","re":445,"wants_ack":true}
+{"t_ms":183673,"t_us":183673920,"ch":"host","dir":"tx","k":"event","by":"rx","cond":"PANEL_UPDATE","d_event":85,"d_name":0,"d_time":"2026-03-14T09:29:56.673920","ev":"panel_change"}
+{"t_ms":183673,"t_us":183673920,"ch":"state","k":"master","baud":38400,"by":"rx","connected":true,"ha_state":"disarmed","master":"up","mode":"POWERLINK","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":true,"p0_siren":false,"p0_siren_zone":0,"p0_state":"DISARMED","p0_tamper":false,"p0_trouble":"none","started":true,"zones":6}
+{"t_ms":183682,"t_us":183682560,"ch":"panel","dir":"rx","hex":"0db0032706ff08ff010058437b0a","baud":38400,"n":448,"note":"B0 03 27 placeholder chunk","re":445,"wants_ack":true}
+{"t_ms":183691,"t_us":183691200,"ch":"panel","dir":"rx","hex":"0db0032806ff08ff01005943790a","baud":38400,"n":449,"note":"B0 03 28 placeholder chunk","re":445,"wants_ack":true}
+{"t_ms":183699,"t_us":183699840,"ch":"panel","dir":"rx","hex":"0db0033806ff08ff01005a43680a","baud":38400,"n":450,"note":"B0 03 38 placeholder chunk","re":445,"wants_ack":true}
+{"t_ms":183700,"t_us":183700000,"ch":"note","k":"script","text":"reached: mode=POWERLINK,started=True,p0_state=DISARMED"}
+{"t_ms":183708,"t_us":183708480,"ch":"panel","dir":"rx","hex":"0db0035306ff08ff01005b434c0a","baud":38400,"n":451,"note":"B0 03 53 placeholder chunk","re":445,"wants_ack":true}
+{"t_ms":183784,"t_us":183784100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":447,"baud":38400,"n":452,"note":"ack 02 43","w":"T3"}
+{"t_ms":183934,"t_us":183934100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":448,"baud":38400,"n":453,"note":"ack 02 43","w":"T3"}
+{"t_ms":184084,"t_us":184084100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":449,"baud":38400,"n":454,"note":"ack 02 43","w":"T3"}
+{"t_ms":184234,"t_us":184234100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":450,"baud":38400,"n":455,"note":"ack 02 43","w":"T3"}
+{"t_ms":184384,"t_us":184384100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":451,"baud":38400,"n":456,"note":"ack 02 43","w":"T3"}
+{"t_ms":193634,"t_us":193634100,"ch":"panel","dir":"tx","hex":"0db001170601ff08ff011943ca0a","baud":38400,"n":457,"note":"B0 data request tags 19","w":"T10"}
+{"t_ms":193659,"t_us":193659040,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":38400,"n":458,"note":"ack 02 43","re":457}
+{"t_ms":193669,"t_us":193669500,"ch":"panel","dir":"rx","hex":"0db003190dff01030800000000000000005c437b0a","baud":38400,"n":459,"note":"B0 03 19 zones bypassed","re":457,"wants_ack":true}
+{"t_ms":193784,"t_us":193784100,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":459,"baud":38400,"n":460,"note":"ack 02 43","w":"T3"}
+{"t_ms":197041,"t_us":197041900,"ch":"panel","dir":"rx","hex":"0dab03001e00312e31350000432b0a","baud":38400,"n":461,"note":"AB 03 panel keep-alive","wants_ack":true}
+{"t_ms":197041,"t_us":197041900,"ch":"note","k":"marker","text":"Got PowerLink Keep-Alive"}
+{"t_ms":197041,"t_us":197041900,"ch":"panel","dir":"tx","hex":"0d0243ba0a","ack_of":461,"baud":38400,"n":462,"note":"ack 02 43","w":"T9"}
+{"t_ms":197191,"t_us":197191900,"ch":"panel","dir":"tx","hex":"0dab03000000000000000000430f0a","baud":38400,"n":463,"note":"keep-alive","w":"T2"}
+{"t_ms":197217,"t_us":197217100,"ch":"panel","dir":"rx","hex":"0d0243bb0a","baud":38400,"n":464,"note":"ack 02 43","re":463}
+{"t_ms":203700,"t_us":203700000,"ch":"note","k":"end","dropped_by_panel":2,"fatal":0,"first_violations":"min_gap: e1 came 30.2 ms after the previous frame | ack_missing: b0 B0 03 42 setting 000f (download code) | min_gap: e1 came 30.2 ms after the previous frame | ack_missing: b0 B0 03 42 setting 000f (download code) | login_while_armed: login 24 while the panel is armed_away | login_while_armed: login 24 while the panel is armed_away | login_while_armed: login 24 while the panel is armed_away | login_while_armed: login 24 while the panel is armed_away","frames":464,"milestones":3,"missed":"","problems":"","seq_states":"CreateSensors DoingPowerlink EPROMDoingDownload EPROMDownloadComplete EPROMExitDownload EPROMInitialiseDownload EPROMStartedDownload EPROMTriggerDownload EnrollingPowerlink GettingB0SensorMessages InitialisePanel LookForPowerlinkBridge Reset WaitingForEnrolSuccess WaitingForPanelDetails","sessions":2,"sub_ns_sleeps":2,"unexpected_violations":"","unsatisfied":"","violation_count":10,"violations":"ack_missing login_while_armed min_gap"}
+{"t_ms":203700,"t_us":203700000,"ch":"note","k":"script","text":"host: stop the master"}
+{"t_ms":203700,"t_us":203700000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"close"}
+{"t_ms":203700,"t_us":203700000,"ch":"state","k":"master","by":"script","ha_state":"unavailable","master":"down","mode":"NONE"}

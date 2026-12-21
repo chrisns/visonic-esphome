@@ -1,0 +1,46 @@
+# Integration: the whole firmware core on the ESPHome host platform for the live host runner
+# (tests/e2e, scenarios integ_*): the PowerLink master, the cloud uplink on the master's line
+# and the capture arena shared by the cloud poster and Home Assistant's shelf. It runs on this
+# machine only. No api: the stock API server binds every interface; the Home Assistant side
+# is driven through the panel model by the host test cycle (VCORE_INTEG_TEST=1).
+# The panel link and the cloud dial 127.0.0.1 only, and the adapters refuse any other address.
+esphome:
+  name: vcore-host-integ
+  friendly_name: Vcore host integration
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  host_serial:
+    address: 127.0.0.1
+    port: 6570
+  https_stub_port: 6571
+  run_master: true
+  # The fixture values of the repo (docs/design/INDEX.md section 12): made up, the mock
+  # panel's own codes and the mock cloud's panel id.
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+    panel_id: "1A2B3C"
+  # Full-feature flags: every cloud flag on. The gates still apply in full.
+  # The ports are the runner's, given at run time.
+  cloud:
+    enabled: true
+    host: 127.0.0.1
+    port: 6572
+    https_port: 6571
+    tls_verify: none
+    allow_arm: true
+    allow_write: true
+    allow_download: true
+    allow_images: true
+    allow_code_reads: true
+    allow_mute: true

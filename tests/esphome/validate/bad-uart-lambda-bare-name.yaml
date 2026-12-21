@@ -1,0 +1,11 @@
+# EXPECT: interval uses uart .panel_uart. .*through a lambda
+# RULE: R5
+# The id of a component is also a global name in main.cpp, so a lambda can reach the panel
+# UART without id(...). The text of every lambda is searched for the name.
+packages:
+  base: !include base.yaml
+interval:
+  - interval: 60s
+    then:
+      - lambda: |-
+          panel_uart->write_byte(0x0D);

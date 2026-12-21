@@ -1,0 +1,8 @@
+# EXPECT: needs tx_buffer_size of at least 512
+# RULE: R13
+# Without a transmit ring a write waits for the line.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_buffer_size: !remove

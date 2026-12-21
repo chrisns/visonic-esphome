@@ -1,0 +1,204 @@
+{
+ "about": "Test review F3: what the 17 pinned trace gaps of the parity walk (tests/native/test_master3b.cpp, kKnownGaps) leave unjudged, and what judges it instead. The walk stops comparing a gapped trace at its first divergence, about 29% of all trace time, mostly recovery paths. Every gap names the design rule that makes the firmware differ there, and either native tests (by name, must pass in the sanitizer suite) or live scenarios (tests/e2e/scenarios, run against the strict mock panel by `make fixt-live`) that judge the same path. kind 'control': the trace exists to show the oracle's side only; no firmware path is left out. Checked by tests/gaps/check.py (`make gap-coverage`). Since the master fixes (fixm, merged d5ef302) only MO-14, MO-28 and MO-49 stay pinned; the other fourteen are 'closed': the walker judges them now, or a no_oracle region of the trace's exemption data names its design rule (tools/oracle/scenarios.py). Their entries keep the extra judges written for them, which must still pass.",
+ "gaps": [
+  {
+   "trace": "mo_14_",
+   "path": "a start with the panel already in a download",
+   "kind": "judged",
+   "rule": "boot-recovery.md section 3 and S3: no login unless the state reads disarmed and idle; the trace's logins in that region are the oracle's own",
+   "native": [
+    "fixt_f3_no_login_while_the_panel_is_in_a_download_at_boot"
+   ],
+   "live": []
+  },
+  {
+   "trace": "mo_17_",
+   "path": "access denied to the start login, and the denied ladder",
+   "kind": "closed",
+   "rule": "boot-recovery.md section 2a and row R13: the next login waits the 10 s gap after the EXIT; three denials, then one start a day (section 6)",
+   "native": [
+    "phase3b_br09_denied_logins_stop_at_the_limit_and_never_guess",
+    "fixt_f4_denied_master_makes_one_start_a_day_with_its_one_code"
+   ],
+   "live": [],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_20_",
+   "path": "status flood: the silence and the warm restart after it",
+   "kind": "closed",
+   "rule": "boot-recovery.md row R19 and BR-22, line-scheduler.md section 7.2",
+   "native": [
+    "ls21_flood_silence",
+    "seq_s3_flood_refusal_lasts_the_silence_only"
+   ],
+   "live": [
+    "fixt_status_flood"
+   ],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_25_",
+   "path": "line faults: the fifth checksum fault and the restart it causes",
+   "kind": "closed",
+   "rule": "boot-recovery.md row R20; the walker does not feed damaged frames, so the fifth fault never comes",
+   "native": [
+    "decode_five_checksum_faults_are_a_problem"
+   ],
+   "live": [],
+   "why_not_judged": "the decoder's count of five checksum faults is judged (native test below); the master's restart after it (R20) is not played by the scripted panel or by any live scenario. Owed: a scripted panel that can damage frames",
+   "kind_before_fixm": "listed"
+  },
+  {
+   "trace": "mo_28_",
+   "path": "none: the oracle walks codes, which the firmware never does",
+   "kind": "control",
+   "rule": "safety-gates.md G-N07; parity.md: control trace",
+   "native": [],
+   "live": []
+  },
+  {
+   "trace": "mo_29_",
+   "path": "the poll rota after a clock write",
+   "kind": "closed",
+   "rule": "time_sync is off by default (owner decision); the clock write itself is the master's, behind its flag",
+   "native": [
+    "phase3b_time_sync_is_off_by_default_and_needs_a_trusted_clock"
+   ],
+   "live": [],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_31_",
+   "path": "a start login answered with 25 (retry later)",
+   "kind": "closed",
+   "rule": "boot-recovery.md section 2a, 'Against upstream': the firmware waits its gap and stays inside kStartLoginMax",
+   "native": [
+    "phase3b_br29_a_failing_download_ends_at_the_login_cap_and_waits_an_hour"
+   ],
+   "live": [
+    "fixt_login_retry_answer"
+   ],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_32_",
+   "path": "a start login that gets no answer",
+   "kind": "closed",
+   "rule": "boot-recovery.md section 2a, as MO-31",
+   "native": [
+    "phase3b_br29_a_failing_download_ends_at_the_login_cap_and_waits_an_hour"
+   ],
+   "live": [
+    "fixt_login_not_answered"
+   ],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_34_",
+   "path": "none: the oracle-only event log moves the oracle's keep-alive",
+   "kind": "closed",
+   "rule": "parity.md: control trace",
+   "native": [],
+   "live": [],
+   "kind_before_fixm": "control"
+  },
+  {
+   "trace": "mo_35_",
+   "path": "an alarm reported by B0 3B and by B0 13, and the acknowledgements around it",
+   "kind": "closed",
+   "rule": "parity.md section 4, D19 and ruling R-33: never an acknowledgement without a frame that wants one (mock rule R12, unsolicited_ack: violation)",
+   "native": [],
+   "live": [
+    "fixt_alarm_by_b0_3b",
+    "fixt_alarm_by_b0_13"
+   ],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_40_",
+   "path": "Standard after a failed start, and the watchdog there",
+   "kind": "closed",
+   "rule": "boot-recovery.md section 2a and rows R18 (BR-27) and R6: the firmware reaches Standard by its own fault ladder, at another time than upstream",
+   "native": [
+    "fixt_f3_standard_after_a_failed_start_shows_the_panels_state",
+    "phase3b_br29_a_failing_download_ends_at_the_login_cap_and_waits_an_hour"
+   ],
+   "live": [],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_41_",
+   "path": "the 240 s silence in Standard",
+   "kind": "closed",
+   "rule": "as MO-40",
+   "native": [
+    "fixt_f3_standard_after_a_failed_start_shows_the_panels_state"
+   ],
+   "live": [],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_44_",
+   "path": "arm and disarm in Standard",
+   "kind": "closed",
+   "rule": "as MO-40; a command in Standard goes with the build's user code (BR-06, BR-29)",
+   "native": [
+    "fixt_f3_standard_after_a_failed_start_shows_the_panels_state",
+    "phase3b_br06_armed_at_boot_no_login_and_a_disarm_works"
+   ],
+   "live": [],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_45_",
+   "path": "a command refused in Standard (PIN_REJECTED)",
+   "kind": "closed",
+   "rule": "as MO-40; the code check is BR-26",
+   "native": [],
+   "live": [],
+   "why_not_judged": "PIN_REJECTED needs a panel that refuses the build's user code; the scripted panel accepts any code and the live builds carry the mock's own code. Owed: a live run of BR-26 with a build whose user code the mock does not hold",
+   "kind_before_fixm": "listed"
+  },
+  {
+   "trace": "mo_46_",
+   "path": "the polls after a damaged image",
+   "kind": "closed",
+   "rule": "film-streaming.md: the image acknowledgements are the decoder's and the scheduler's; the B0 polls around a capture wait for image_sequence_active",
+   "native": [
+    "ls17_ls29_image_ack_pair",
+    "ls_integ_an_owed_image_ack_is_not_delayed_by_a_command",
+    "integ_a_resent_file_is_offered_once"
+   ],
+   "live": [
+    "integ_film_streamed"
+   ],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_48_",
+   "path": "an image resent three times, and the polls after it",
+   "kind": "closed",
+   "rule": "as MO-46",
+   "native": [
+    "integ_a_resent_file_is_offered_once",
+    "ls17_ls29_image_ack_pair"
+   ],
+   "live": [
+    "integ_film_streamed"
+   ],
+   "kind_before_fixm": "judged"
+  },
+  {
+   "trace": "mo_49_",
+   "path": "a reboot inside a download",
+   "kind": "judged",
+   "rule": "as MO-14; the kill tests (boot-recovery.md BR-12, BR-13, BR-15, BR-16)",
+   "native": [
+    "phase3b_kill_at_login_mid_command_and_mid_enrol",
+    "fixt_f3_no_login_while_the_panel_is_in_a_download_at_boot"
+   ],
+   "live": []
+  }
+ ]
+}

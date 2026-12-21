@@ -1,0 +1,28 @@
+# PowerMaster-360R: one build of the Visonic PowerMaster PowerLink firmware.
+# Compiles in CI. Not yet tested on a live panel.
+#
+# Compile:   esphome compile examples/panels/powermaster-360r.yaml
+# Secrets:   copy examples/secrets.example.yaml to examples/panels/secrets.yaml first.
+# All the shared settings are in ../common/visonic-base.yaml; override any of them below.
+
+substitutions:
+  name: visonic-pm360r
+  friendly_name: Visonic PowerMaster-360R
+
+packages:
+  visonic: !include ../common/visonic-base.yaml
+
+visonic:
+  panel:
+    # The panel model. It stands in for the panel's own type until the panel reports it,
+    # and sets the zone count the firmware expects.
+    type: powermaster_360r
+    # Every settings map this repository has for the PowerMaster-360R family (pmax_16_*),
+    # one per panel software revision. The maps are read-only data: they cost flash, not
+    # RAM, and the firmware picks the one that matches the panel. Keep the whole list unless
+    # you need the flash.
+    maps: [
+        pmax_16_140, pmax_16_141, pmax_16_142, pmax_16_143, pmax_16_144, pmax_16_147,
+        pmax_16_150, pmax_16_151, pmax_16_152, pmax_16_154, pmax_16_155, pmax_16_156,
+        pmax_16_157, pmax_16_158, pmax_16_170, pmax_16_171, pmax_16_173
+    ]

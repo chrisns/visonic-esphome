@@ -1,0 +1,66 @@
+# A configuration that satisfies every build rule of the visonic component. The other
+# files in this directory include it and break one rule each. Never built: these files are
+# only ever given to `esphome config`. Dummy credentials. The two codes come through
+# `!secret` (rule R23), from the dummy secrets file that esphome.sh writes into build/secrets/.
+esphome:
+  name: vcore-validate
+  friendly_name: Vcore validate
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+  - source:
+      type: local
+      path: stub_components
+    components: [stream_server]
+
+wifi:
+  ssid: "dummy-ssid"
+  password: "dummy-password"
+  reboot_timeout: 0s
+
+logger:
+  level: DEBUG
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="
+  custom_services: true
+  homeassistant_services: true
+
+ota:
+  - platform: esphome
+    id: ota_main
+    encryption:
+
+uart:
+  - id: panel_uart
+    rx_pin: GPIO17
+    tx_pin: GPIO16
+    baud_rate: 9600
+    rx_buffer_size: 2048
+    tx_buffer_size: 512
+  - id: other_uart
+    rx_pin: GPIO25
+    tx_pin: GPIO26
+    baud_rate: 9600
+
+visonic:
+  uart_id: panel_uart
+  panel:
+    <<: !include ../build/secrets/codes.yaml
+  home_assistant:
+    allow_arm: false
+    allow_disarm: false
+    allow_bypass: false
+    allow_mute: false
+    allow_panic: false
+    allow_siren: false
+    allow_capture_request: false

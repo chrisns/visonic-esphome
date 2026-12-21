@@ -1,0 +1,53 @@
+# Visonic PowerMaster PowerLink module on an ESP32: the starting point to copy.
+#
+# 1. Copy this file AND the common/ folder into your ESPHome config folder, keeping the
+#    layout (common/visonic-base.yaml beside this file). Or use the `packages:` remote form
+#    shown below and copy this file only.
+# 2. Copy secrets.example.yaml to secrets.yaml beside this file and fill in every value.
+# 3. Set the panel type and maps below for your model, then flash over USB:
+#      esphome run visonic.yaml        (whatever you named this file)
+#
+# Scope: Visonic PowerMaster panels. The PowerMaster-30 is tested on a live panel, the -10
+# and -33 are untested, and the -360/-360R are unverified, probably not. No PowerMax panels.
+# Full instructions: https://chrisns.github.io/visonic-esphome/install.html
+
+substitutions:
+  # The node name. Home Assistant names the actions after it, with "-" as "_":
+  # `visonic` gives esphome.visonic_arm, esphome.visonic_zone_info and so on.
+  name: visonic
+  friendly_name: Visonic
+  # Where the component comes from. Pin a release tag for a build that does not change
+  # under you. To build from a local clone instead, give the path of its components folder
+  # (for example /path/to/visonic-esphome/components): the whole clone must be there,
+  # because the build reads tools/ and third_party/ beside it.
+  visonic_source: github://chrisns/visonic-esphome@main
+  panel_rx_pin: GPIO17
+  panel_tx_pin: GPIO16
+
+packages:
+  # The shared settings, from the copy beside this file:
+  visonic: !include common/visonic-base.yaml
+  # Or straight from GitHub instead (then you need only this file and secrets.yaml):
+  # visonic:
+  #   url: https://github.com/chrisns/visonic-esphome
+  #   ref: main
+  #   files: [examples/common/visonic-base.yaml]
+
+visonic:
+  panel:
+    # Your panel model: powermaster_10, powermaster_30, powermaster_33, powermaster_360 or
+    # powermaster_360r.
+    type: powermaster_30
+    # The settings maps, one per panel software revision. pmax_8_63 is the PowerMaster-30
+    # revision tested live. For any other model or revision, copy the whole `maps:` list
+    # of your model from examples/panels/: the firmware picks the map that matches the
+    # panel. Without a matching map the alarm still works, but panel configuration stays off.
+    maps: [pmax_8_63]
+  # Anything else from common/visonic-base.yaml can be overridden here, for example:
+  # zones:
+  #   slots: 30
+  #   overrides:
+  #     2: {device_class: motion}
+  # cloud:
+  #   enabled: true
+  #   ...

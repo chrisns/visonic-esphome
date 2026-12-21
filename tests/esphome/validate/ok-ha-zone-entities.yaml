@@ -1,0 +1,14 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# Per-device sensor settings as config entities (docs/sensor-settings.md).
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false
+    zone_entities:
+      5: [reed_switch, alarm_led, aux_input]
+      7: [shock_sensitivity, reed_switch, shock_accumulated, shock_aux_input]
+      12: [motion_sensitivity]

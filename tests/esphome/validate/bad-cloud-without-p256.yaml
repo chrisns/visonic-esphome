@@ -1,0 +1,24 @@
+# EXPECT: CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED must stay on while cloud.enabled is true
+# RULE: R22
+# The cloud's HTTPS service refuses a client that offers no P-256.
+packages:
+  base: !include base.yaml
+esp32:
+  framework:
+    sdkconfig_options:
+      CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED: n
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false

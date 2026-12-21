@@ -1,0 +1,8 @@
+# EXPECT: cloud.encryption_key needs a .time:. component
+# RULE: R17
+# Encrypted frames carry a time stamp.
+packages:
+  base: !include base.yaml
+visonic:
+  cloud:
+    <<: !include ../build/secrets/vcore_encryption_key.yaml

@@ -1,0 +1,29 @@
+# Phase 3b: the PowerLink master on the ESPHome host platform, for the live host runner
+# (tests/e2e, scenario master_cold_start_arm_cycle). It runs on this machine only.
+# No api: the stock API server binds every interface. Nothing here listens on a port.
+# The panel link connects to 127.0.0.1 and the adapter refuses any other address in code.
+esphome:
+  name: vcore-host-master
+  friendly_name: Vcore host master
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  host_serial:
+    address: 127.0.0.1
+    port: 6570
+  https_stub_port: 6571
+  run_master: true
+  # The fixture codes of the repo (docs/design/INDEX.md section 12). They are made up and
+  # are the mock panel's own: its download code and its first user.
+  panel:
+    download_code: "5678"
+    user_code: "1234"

@@ -1,0 +1,19 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# Zone sub-devices with the esphome: devices: list that earlier releases needed, partly
+# written (one zone with an area), next to a device of the user's own: still accepted.
+packages:
+  base: !include base.yaml
+esphome:
+  areas:
+    - id: hall
+      name: Hall
+  devices:
+    - id: visonic_zone_01_device
+      name: Zone 01
+      area_id: hall
+    - id: user_own_device
+      name: Own device
+visonic:
+  zones:
+    sub_devices: true

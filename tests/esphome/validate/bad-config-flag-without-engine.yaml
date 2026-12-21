@@ -1,0 +1,8 @@
+# EXPECT: config.allow_write needs config.enabled
+# RULE: CHECK-h
+# A flag for a part of the firmware that is off.
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    allow_write: true

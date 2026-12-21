@@ -1,0 +1,13 @@
+# EXPECT: config.zone_entities names zone 40, and zones.slots is
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    slots: 36
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false
+    zone_entities:
+      40: [reed_switch]

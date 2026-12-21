@@ -1,0 +1,19 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: cloud.allow_code_reads off (the schema default): the same read is acknowledged and gets no data (G-C24).",
+ "cloud": {
+  "profile": "code_read_nodata",
+  "args": [
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

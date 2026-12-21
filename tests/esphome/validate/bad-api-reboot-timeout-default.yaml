@@ -1,0 +1,7 @@
+# EXPECT: api reboot_timeout must be 0s
+# RULE: R1
+# Leaving it out is the same thing: the default is 15 minutes.
+packages:
+  base: !include base.yaml
+api:
+  reboot_timeout: !remove

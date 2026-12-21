@@ -1,0 +1,38 @@
+{
+  "kind": "boot",
+  "about": "Test review F6: the stall gate on the integrated firmware (master, cloud side, config engine; tests/esphome/vcore-host-integ.yaml), with no stand-in. As integ_film_streamed: the cloud arms and disarms, asks zone 4 for a capture, each file streams in at 38400 baud and is posted as it completes. Every TLS handshake to the mock cloud starts 15 s late. The hub's loop report (every 2 s) must show no gap between loop passes of 50 ms or more and no pass over the 20 ms budget, from PowerLink to the end; both mocks must find nothing wrong.",
+  "wait_for": "integration test: PASS",
+  "timeout_s": 500,
+  "firmware": {
+    "env": {
+      "VCORE_INTEG_TEST": "1",
+      "VCORE_LOOP_REPORT_MS": "2000"
+    },
+    "first_boot": "vcore-host-integ"
+  },
+  "cloud": {
+    "profile": "film_streamed",
+    "args": [
+      "--script",
+      "status,arm,disarm,capture",
+      "--expect",
+      "arm=answer",
+      "--capture-zone",
+      "4",
+      "--until-met",
+      "400",
+      "--fault",
+      "https@*=slow_handshake:15"
+    ]
+  },
+  "panel": {
+    "set": {
+      "image_resend_after_s": 4
+    }
+  },
+  "loop_gate": {
+    "after_log": "integration test: PowerLink reached",
+    "max_tick_gap_ms": 50,
+    "min_reports": 20
+  }
+}

@@ -1,0 +1,12 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "film_upload", "reflects": "pl31.film.FilmUploader.upload", "count": 11, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "film-06-0001", "fn": "film_upload", "src": "designed", "files": 1, "replies": "0 OK", "x_posts": 1, "x_uploaded": 1, "x_failed": 0}
+{"id": "film-06-0002", "fn": "film_upload", "src": "designed", "files": 1, "replies": "0 ok", "x_posts": 1, "x_uploaded": 0, "x_failed": 1}
+{"id": "film-06-0003", "fn": "film_upload", "src": "designed", "files": 2, "replies": "40 OK\n0 OK", "x_posts": 2, "x_uploaded": 1, "x_failed": 1}
+{"id": "film-06-0004", "fn": "film_upload", "src": "designed", "files": 2, "replies": "5 x\n0 OK", "x_posts": 1, "x_uploaded": 0, "x_failed": 2}
+{"id": "film-06-0005", "fn": "film_upload", "src": "designed", "files": 2, "replies": "6\n0 OK", "x_posts": 1, "x_uploaded": 0, "x_failed": 2}
+{"id": "film-06-0006", "fn": "film_upload", "src": "designed", "files": 2, "replies": "7 odd\n\n", "x_posts": 2, "x_uploaded": 0, "x_failed": 2}
+{"id": "film-06-0007", "fn": "film_upload", "src": "designed", "files": 3, "replies": "!\n0 OK\n0 OK", "x_posts": 1, "x_uploaded": 0, "x_failed": 3}
+{"id": "film-06-0008", "fn": "film_upload", "src": "designed", "files": 3, "replies": "0 OK\n!\n0 OK", "x_posts": 2, "x_uploaded": 1, "x_failed": 2}
+{"id": "film-06-0009", "fn": "film_upload", "src": "designed", "files": 3, "replies": "0 OK\n0 OK\n0 OK", "x_posts": 3, "x_uploaded": 3, "x_failed": 0}
+{"id": "film-06-0010", "fn": "film_upload", "src": "designed", "files": 3, "replies": "0 OK\n4 no open task\n0 OK", "x_posts": 2, "x_uploaded": 1, "x_failed": 2}
+{"id": "film-06-0011", "fn": "film_upload", "src": "designed", "files": 3, "replies": "1 busy\n0 OK\n0 OK", "x_posts": 3, "x_uploaded": 2, "x_failed": 1}

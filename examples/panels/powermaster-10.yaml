@@ -1,0 +1,38 @@
+# PowerMaster-10: one build of the Visonic PowerMaster PowerLink firmware.
+# Compiles in CI. Not yet tested on a live panel.
+#
+# Compile:   esphome compile examples/panels/powermaster-10.yaml
+# Secrets:   copy examples/secrets.example.yaml to examples/panels/secrets.yaml first.
+# All the shared settings are in ../common/visonic-base.yaml; override any of them below.
+
+substitutions:
+  name: visonic-pm10
+  friendly_name: Visonic PowerMaster-10
+
+packages:
+  visonic: !include ../common/visonic-base.yaml
+
+visonic:
+  panel:
+    # The panel model. It stands in for the panel's own type until the panel reports it,
+    # and sets the zone count the firmware expects.
+    type: powermaster_10
+    # Every settings map this repository has for the PowerMaster-10 family (pmax_7_*),
+    # one per panel software revision. The maps are read-only data: they cost flash, not
+    # RAM, and the firmware picks the one that matches the panel. Keep the whole list unless
+    # you need the flash.
+    maps: [
+        pmax_7_2, pmax_7_4, pmax_7_5, pmax_7_7, pmax_7_12, pmax_7_15, pmax_7_16, pmax_7_18,
+        pmax_7_20, pmax_7_21, pmax_7_30, pmax_7_31, pmax_7_32, pmax_7_33, pmax_7_34,
+        pmax_7_35, pmax_7_36, pmax_7_45, pmax_7_46, pmax_7_47, pmax_7_48, pmax_7_49,
+        pmax_7_50, pmax_7_51, pmax_7_52, pmax_7_53, pmax_7_54, pmax_7_55, pmax_7_56,
+        pmax_7_57, pmax_7_58, pmax_7_59, pmax_7_60, pmax_7_62, pmax_7_63, pmax_7_64,
+        pmax_7_65, pmax_7_67, pmax_7_68, pmax_7_71, pmax_7_72, pmax_7_74, pmax_7_75,
+        pmax_7_76, pmax_7_81, pmax_7_85, pmax_7_86, pmax_7_87, pmax_7_88, pmax_7_89,
+        pmax_7_90, pmax_7_100, pmax_7_101, pmax_7_102, pmax_7_103, pmax_7_104, pmax_7_105,
+        pmax_7_115, pmax_7_116, pmax_7_117, pmax_7_118, pmax_7_125, pmax_7_126, pmax_7_127,
+        pmax_7_128, pmax_7_129, pmax_7_136, pmax_7_137, pmax_7_138, pmax_7_140, pmax_7_141,
+        pmax_7_142, pmax_7_143, pmax_7_144, pmax_7_145, pmax_7_146, pmax_7_147, pmax_7_150,
+        pmax_7_151, pmax_7_152, pmax_7_153, pmax_7_154, pmax_7_159, pmax_7_160, pmax_7_161,
+        pmax_7_162, pmax_7_163, pmax_7_170, pmax_7_171, pmax_7_172, pmax_7_174
+    ]

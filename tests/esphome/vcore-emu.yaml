@@ -1,0 +1,123 @@
+# The emulated target (Phase 7): since test review F6 (fixt) the user's shape, as
+# vcore-esp32-full.yaml builds it (the master running, the cloud side with every flag on, the
+# config engine, two capture slots of 16384 bytes and their endpoint), for Espressif's QEMU
+# (machine esp32), with these changes and no others:
+#   * the panel's rate fixed at 9600 (panel.baud): the bridge of tests/emu/run_emu.py carries
+#     one rate, and the guest's UART has none of its own to change;
+#   * no Wi-Fi, debug or wifi sensors (QEMU has no radio). The cloud's host is reserved and
+#     resolves nowhere: the uplink dials and fails, so no TLS session is measured here (the
+#     ruling of 19 Dec 2026 counts it at about 30 KB, docs/design/core-contracts.md section 4);
+#   * Ethernet through QEMU's OpenCores MAC (type OPENETH) in place of Wi-Fi, which QEMU
+#     has not got. QEMU's user network is started with restrict=on: nothing leaves the host,
+#     and the only way in is a port forward on 127.0.0.1 (tests/emu/run_emu.py);
+#   * the FreeRTOS trace facility, so that the probe can list every task's stack high water;
+#   * the emu_probe component (tests/emu/components/emu_probe), which measures from inside
+#     the image and logs the result on UART0.
+# The panel UART is UART1, which QEMU connects to a TCP socket of tests/emu/run_emu.py, which
+# carries it to the mock panel. The boot hold is the shortest the rules allow. Never flashed: QEMU only. Dummy credentials, as in the original.
+esphome:
+  name: vcore-emu
+  friendly_name: Vcore emu
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_FREERTOS_USE_TRACE_FACILITY: y
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+  - source:
+      type: local
+      path: ../emu/components
+
+ethernet:
+  type: OPENETH
+  manual_ip:
+    static_ip: 10.0.2.15
+    gateway: 10.0.2.2
+    subnet: 255.255.255.0
+
+logger:
+  # The highest level the build rules allow (R3), so that tests/logscan/scan.py reads the most.
+  level: DEBUG
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="
+  custom_services: true
+  homeassistant_services: true
+
+# Updates are encrypted and a plaintext upload is refused (rule R7). The key is the API
+# key: this ESPHome keeps one key per device.
+ota:
+  - platform: esphome
+    encryption:
+
+mdns:
+
+uart:
+  id: panel_uart
+  rx_pin: GPIO17
+  tx_pin: GPIO16
+  baud_rate: 9600
+  rx_buffer_size: 2048
+  tx_buffer_size: 512
+
+visonic:
+  uart_id: panel_uart
+  run_master: true
+  # The boot hold as short as the rules allow: the emulator has no panel that answers the
+  # skeleton, so the hold always runs to its end, and emulated seconds are slow.
+  boot:
+    hold: 5s
+    hold_zone_list: 30s
+  build_layout_probe: true
+  # The fixture values of the repo (docs/design/INDEX.md section 12): all made up. The
+  # fragment holds `download_code: !secret vcore_download_code` and its two fellows.
+  panel:
+    <<: !include build/secrets/panel.yaml
+    baud: "9600"
+  zones:
+    slots: 36
+  # On a device build every allow flag of a block in use is written out (rule R20).
+  home_assistant:
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_panic: true
+    allow_siren: false
+    allow_capture_request: true
+  # Full-feature flags (every cloud flag on). The host name is reserved and resolves nowhere.
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: true
+    allow_write: true
+    allow_download: true
+    allow_images: true
+    allow_code_reads: true
+    allow_mute: true
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: true
+  captures:
+    slots: 2
+    slot_size: 16384
+    endpoint:
+      enabled: true
+      port: 8080
+      <<: !include build/secrets/vcore_capture_token.yaml
+
+emu_probe:
+  report_every: 5s
+  settle: 45s

@@ -1,0 +1,15 @@
+{
+  "kind": "boot",
+  "about": "Test review F3, MO-35: a panic raised at the panel and reported only by a B0 3B chunk, while the master is in PowerLink, then the arm and disarm cycle. The mock panel in its firmware profile judges every acknowledgement (unsolicited_ack: violation): the walker pins one ACK too many in MO-35, and this run shows whether the firmware really writes one.",
+  "panel": {"set": {"alarm_report": "b0_3b"}},
+  "steps": [
+    {"after_log": "master test: PowerLink reached", "timeout_s": 120, "panel": "alarm panic"}
+  ],
+  "wait_for": "master test: PASS",
+  "timeout_s": 180,
+  "firmware": {
+    "env": {"VCORE_MASTER_TEST": "arm_cycle"},
+    "first_boot": "vcore-host-master"
+  },
+  "cloud": {"profile": "no_cloud"}
+}

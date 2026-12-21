@@ -1,0 +1,7 @@
+# EXPECT: pmax_8_63 is listed twice
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: [pmax_8_63, pmax_8_67, pmax_8_63]

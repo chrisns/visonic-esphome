@@ -1,0 +1,10 @@
+# EXPECT: mqtt must not be in a build with api
+# RULE: R6
+# reboot_timeout is 0s, so R1 holds, but every generated entity would get an MQTT
+# component: a plain DISARM on the command topic of an unauthenticated broker would
+# disarm the panel, which gets around the API key of R6.
+packages:
+  base: !include base.yaml
+mqtt:
+  broker: 127.0.0.1
+  reboot_timeout: 0s

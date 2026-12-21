@@ -1,0 +1,8 @@
+# EXPECT: panel.user_code is the placeholder from examples/secrets.example.yaml
+# RULE: CODES
+# The example secrets file's XXXX, copied as it is: named as a placeholder, not as a bad shape.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_user_code_placeholder.yaml

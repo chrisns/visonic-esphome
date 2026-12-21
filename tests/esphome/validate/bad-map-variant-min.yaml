@@ -1,0 +1,9 @@
+# EXPECT: Unknown value 'min', valid options are 'full', 'lean'
+# RULE: SCHEMA
+# A table without keys is not offered: settings would be reached by a position in one map
+# version only (spike MAP, section 5).
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    map_variant: min

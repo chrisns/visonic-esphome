@@ -1,0 +1,11 @@
+# EXPECT-OK
+# RULE: R13 R19
+# An observer cannot transmit, so it needs no transmit ring.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_buffer_size: !remove
+    tx_pin: !remove
+visonic:
+  mode: observer

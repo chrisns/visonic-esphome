@@ -1,0 +1,9 @@
+# EXPECT: zones.trigger_pulse is not built in this version
+# RULE: SCHEMA
+# Every enrolled slot's shape is unknown (the sensor type table is not ported), so no zone
+# would ever pulse: refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    trigger_pulse: true

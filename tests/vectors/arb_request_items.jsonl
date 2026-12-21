@@ -1,0 +1,26 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "arb_request_items", "reflects": "pl31.arbiter.b0_request_items", "count": 25, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "arb-03-0001", "fn": "arb_request_items", "src": "designed", "request": "0db001", "x_shape": "none"}
+{"id": "arb-03-0002", "fn": "arb_request_items", "src": "designed", "request": "0db001170506ff08000043e00a", "x_shape": "none"}
+{"id": "arb-03-0003", "fn": "arb_request_items", "src": "tests", "request": "0db001170801ff08ff02510f0043800a", "x_shape": "subs", "x_items": "15,81"}
+{"id": "arb-03-0004", "fn": "arb_request_items", "src": "designed", "request": "0db001170806ff080003243542433f0a", "x_shape": "subs", "x_items": "36,53,66"}
+{"id": "arb-03-0005", "fn": "arb_request_items", "src": "tests", "request": "0db00124010543e00a", "x_shape": "none"}
+{"id": "arb-03-0006", "fn": "arb_request_items", "src": "designed", "request": "0db00135", "x_shape": "none"}
+{"id": "arb-03-0007", "fn": "arb_request_items", "src": "designed", "request": "0db001350043d50a", "x_shape": "none"}
+{"id": "arb-03-0008", "fn": "arb_request_items", "src": "designed", "request": "0db001350502ff08ff0043c60a", "x_shape": "none"}
+{"id": "arb-03-0009", "fn": "arb_request_items", "src": "designed", "request": "0db001350702fe08ff026b0043580a", "x_shape": "none"}
+{"id": "arb-03-0010", "fn": "arb_request_items", "src": "designed", "request": "0db001350702ff08ff02080043ba0a", "x_shape": "indexes", "x_items": "8"}
+{"id": "arb-03-0011", "fn": "arb_request_items", "src": "tests", "request": "0db001350702ff08ff025800436a0a", "x_shape": "indexes", "x_items": "88"}
+{"id": "arb-03-0012", "fn": "arb_request_items", "src": "designed", "request": "0db001350702ff08ff026b0043570a", "x_shape": "indexes", "x_items": "107"}
+{"id": "arb-03-0013", "fn": "arb_request_items", "src": "designed", "request": "0db001350702ff08ff046b0043550a", "x_shape": "none"}
+{"id": "arb-03-0014", "fn": "arb_request_items", "src": "designed", "request": "0db001350802ff08ff036b000143540a", "x_shape": "none"}
+{"id": "arb-03-0015", "fn": "arb_request_items", "src": "designed", "request": "0db001350902ff08ff046b000800434b0a", "x_shape": "indexes", "x_items": "8,107"}
+{"id": "arb-03-0016", "fn": "arb_request_items", "src": "designed", "request": "0db001350902ff08ff046b00580043fa0a", "x_shape": "indexes", "x_items": "88,107"}
+{"id": "arb-03-0017", "fn": "arb_request_items", "src": "tests", "request": "0db001350d02ff08ff080f0055005400060143f60a", "x_shape": "indexes", "x_items": "15,84,85,262"}
+{"id": "arb-03-0018", "fn": "arb_request_items", "src": "tests", "request": "0db001352102ff08ff1c2400300029002d003c003d003e0000000e0010002c0007005b005c0043230a", "x_shape": "indexes", "x_items": "0,7,14,16,36,41,44,45,48,60,61,62,91,92"}
+{"id": "arb-03-0019", "fn": "arb_request_items", "src": "designed", "request": "0db001352102ff08ff1c60006100620063006400650066006700680069006a006b006c006d0043ed0a", "x_shape": "indexes", "x_items": "96,97,98,99,100,101,102,103,104,105,106,107,108,109"}
+{"id": "arb-03-0020", "fn": "arb_request_items", "src": "designed", "request": "0db001420906ff080c042d002e0043460a", "x_shape": "tables", "x_items": "45,46"}
+{"id": "arb-03-0021", "fn": "arb_request_items", "src": "designed", "request": "0db001420a02ff080c05010203040543940a", "x_shape": "none"}
+{"id": "arb-03-0022", "fn": "arb_request_items", "src": "tests", "request": "0db001420b02ff080c060d000000ffff43940a", "x_shape": "range", "x_items": "13,0,65535"}
+{"id": "arb-03-0023", "fn": "arb_request_items", "src": "tests", "request": "0db001420b02ff080c061e010100010043800a", "x_shape": "range", "x_items": "286,1,1"}
+{"id": "arb-03-0024", "fn": "arb_request_items", "src": "designed", "request": "0db001420b02ff080c062d000400090043670a", "x_shape": "range", "x_items": "45,4,9"}
+{"id": "arb-03-0025", "fn": "arb_request_items", "src": "tests", "request": "0db001420d06ff080c08a400a50018011901431c0a", "x_shape": "tables", "x_items": "164,165,280,281"}

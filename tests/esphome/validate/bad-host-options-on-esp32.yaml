@@ -1,0 +1,8 @@
+# EXPECT: host_serial is a host test option
+# RULE: SCHEMA
+# The TCP panel link is for the host build.
+packages:
+  base: !include base.yaml
+visonic:
+  host_serial:
+    port: 6570

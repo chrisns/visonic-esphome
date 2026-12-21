@@ -1,0 +1,14 @@
+# EXPECT: Pin 17 is used in multiple places
+# RULE: R5
+# The same second UART without the panel UART's consent: ESPHome itself refuses the pin.
+# This is the half of the rule that ESPHome enforces, kept here so that a change in
+# ESPHome's pin registry is noticed.
+packages:
+  base: !include base.yaml
+uart:
+  - id: spy_uart
+    rx_pin:
+      number: GPIO17
+      allow_other_uses: true
+    baud_rate: 9600
+    debug:

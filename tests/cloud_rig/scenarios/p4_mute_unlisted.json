@@ -1,0 +1,21 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: cloud.allow_mute on, cloud.allow_write off, and the mute list empty, as built until a capture shows the real body: the cloud's mute (B0 00 3E, the stand-in body) and the siren trigger are both refused as writes (G-C25).",
+ "cloud": {
+  "profile": "strict",
+  "args": [
+   "--script",
+   "status,mute,siren",
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads,mute",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

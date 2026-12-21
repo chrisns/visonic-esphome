@@ -1,0 +1,8 @@
+# EXPECT: panel.panel_id must come from the secrets file on a device build
+# RULE: R23
+# The panel id is a build secret as well: it names the panel to the vendor's service.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    panel_id: "1A2B3C"

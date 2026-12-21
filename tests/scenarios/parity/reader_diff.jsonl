@@ -1,0 +1,57 @@
+{"schema":1,"kind":"reader_diff","ruling":"R-33","rows":56,"config.agree":1028,"config.differ":291,"config.vectors":1319,"uplink.agree":602,"uplink.differ":171,"uplink.vectors":773,"acked_bad":174,"acked_unknown":179,"chunks_lost_to_an_exception":162}
+{"side":"config_only","class":"type=02 known form=standard t43=yes f4=no","frames":30,"vectors":30,"examples":"frm-14-0276 frm-14-0517 frm-14-0518"}
+{"side":"config_only","class":"type=09 unknown form=standard t43=no f4=no","frames":46,"vectors":45,"examples":"frm-14-0006 frm-14-0058 frm-14-0059"}
+{"side":"config_only","class":"type=09 unknown form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"frm-14-0244"}
+{"side":"config_only","class":"type=0a unknown form=standard t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0269"}
+{"side":"config_only","class":"type=0a unknown form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"frm-14-0268"}
+{"side":"config_only","class":"type=24 unknown form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"frm-14-0189 frm-14-0324 frm-14-0325"}
+{"side":"config_only","class":"type=3d unknown form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"frm-14-0189 frm-14-0382 frm-14-0383"}
+{"side":"config_only","class":"type=3e unknown form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"frm-14-0189 frm-14-0384 frm-14-0385"}
+{"side":"config_only","class":"type=3f known form=standard t43=no f4=no","frames":2,"vectors":1,"examples":"frm-14-0189"}
+{"side":"config_only","class":"type=a1 unknown form=plus_one t43=yes f4=no","frames":3,"vectors":3,"examples":"frm-14-0456 frm-14-0457 frm-14-0633"}
+{"side":"config_only","class":"type=a1 unknown form=standard t43=yes f4=no","frames":26,"vectors":24,"examples":"frm-14-0066 frm-14-0067 frm-14-0189"}
+{"side":"config_only","class":"type=a2 unknown form=standard t43=yes f4=no","frames":10,"vectors":7,"examples":"frm-14-0188 frm-14-0189 frm-14-0361"}
+{"side":"config_only","class":"type=a5 known form=standard t43=yes f4=no","frames":44,"vectors":44,"examples":"frm-14-0117 frm-14-0156 frm-14-0157"}
+{"side":"config_only","class":"type=ab known form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"frm-14-0189"}
+{"side":"config_only","class":"type=b0 known form=standard t43=yes f4=no","frames":6,"vectors":1,"examples":"frm-14-0189"}
+{"side":"pyvisonic_only","class":"type=02 known form=minus_one t43=yes f4=no","frames":3,"vectors":3,"examples":"frm-14-0120 frm-14-0121 frm-14-0593"}
+{"side":"pyvisonic_only","class":"type=02 known form=plus_one t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0208"}
+{"side":"pyvisonic_only","class":"type=02 known form=standard t43=yes f4=no","frames":2,"vectors":2,"examples":"frm-14-0124 frm-14-0520"}
+{"side":"pyvisonic_only","class":"type=06 known form=plus_one t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0212"}
+{"side":"pyvisonic_only","class":"type=07 known form=plus_one t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0216"}
+{"side":"pyvisonic_only","class":"type=07 known form=standard t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0213"}
+{"side":"pyvisonic_only","class":"type=08 known form=plus_one t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0242"}
+{"side":"pyvisonic_only","class":"type=0b known form=plus_one t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0274"}
+{"side":"pyvisonic_only","class":"type=0f known form=minus_one t43=no f4=no","frames":3,"vectors":3,"examples":"frm-14-0284 frm-14-0285 frm-14-0602"}
+{"side":"pyvisonic_only","class":"type=0f known form=plus_one t43=no f4=no","frames":3,"vectors":3,"examples":"frm-14-0314 frm-14-0315 frm-14-0606"}
+{"side":"pyvisonic_only","class":"type=1f known form=plus_one t43=no f4=no","frames":1,"vectors":1,"examples":"frm-14-0320"}
+{"side":"pyvisonic_only","class":"type=3c known form=minus_one t43=no f4=no","frames":3,"vectors":3,"examples":"frm-14-0346 frm-14-0347 frm-14-0611"}
+{"side":"pyvisonic_only","class":"type=3c known form=plus_one t43=no f4=no","frames":3,"vectors":3,"examples":"frm-14-0377 frm-14-0378 frm-14-0615"}
+{"side":"pyvisonic_only","class":"type=3f known form=minus_one t43=no f4=no","frames":3,"vectors":3,"examples":"frm-14-0392 frm-14-0393 frm-14-0620"}
+{"side":"pyvisonic_only","class":"type=3f known form=plus_one t43=no f4=no","frames":3,"vectors":3,"examples":"frm-14-0402 frm-14-0403 frm-14-0624"}
+{"side":"pyvisonic_only","class":"type=a5 known form=minus_one t43=yes f4=no","frames":3,"vectors":3,"examples":"frm-14-0498 frm-14-0499 frm-14-0639"}
+{"side":"pyvisonic_only","class":"type=a5 known form=standard t43=yes f4=no","frames":2,"vectors":2,"examples":"codec-11-0287 codec-11-0327"}
+{"side":"pyvisonic_only","class":"type=b0 known form=minus_one t43=yes f4=no","frames":9,"vectors":9,"examples":"frm-14-0650 frm-14-0658 frm-14-0666"}
+{"side":"pyvisonic_only","class":"type=b0 known form=standard t43=yes f4=no","frames":3,"vectors":3,"examples":"codec-11-0324 codec-11-0325 codec-11-0327"}
+{"side":"pyvisonic_only","class":"type=f4 known form=other t43=no f4=yes","frames":91,"vectors":90,"examples":"codec-11-0714 frm-14-0103 frm-14-0104"}
+{"side":"uplink_only","class":"type=02 known form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"codec-11-0324 codec-11-0325 codec-11-0326"}
+{"side":"uplink_only","class":"type=02 known form=standard t43=yes f4=no","frames":29,"vectors":29,"examples":"codec-11-0353 codec-11-0357 codec-11-0358"}
+{"side":"uplink_only","class":"type=09 unknown form=standard t43=no f4=no","frames":5,"vectors":5,"examples":"codec-11-0091 codec-11-0092 codec-11-0097"}
+{"side":"uplink_only","class":"type=09 unknown form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"codec-11-0108"}
+{"side":"uplink_only","class":"type=0a unknown form=standard t43=no f4=no","frames":1,"vectors":1,"examples":"codec-11-0113"}
+{"side":"uplink_only","class":"type=0a unknown form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"codec-11-0112"}
+{"side":"uplink_only","class":"type=20 unknown form=standard t43=no f4=no","frames":1,"vectors":1,"examples":"codec-11-0145"}
+{"side":"uplink_only","class":"type=20 unknown form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"codec-11-0144"}
+{"side":"uplink_only","class":"type=24 unknown form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"codec-11-0092 codec-11-0147 codec-11-0148"}
+{"side":"uplink_only","class":"type=3d unknown form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"codec-11-0092 codec-11-0185 codec-11-0186"}
+{"side":"uplink_only","class":"type=3e unknown form=standard t43=no f4=no","frames":4,"vectors":4,"examples":"codec-11-0092 codec-11-0187 codec-11-0188"}
+{"side":"uplink_only","class":"type=3f known form=standard t43=no f4=no","frames":2,"vectors":1,"examples":"codec-11-0092"}
+{"side":"uplink_only","class":"type=77 unknown form=standard t43=no f4=no","frames":1,"vectors":1,"examples":"codec-11-0228"}
+{"side":"uplink_only","class":"type=a1 unknown form=standard t43=yes f4=no","frames":32,"vectors":30,"examples":"codec-11-0037 codec-11-0038 codec-11-0092"}
+{"side":"uplink_only","class":"type=a2 unknown form=standard t43=yes f4=no","frames":10,"vectors":7,"examples":"codec-11-0091 codec-11-0092 codec-11-0176"}
+{"side":"uplink_only","class":"type=a5 known form=standard t43=yes f4=no","frames":40,"vectors":40,"examples":"codec-11-0063 codec-11-0081 codec-11-0082"}
+{"side":"uplink_only","class":"type=ab known form=standard t43=yes f4=no","frames":1,"vectors":1,"examples":"codec-11-0092"}
+{"side":"uplink_only","class":"type=b0 known form=standard t43=yes f4=no","frames":6,"vectors":1,"examples":"codec-11-0092"}
+{"side":"uplink_only","class":"type=f4 known form=minus_one t43=no f4=yes","frames":3,"vectors":3,"examples":"codec-11-0438 codec-11-0625 codec-11-0626"}
+{"side":"uplink_only","class":"type=f4 known form=other t43=no f4=yes","frames":65,"vectors":57,"examples":"codec-11-0052 codec-11-0053 codec-11-0056"}
+{"side":"uplink_only","class":"type=f4 known form=other t43=yes f4=yes","frames":4,"vectors":4,"examples":"codec-11-0447 codec-11-0448 codec-11-0737"}

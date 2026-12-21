@@ -1,0 +1,20 @@
+# EXPECT: cloud.allow_code_reads is not written in the YAML
+# RULE: R20
+# The flag that lets the cloud be sent settings and memory that hold codes. It is off unless
+# written on, and on a device build it must be written either way.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_mute: false

@@ -1,0 +1,10 @@
+# EXPECT: Pin 16 is used in multiple places
+# RULE: R5
+# A GPIO output on the panel's transmit pin could drive the line. Refused by ESPHome's pin
+# registry, because the panel UART does not allow other uses of its pins.
+packages:
+  base: !include base.yaml
+switch:
+  - platform: gpio
+    name: Line poke
+    pin: GPIO16

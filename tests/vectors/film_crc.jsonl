@@ -1,0 +1,11 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "film_crc", "reflects": "pl31.film.f4_crc16", "count": 10, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "film-01-0001", "fn": "film_crc", "src": "designed", "body": "", "x_crc": "0000"}
+{"id": "film-01-0002", "fn": "film_crc", "src": "designed", "body": "00", "x_crc": "0000"}
+{"id": "film-01-0003", "fn": "film_crc", "src": "designed", "body": "313233343536373839", "x_crc": "c331"}
+{"id": "film-01-0004", "fn": "film_crc", "src": "designed", "body": "6738", "x_crc": "e625"}
+{"id": "film-01-0005", "fn": "film_crc", "src": "designed", "body": "945e2457a8998aa01fe0d3d41c2e25114d4ee4e9d8762f167a15a973ebe97b288656972527f43fd25567c706a17597364f5375f035400389e1568413ff9de492fb62f870e3c8032f909d7b5f06700bd019e1d90953380afa133a84eff739f4c57c6b1161e47e1f5e5a6ab8075286c88634dfd85c39c68d1196a9702ed925f1689159a71f337edb0839b546278d2117012636390ff152d377f48b11f8aec82324c31485d2d62f7ed4b767ece6bfa73fe778cfc44c824325d3b4c72f757f8bd3a0", "x_crc": "2aed"}
+{"id": "film-01-0006", "fn": "film_crc", "src": "designed", "body": "f401000000", "x_crc": "e4c0"}
+{"id": "film-01-0007", "fn": "film_crc", "src": "designed", "body": "f407000104050a0100", "x_crc": "8dcb"}
+{"id": "film-01-0008", "fn": "film_crc", "src": "designed", "body": "f41000010400050a01", "x_crc": "8e6d"}
+{"id": "film-01-0009", "fn": "film_crc", "src": "designed", "body": "fe4ba0734d1218c04d4e2ab3451c72622f35dfb94f6f6b9902810c43d50cecf5d7d8d6d3315cf109f481b12f33a90bee52eceae29fa2e0c01f281ebaacdca720", "x_crc": "1555"}
+{"id": "film-01-0010", "fn": "film_crc", "src": "designed", "body": "ff", "x_crc": "f01e"}

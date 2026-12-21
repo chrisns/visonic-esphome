@@ -1,0 +1,16 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "frm_enrol", "reflects": "panel_config.frames.enrol_req", "count": 15, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "frm-08-0001", "fn": "frm_enrol", "src": "designed", "dc": "", "prefix": "123", "id4": "4567", "zone": 5, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0002", "fn": "frm_enrol", "src": "designed", "dc": "56", "prefix": "123", "id4": "4567", "zone": 5, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0003", "fn": "frm_enrol", "src": "designed", "synthetic": true, "dc": "5678", "prefix": "000", "id4": "0000", "zone": 64, "x_ok": true, "x_frame": "0db0002510567801ff08ff09303030303030303f0043650a"}
+{"id": "frm-08-0004", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "123", "id4": "45 7", "zone": 1, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0005", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "123", "id4": "456", "zone": 1, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0006", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "12", "id4": "4567", "zone": 1, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0007", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "123", "id4": "4567", "zone": 0, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0008", "fn": "frm_enrol", "src": "designed", "synthetic": true, "dc": "5678", "prefix": "123", "id4": "4567", "zone": 1, "x_ok": true, "x_frame": "0db0002510567801ff08ff0931323334353637000043880a"}
+{"id": "frm-08-0009", "fn": "frm_enrol", "src": "designed", "synthetic": true, "dc": "5678", "prefix": "123", "id4": "4567", "zone": 5, "x_ok": true, "x_frame": "0db0002510567801ff08ff0931323334353637040043840a"}
+{"id": "frm-08-0010", "fn": "frm_enrol", "src": "designed", "synthetic": true, "dc": "5678", "prefix": "123", "id4": "4567", "zone": 65536, "x_ok": true, "x_frame": "0db0002510567801ff08ff0931323334353637ffff43880a"}
+{"id": "frm-08-0011", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "123", "id4": "4567", "zone": 65537, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0012", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "1234", "id4": "4567", "zone": 1, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0013", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "12a", "id4": "4567", "zone": 1, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0014", "fn": "frm_enrol", "src": "designed", "dc": "5678", "prefix": "1O3", "id4": "4567", "zone": 1, "x_ok": false, "x_err": "ValueError"}
+{"id": "frm-08-0015", "fn": "frm_enrol", "src": "designed", "dc": "567800", "prefix": "123", "id4": "4567", "zone": 5, "x_ok": false, "x_err": "ValueError"}

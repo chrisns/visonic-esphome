@@ -1,0 +1,13 @@
+{
+  "kind": "boot",
+  "about": "Phase 3b: the host program runs the PowerLink master against the mock panel in its firmware profile, from a cold start (blank store: the probe tries 9600 first) to PowerLink, then arms and disarms. The mock panel must record no broken rule.",
+  "wait_for": "master test: PASS",
+  "timeout_s": 150,
+  "firmware": {
+    "env": {"VCORE_MASTER_TEST": "arm_cycle"},
+    "first_boot": "vcore-host-master"
+  },
+  "cloud": {
+    "profile": "no_cloud"
+  }
+}

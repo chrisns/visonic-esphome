@@ -1,0 +1,9 @@
+# EXPECT: no map called 'pmax_8_65' in third_party/visonic-maps/maps \(286 maps there\)\. Closest: pmax_8_
+# RULE: SCHEMA
+# A map name that the pinned directory does not hold is refused while the configuration is
+# read, with the nearest names that do exist.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: [pmax_8_63, pmax_8_65]

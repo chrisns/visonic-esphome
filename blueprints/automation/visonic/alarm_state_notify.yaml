@@ -1,0 +1,107 @@
+blueprint:
+  name: "Visonic: arming, armed, disarmed and triggered notifications"
+  description: >-
+    Sends a push to a phone when the alarm starts its exit delay, is armed, is disarmed, starts
+    its entry delay or is triggered, with who did it (a user, keyfob, keypad, tag, Home
+    Assistant or the Visonic app) and the zone that started an entry delay or an alarm.
+
+    It listens to the `esphome.visonic_alarm_event` event that the visonic-esphome firmware
+    fires, from the board of the alarm panel entity you pick. Zone names come from the panel
+    when the firmware has read them, else "Zone 04".
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/alarm_state_notify.yaml
+  input:
+    alarm_panel:
+      name: Alarm panel
+      description: >-
+        The firmware's alarm panel entity. Only events from its board count: another ESPHome
+        node that fires the same event names is ignored.
+      selector:
+        entity:
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+    notify_device:
+      name: Phone
+      description: The Home Assistant companion app device to notify.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    event_types:
+      name: Which changes
+      description: The alarm changes to send a push for.
+      default: [exit_delay, armed, disarmed, entry_delay, triggered]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Exit delay started (arming)
+              value: exit_delay
+            - label: Armed
+              value: armed
+            - label: Disarmed
+              value: disarmed
+            - label: Entry delay started
+              value: entry_delay
+            - label: Alarm triggered
+              value: triggered
+            - label: Alarm cancelled
+              value: alarm_cancelled
+            - label: Siren on
+              value: siren_on
+            - label: Siren off
+              value: siren_off
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event
+    event_type: esphome.visonic_alarm_event
+
+variables:
+  alarm_panel: !input alarm_panel
+  # The board's device id; every esphome.* event carries the id of the node that fired it.
+  alarm_device: "{{ device_id(alarm_panel) or '' }}"
+  notify_device: !input notify_device
+  event_types: !input event_types
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+
+conditions:
+  - condition: template
+    value_template: "{{ alarm_device != '' and trigger.event.data.get('device_id') == alarm_device and trigger.event.data.type in event_types }}"
+
+actions:
+  - variables:
+      d: "{{ trigger.event.data }}"
+      who: >-
+        {% set w = d.get('who', '') %}
+        {% if w == 'ha' %}Home Assistant
+        {% elif w == 'cloud' %}the Visonic app
+        {% elif w in ['user', 'keyfob', 'keypad', 'tag'] %}{{ d.get('name', '') }}
+        {% elif w == 'panel' %}the panel
+        {% else %}{% endif %}
+      mode_text: "{{ {'home': 'home', 'away': 'away'}.get(d.get('mode', ''), '') }}"
+      where: "{{ d.get('name', '') if d.get('zone', '') not in ['', '0'] else '' }}"
+      title: >-
+        {{ {'exit_delay': 'Alarm arming', 'armed': 'Alarm set', 'disarmed': 'Alarm off',
+            'entry_delay': 'Disarm now', 'triggered': 'ALARM', 'alarm_cancelled': 'Alarm cancelled',
+            'siren_on': 'Siren on', 'siren_off': 'Siren off'}.get(d.type, 'Alarm') }}
+      message: >-
+        {% if d.type == 'exit_delay' %}Exit delay {{ d.get('seconds') or '?' }}s{{ ', arming ' ~ mode_text if mode_text else '' }}{{ ', by ' ~ who if who else '' }}.
+        {% elif d.type == 'armed' %}Armed {{ mode_text or 'on' }}{{ ' by ' ~ who if who else '' }}.
+        {% elif d.type == 'disarmed' %}Disarmed{{ ' by ' ~ who if who else '' }}.
+        {% elif d.type == 'entry_delay' %}Entry delay {{ d.get('seconds') or '?' }}s{{ ': ' ~ where ~ ' opened' if where else '' }}.
+        {% elif d.type == 'triggered' %}Alarm: {{ d.get('cause') or 'cause unknown' }}{{ ' at ' ~ where if where else '' }}.
+        {% elif d.type == 'alarm_cancelled' %}Alarm cancelled{{ ' (' ~ d.get('reason') ~ ')' if d.get('reason') else '' }}.
+        {% else %}{{ title }}.{% endif %}
+  - action: "{{ notify_service }}"
+    data:
+      title: "{{ title }}"
+      message: "{{ message }}"
+      data:
+        tag: "visonic-{{ d.type }}"
+        group: visonic-alarm

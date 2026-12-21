@@ -1,0 +1,10 @@
+# EXPECT: (web_server_base|ota platform web_server) must not be in this build
+# RULE: R7
+# The web_server OTA platform takes a plaintext firmware upload with no auth beside the
+# encrypted esphome entry. The new image would own the panel line. It needs
+# web_server_base, which R10 refuses as well.
+packages:
+  base: !include base.yaml
+web_server_base:
+ota:
+  - platform: web_server

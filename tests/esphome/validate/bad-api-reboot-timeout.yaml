@@ -1,0 +1,7 @@
+# EXPECT: api reboot_timeout must be 0s
+# RULE: R1
+# Home Assistant being away for 15 minutes would reboot the alarm master.
+packages:
+  base: !include base.yaml
+api:
+  reboot_timeout: 15min

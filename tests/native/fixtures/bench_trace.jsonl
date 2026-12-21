@@ -1,0 +1,6 @@
+{"schema": 1, "kind": "bench_trace", "oracle_tag": "none", "source": "vtap", "capture": "synthetic sample for the reader's own test", "fw": "vtap-sample", "tick_hz": 1000000, "t0_device_us": 2000000, "duration_ms": 1200, "wire_a": "master", "wire_b": "panel", "roles": "set on the command line", "losses": 0, "private": true, "synthetic": true}
+{"t_ms": 0, "t_us": 0, "ch": "note", "dir": "rx", "hex": "", "note": "marker", "text": "start", "host_us": 1700000000000000}
+{"t_ms": 120, "t_us": 120417, "ch": "panel", "dir": "tx", "hex": "0d02fd0a", "t_end_us": 124585, "wire": "A", "baud": 9600, "cls": "02", "ck": "standard", "how": "frame", "src": "bytes", "n": 4, "gap_in_us": 120417, "suspect": false}
+{"t_ms": 135, "t_us": 135020, "ch": "panel", "dir": "rx", "hex": "0d0243ba0a", "t_end_us": 140230, "wire": "B", "baud": 9600, "cls": "02 (5)", "ck": "standard", "how": "frame", "src": "bytes", "n": 5, "gap_in_us": 10435, "suspect": false}
+{"t_ms": 900, "t_us": 900001, "ch": "note", "dir": "rx", "hex": "ff00", "note": "unframed", "t_end_us": 902085, "wire": "B", "baud": 9600, "src": "bytes", "n": 2}
+{"t_ms": 1200, "t_us": 1200000, "ch": "note", "dir": "rx", "hex": "", "note": "overrun", "wire": "A", "a": 1, "b": 0, "c": 0}

@@ -1,0 +1,4 @@
+{"schema":1,"kind":"mock_cloud_verdict","oracle_tag":"esphome-port-oracle-1","profile":"strict","panel_id":"1A2B3C","time_scale_ppm":1000000,"sealed":false}
+{"kind":"step","t_ms":15,"step":"hello","pass":true}
+{"kind":"finding","t_ms":60,"about":"cloud","rule":"hello_first","tag":"live","answer":"hung up","detail":"class a5, 12 bytes"}
+{"kind":"summary","ok":false,"findings":1,"steps":1,"steps_failed":0,"films":0,"films_failed":0,"sessions":1,"hellos":1,"hangups":1,"redials":0,"id_clashes":0,"retransmits":0,"resends":0,"polls":1,"polls_bad":0,"max_poll_gap_ms":0,"offline_events":0,"film_posts":0,"https_connections":1,"tls_failures":0,"faults_applied":0}

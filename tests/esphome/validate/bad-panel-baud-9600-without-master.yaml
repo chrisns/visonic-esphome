@@ -1,0 +1,10 @@
+# EXPECT: panel.baud: 9600 needs the master
+# RULE: SCHEMA
+# Only the master moves the line to 38400. Without it the option would change nothing:
+# refused, not ignored, as time_sync is.
+packages:
+  base: !include base.yaml
+visonic:
+  run_master: false
+  panel:
+    baud: "9600"

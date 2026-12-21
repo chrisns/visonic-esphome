@@ -1,0 +1,42 @@
+# vtap, capture build for the ESP32-S3 dev board (the board type used for the PowerLink
+# bench rig: esp32-s3-devkitc-1 profile, 4 MB flash, native USB port).
+#
+# Passive tap for the bench capture. See bench/README.md before wiring anything.
+#   GPIO11  <-  wire A: module TX to panel RX
+#   GPIO15  <-  wire B: panel TX to module RX
+#   GND     <-> panel and module ground
+# These two pins were the receive pins of the earlier bench rig on this board, so they are
+# known to be broken out. To use other pins, change tap_a_pin and tap_b_pin below.
+# The S3 has no input-only pins, so the two 10 kilohm series resistors in the runbook are
+# what limits the current if anything ever goes wrong. This firmware never sets either pin
+# as an output. The record stream leaves on the native USB port (USB serial/JTAG).
+#
+# No Wi-Fi, no API, no OTA, no secrets. The vtap component refuses to build with any of them.
+esphome:
+  name: vtap-s3
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+    log_level: NONE
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [vtap]
+
+# Logging is off. Naming UART0 here keeps the IDF console away from the native USB port,
+# which carries binary records.
+logger:
+  baud_rate: 0
+  level: NONE
+  hardware_uart: UART0
+
+vtap:
+  tap_a_pin: 11
+  tap_b_pin: 15
+  output: usb_serial_jtag
+  initial_baud: 9600

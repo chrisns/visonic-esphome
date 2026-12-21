@@ -1,0 +1,84 @@
+# Phase 3b: the skeleton firmware for esp32dev with the PowerLink master running (run_master). COMPILE ONLY: never flashed, never run.
+# Dummy credentials on purpose, and no real secrets file anywhere near. The three build
+# secrets of the visonic component come through `!secret`, as rule R23 demands of a device
+# build: from the dummy secrets file that esphome.sh writes into build/secrets/.
+# The platform parts are the ones the new firmware will carry (spike A, base.yaml):
+# esp-idf, Wi-Fi without power save, API with noise, OTA, mDNS, logger, the panel UART
+# with a 2048 byte receive ring. No captive portal and no fallback AP.
+esphome:
+  name: vcore-esp32-master
+  friendly_name: Vcore esp32 master
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+wifi:
+  ssid: "dummy-ssid"
+  password: "dummy-password"
+  power_save_mode: none
+  # Must be written out (safety rule S8). The real value is chosen per install.
+  reboot_timeout: 0s
+
+logger:
+  level: INFO
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="
+  custom_services: true
+  homeassistant_services: true
+
+# Updates are encrypted and a plaintext upload is refused (rule R7). The key is the API
+# key: this ESPHome keeps one key per device.
+ota:
+  - platform: esphome
+    encryption:
+
+mdns:
+
+uart:
+  id: panel_uart
+  rx_pin: GPIO17
+  tx_pin: GPIO16
+  baud_rate: 9600
+  rx_buffer_size: 2048
+  tx_buffer_size: 512
+
+visonic:
+  uart_id: panel_uart
+  run_master: true
+  # The fixture values of the repo (docs/design/INDEX.md section 12): all made up. The
+  # fragment holds `download_code: !secret vcore_download_code` and its two fellows.
+  panel:
+    <<: !include build/secrets/panel.yaml
+  # On a device build every allow flag of a block in use is written out (rule R20).
+  home_assistant:
+    allow_arm: false
+    allow_disarm: false
+    allow_bypass: false
+    allow_mute: false
+    allow_panic: false
+    allow_siren: false
+    allow_capture_request: false
+  # The cloud role is on so that the build carries what it needs (curve P-256, rule R22).
+  # No uplink code exists yet. The host name is reserved and resolves nowhere.
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false

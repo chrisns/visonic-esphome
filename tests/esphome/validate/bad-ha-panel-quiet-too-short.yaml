@@ -1,0 +1,8 @@
+# EXPECT: panel_quiet|45
+# RULE: SCHEMA
+# timing-contract.md T-H08: 45 s to 240 s.
+packages:
+  base: !include base.yaml
+visonic:
+  timing:
+    panel_quiet: 20s

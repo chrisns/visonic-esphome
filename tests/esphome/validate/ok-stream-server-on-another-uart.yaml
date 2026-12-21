@@ -1,0 +1,7 @@
+# EXPECT-OK
+# RULE: R5
+# A stream_server is only refused on the panel UART.
+packages:
+  base: !include base.yaml
+stream_server:
+  - uart_id: other_uart

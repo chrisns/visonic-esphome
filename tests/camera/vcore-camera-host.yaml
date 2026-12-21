@@ -1,0 +1,75 @@
+# The camera end-to-end build: the whole firmware core on the ESPHome host platform (the
+# PowerLink master against the mock panel, the cloud uplink against the mock cloud, the
+# capture arena of two 16 KB slots as on the board) with the Home Assistant API and the
+# capture endpoint, read by a real Home Assistant over 127.0.0.1 (tests/camera).
+# NEVER flashed. Run only by tests/camera/run.sh under the loopback guard of tests/ha6b: the
+# stock API server binds every interface otherwise. Dummy fixture values only (rule R18).
+# The ports are this test's own, apart from the 6b contract's, so both can run at once.
+substitutions:
+  api_port: "6790"
+  capture_port: "6791"
+  deps: /nonexistent
+
+esphome:
+  name: vcore-camera-host
+  friendly_name: Vcore camera
+  libraries:
+    - bblanchon/ArduinoJson=file://${deps}/ArduinoJson
+
+host:
+
+logger:
+  level: DEBUG
+
+api:
+  port: ${api_port}
+  reboot_timeout: 0s
+  custom_services: true
+  homeassistant_services: true
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+visonic:
+  host_serial:
+    address: 127.0.0.1
+    port: 6780
+  https_stub_port: 6781
+  run_master: true
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+    panel_id: "1A2B3C"
+  boot:
+    hold: 5s
+    hold_zone_list: 30s
+  zones:
+    slots: 8
+  home_assistant:
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_panic: false
+    allow_siren: false
+    allow_capture_request: true
+  cloud:
+    enabled: true
+    host: 127.0.0.1
+    port: 6782
+    https_port: 6781
+    tls_verify: none
+    allow_arm: true
+    allow_write: false
+    allow_download: true
+    allow_images: true
+    allow_code_reads: true
+    allow_mute: false
+  captures:
+    slots: 2
+    endpoint:
+      enabled: true
+      port: ${capture_port}
+      token: "dummy-capture-token-0123456789abcdef"

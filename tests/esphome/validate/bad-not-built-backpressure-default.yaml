@@ -1,0 +1,8 @@
+# EXPECT: captures.backpressure is not built in this version
+# RULE: SCHEMA
+# pace_then_drop is what the firmware does, but no setting reads this line: refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    backpressure: pace_then_drop

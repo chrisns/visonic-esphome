@@ -1,0 +1,17 @@
+{
+  "name": "visonic-esphome-site",
+  "private": true,
+  "description": "The GitHub Pages site for visonic-esphome, built from site/content/*.md",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs",
+    "test": "node build.mjs && node check.mjs"
+  },
+  "dependencies": {
+    "@chrisns/design": "github:chrisns/design",
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "marked": "^15.0.0",
+    "puppeteer": "25.19.0"
+  }
+}

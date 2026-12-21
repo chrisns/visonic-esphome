@@ -1,0 +1,24 @@
+# EXPECT: CONFIG_ESP_TLS_INSECURE must stay off
+# RULE: CHECK-h
+# fixc (review 2, M4): this option turns certificate checks off for every esp-tls user of the image.
+packages:
+  base: !include base.yaml
+esp32:
+  framework:
+    sdkconfig_options:
+      CONFIG_ESP_TLS_INSECURE: y
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    tls_verify: none
+    port: 5001
+    https_port: 8443
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false

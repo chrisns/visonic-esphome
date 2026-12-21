@@ -1,0 +1,31 @@
+{"description":"The panel never answers. The connection manager probes 9600, 38400, 9600 and 38400 for 5 s each, gives up, waits the retry delay (90 s) and probes again. Nothing but status requests is ever sent. The trace covers one full round and the start of the second.","download_code_given":true,"epoch":"2026-03-14T09:26:53","exact_time":true,"expect_violations":"","hash_seed":0,"id":"MO-15","kind":"scenario","leans_on":"F01(guess) L01(guess)","leans_on_tags":"live 0, parser 0, guess 2","master":"pyvisonic 4.1.6","master_baud":9600,"name":"panel_silent_at_start","oracle_tag":"esphome-port-oracle-1","panel_baud":9600,"random_seed":20261217,"schema":1,"state_offset_us":125000,"state_sample_us":250000,"tie_rule":"first armed first"}
+{"t_ms":0,"t_us":0,"ch":"note","k":"script","text":"host: start the master, saved baud 9600"}
+{"t_ms":0,"t_us":0,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_PROTOCOL"}
+{"t_ms":0,"t_us":0,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"script","ev":"connection","status":"INITIAL_CREATE_TRANSPORT"}
+{"t_ms":0,"t_us":0,"ch":"panel","dir":"tx","k":"link","baud":9600,"ctl":"open"}
+{"t_ms":0,"t_us":0,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":9600,"n":1,"note":"status request mask 08","w":"T16"}
+{"t_ms":0,"t_us":0,"ch":"state","k":"master","baud":9600,"by":"script","connected":false,"ha_state":"unknown","master":"up","mode":"PAUSED","p0_alarm":"NONE","p0_battery":false,"p0_bypass":false,"p0_intruder":false,"p0_memory":false,"p0_ready":false,"p0_siren":false,"p0_siren_zone":0,"p0_state":"UNKNOWN","p0_tamper":false,"p0_trouble":"none","started":false,"zones":0}
+{"t_ms":0,"t_us":0,"ch":"state","k":"internal","download":false,"ident":"","logins":0,"model":"Unknown Panel","pages":0,"seq":"none"}
+{"t_ms":0,"t_us":0,"ch":"note","k":"mock","alarm":"none","arm":"disarmed","baud":9600,"bypass":"0000000000000000","capture":"none","enrolled":false,"installer":false,"open":"0000000000000000","ready":true,"session":"none","status":0,"violations":0}
+{"t_ms":5000,"t_us":5000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"baud"}
+{"t_ms":5000,"t_us":5000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"garbled":true,"n":2,"note":"status request mask 08","w":"T16"}
+{"t_ms":10000,"t_us":10000000,"ch":"panel","dir":"tx","k":"link","baud":9600,"ctl":"baud"}
+{"t_ms":10000,"t_us":10000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":9600,"n":3,"note":"status request mask 08","w":"T16"}
+{"t_ms":15000,"t_us":15000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"baud"}
+{"t_ms":15000,"t_us":15000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"garbled":true,"n":4,"note":"status request mask 08","w":"T16"}
+{"t_ms":20000,"t_us":20000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"close"}
+{"t_ms":20000,"t_us":20000000,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"timer","ev":"connection","status":"NO_CONNECTION_MADE"}
+{"t_ms":110000,"t_us":110000000,"ch":"host","dir":"tx","k":"event","attempt":1,"by":"tx","ev":"connection","status":"RETRY_CREATE_TRANSPORT"}
+{"t_ms":110000,"t_us":110000000,"ch":"panel","dir":"tx","k":"link","baud":9600,"ctl":"open"}
+{"t_ms":110000,"t_us":110000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":9600,"n":5,"note":"status request mask 08","w":"T15"}
+{"t_ms":115000,"t_us":115000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"baud"}
+{"t_ms":115000,"t_us":115000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"garbled":true,"n":6,"note":"status request mask 08","w":"T16"}
+{"t_ms":120000,"t_us":120000000,"ch":"panel","dir":"tx","k":"link","baud":9600,"ctl":"baud"}
+{"t_ms":120000,"t_us":120000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":9600,"n":7,"note":"status request mask 08","w":"T16"}
+{"t_ms":125000,"t_us":125000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"baud"}
+{"t_ms":125000,"t_us":125000000,"ch":"panel","dir":"tx","hex":"0da20000080000000000000043120a","baud":38400,"garbled":true,"n":8,"note":"status request mask 08","w":"T16"}
+{"t_ms":130000,"t_us":130000000,"ch":"panel","dir":"tx","k":"link","baud":38400,"ctl":"close"}
+{"t_ms":130000,"t_us":130000000,"ch":"host","dir":"tx","k":"event","attempt":2,"by":"timer","ev":"connection","status":"NO_CONNECTION_MADE"}
+{"t_ms":135000,"t_us":135000000,"ch":"note","k":"end","dropped_by_panel":0,"fatal":0,"first_violations":"","frames":8,"milestones":0,"missed":"","problems":"","seq_states":"","sessions":0,"sub_ns_sleeps":0,"unexpected_violations":"","unsatisfied":"","violation_count":0,"violations":""}
+{"t_ms":135000,"t_us":135000000,"ch":"note","k":"script","text":"host: stop the master"}
+{"t_ms":135000,"t_us":135000000,"ch":"state","k":"master","by":"script","ha_state":"unavailable","master":"down","mode":"NONE"}

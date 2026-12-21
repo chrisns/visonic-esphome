@@ -1,0 +1,10 @@
+# EXPECT-OK
+# RULE: R20
+# The configuration engine on, with its flags written out.
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false

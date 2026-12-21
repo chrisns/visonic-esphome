@@ -1,0 +1,8 @@
+# EXPECT: must have baud_rate 9600
+# RULE: R13
+# Every start begins at 9600. The firmware moves the panel to 38400 itself.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    baud_rate: 38400

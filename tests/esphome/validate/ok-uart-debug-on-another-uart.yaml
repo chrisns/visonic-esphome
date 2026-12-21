@@ -1,0 +1,8 @@
+# EXPECT-OK
+# RULE: R4
+# UART debug on a UART that is not the panel's is nobody's business here.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend other_uart
+    debug:

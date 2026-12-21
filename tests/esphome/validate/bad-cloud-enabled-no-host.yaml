@@ -1,0 +1,13 @@
+# EXPECT: cloud.host is required when cloud.enabled is true
+# RULE: CHECK-h
+# Where the cloud role dials has no default.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    port: 5001
+    https_port: 8443
+    tls_verify: none

@@ -1,0 +1,26 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "ka_interval", "reflects": "pl31.keepalive.next_interval, wants_connect", "count": 25, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "ka-03-0001", "fn": "ka_interval", "src": "designed", "body": "5", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0002", "fn": "ka_interval", "src": "designed", "body": "[]", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0003", "fn": "ka_interval", "src": "designed", "body": "\"text\"", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0004", "fn": "ka_interval", "src": "designed", "body": "null", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0005", "fn": "ka_interval", "src": "designed", "body": "{\"cmds\":[\"connect\"]}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0006", "fn": "ka_interval", "src": "designed", "body": "{\"cmds\":[]}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0007", "fn": "ka_interval", "src": "designed", "body": "{\"cmds\":[{\"name\":\"connect\"}]}", "x_interval_ms": 10000, "x_connect": true}
+{"id": "ka-03-0008", "fn": "ka_interval", "src": "designed", "body": "{\"cmds\":[{\"name\":\"other\"},{\"name\":\"connect\"}]}", "x_interval_ms": 10000, "x_connect": true}
+{"id": "ka-03-0009", "fn": "ka_interval", "src": "designed", "body": "{\"cmds\":{\"name\":\"connect\"}}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0010", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":-1}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0011", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":0}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0012", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":12.5,\"cmds\":[{\"name\":\"Connect\"}]}", "x_interval_ms": 12500, "x_connect": false}
+{"id": "ka-03-0013", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":1e999}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0014", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":4.9}", "x_interval_ms": 5000, "x_connect": false}
+{"id": "ka-03-0015", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":5}", "x_interval_ms": 5000, "x_connect": false}
+{"id": "ka-03-0016", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":60}", "x_interval_ms": 60000, "x_connect": false}
+{"id": "ka-03-0017", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":61}", "x_interval_ms": 60000, "x_connect": false}
+{"id": "ka-03-0018", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":[5]}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0019", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":\" 9 \"}", "x_interval_ms": 9000, "x_connect": false}
+{"id": "ka-03-0020", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":\"1e2\"}", "x_interval_ms": 60000, "x_connect": false}
+{"id": "ka-03-0021", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":\"7\",\"cmds\":[{\"name\":\"connect\"}]}", "x_interval_ms": 7000, "x_connect": true}
+{"id": "ka-03-0022", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":\"abc\"}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0023", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":null}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0024", "fn": "ka_interval", "src": "designed", "body": "{\"ka_time\":true}", "x_interval_ms": 10000, "x_connect": false}
+{"id": "ka-03-0025", "fn": "ka_interval", "src": "designed", "body": "{}", "x_interval_ms": 10000, "x_connect": false}

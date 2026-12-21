@@ -1,0 +1,8 @@
+# EXPECT: captures.fetch_hold is not built in this version
+# RULE: SCHEMA
+# The firmware holds a file 30 s and has no setting: any value is refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    fetch_hold: 5min

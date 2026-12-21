@@ -1,0 +1,89 @@
+blueprint:
+  name: "Visonic: alarm triggered critical alert"
+  description: >-
+    A critical push (it sounds even when the phone is on silent, on iOS) the moment the alarm
+    is triggered, with the cause and the zone. It runs on the firmware's
+    `esphome.visonic_alarm_event` of type `triggered`, and also on the alarm panel entity going
+    to `triggered` as a backstop: an event fired while Home Assistant was not connected is
+    lost, the entity's state is not. The backstop only sends when the event did not in the
+    last minute.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/alarm_triggered_critical.yaml
+  input:
+    alarm_panel:
+      name: Alarm panel
+      description: >-
+        The firmware's alarm panel entity. Only events from its board count: another ESPHome
+        node that fires the same event names is ignored.
+      selector:
+        entity:
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+    notify_device:
+      name: Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    critical:
+      name: Critical (sound on silent)
+      default: true
+      selector:
+        boolean: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event
+    event_type: esphome.visonic_alarm_event
+    event_data:
+      type: triggered
+    id: event
+  - trigger: state
+    entity_id: !input alarm_panel
+    to: triggered
+    for: "00:00:05"
+    id: backstop
+
+variables:
+  alarm_panel: !input alarm_panel
+  # The board's device id; every esphome.* event carries the id of the node that fired it.
+  alarm_device: "{{ device_id(alarm_panel) or '' }}"
+  notify_device: !input notify_device
+  critical: !input critical
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% set last = this.attributes.last_triggered if this is defined and this.attributes is defined else none %}
+      {{ (trigger.id == 'event' and alarm_device != '' and trigger.event.data.get('device_id') == alarm_device)
+         or (trigger.id == 'backstop' and (last is none or (as_timestamp(now()) - as_timestamp(last, 0)) > 60)) }}
+
+actions:
+  - variables:
+      from_event: "{{ trigger.id == 'event' }}"
+      cause: "{{ (trigger.event.data.get('cause') if from_event else '') or 'cause unknown' }}"
+      where: "{{ trigger.event.data.get('name', '') if from_event and trigger.event.data.get('zone', '') not in ['', '0'] else '' }}"
+      kind: >-
+        {% set t = trigger.event.data.get('alarm_type', '') if from_event else '' %}
+        {{ t if t in ['fire', 'panic', 'emergency', 'gas', 'flood'] else '' }}
+  - action: "{{ notify_service }}"
+    data:
+      title: ALARM
+      message: >-
+        ALARM: {{ cause }}{{ ' at ' ~ where if where else '' }}{{ ' (' ~ kind ~ ')' if kind else '' }}
+      data:
+        tag: visonic-alarm
+        group: visonic-alarm
+        priority: high
+        ttl: 0
+        push:
+          sound:
+            name: default
+            critical: "{{ 1 if critical else 0 }}"
+            volume: "{{ 1 if critical else 0.5 }}"

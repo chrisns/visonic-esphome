@@ -1,0 +1,9 @@
+# EXPECT: config.allow_write is not written in the YAML
+# RULE: R20
+# With the configuration engine on, its two flags must be written too.
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    enabled: true
+    allow_enrol: false

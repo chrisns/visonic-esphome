@@ -1,0 +1,6 @@
+# EXPECT: improv_serial must not be in this build
+# RULE: R10
+# A way to give the node another network without the YAML.
+packages:
+  base: !include base.yaml
+improv_serial:

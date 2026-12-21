@@ -1,0 +1,8 @@
+# EXPECT-OK
+# RULE: R14
+# The same hardware UART with the serial log turned off writes nothing to the panel.
+packages:
+  base: !include base.yaml
+logger:
+  hardware_uart: UART2
+  baud_rate: 0

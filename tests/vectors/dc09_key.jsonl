@@ -1,0 +1,13 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "dc09_key", "reflects": "pl31.dc09.key_error, parse_key", "count": 12, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "dc09-01-0001", "fn": "dc09_key", "src": "designed", "text": " ", "x_reason": "missing", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0002", "fn": "dc09_key", "src": "designed", "text": "", "x_reason": "missing", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0003", "fn": "dc09_key", "src": "designed", "text": "00", "x_reason": "wrong length", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0004", "fn": "dc09_key", "src": "designed", "text": "0001 0002 0003 0004 0005 0006 0007 0008", "x_reason": "", "x_ok": true, "x_key": "00010002000300040005000600070008"}
+{"id": "dc09-01-0005", "fn": "dc09_key", "src": "designed", "text": "0001000200030004000500060007000", "x_reason": "wrong length", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0006", "fn": "dc09_key", "src": "designed", "text": "00010002000300040005000600070008", "x_reason": "", "x_ok": true, "x_key": "00010002000300040005000600070008"}
+{"id": "dc09-01-0007", "fn": "dc09_key", "src": "designed", "text": "000100020003000400050006000700080", "x_reason": "wrong length", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0008", "fn": "dc09_key", "src": "designed", "text": "000100020003000400050006000700080009000a000b000c", "x_reason": "", "x_ok": true, "x_key": "000100020003000400050006000700080009000a000b000c"}
+{"id": "dc09-01-0009", "fn": "dc09_key", "src": "designed", "text": "000100020003000400050006000700080009000a000b000c000d000e000f0010", "x_reason": "", "x_ok": true, "x_key": "000100020003000400050006000700080009000a000b000c000d000e000f0010"}
+{"id": "dc09-01-0010", "fn": "dc09_key", "src": "designed", "text": "000100020003000400050006000700080009000a000b000c000d000e000f001000", "x_reason": "wrong length", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0011", "fn": "dc09_key", "src": "designed", "text": "0x010002000300040005000600070008", "x_reason": "not hex", "x_ok": false, "x_err": "ValueError"}
+{"id": "dc09-01-0012", "fn": "dc09_key", "src": "designed", "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", "x_reason": "not hex", "x_ok": false, "x_err": "ValueError"}

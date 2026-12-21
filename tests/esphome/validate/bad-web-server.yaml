@@ -1,0 +1,7 @@
+# EXPECT: web_server must not be in this build
+# RULE: R10
+# A web server on the alarm master.
+packages:
+  base: !include base.yaml
+web_server:
+  port: 80

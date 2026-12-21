@@ -1,0 +1,11 @@
+# EXPECT: interval uses uart .panel_uart. .*through .id:.
+# RULE: R5
+# The stock action uart.write names its UART with `id`, not `uart_id`. It writes to the panel.
+packages:
+  base: !include base.yaml
+interval:
+  - interval: 60s
+    then:
+      - uart.write:
+          id: panel_uart
+          data: [0x0D]

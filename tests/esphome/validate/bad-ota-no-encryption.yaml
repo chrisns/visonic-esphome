@@ -1,0 +1,8 @@
+# EXPECT: ota entry of platform esphome needs an .encryption:. block
+# RULE: R7
+# An update with no protection at all: anyone on the network could replace the firmware.
+packages:
+  base: !include base.yaml
+ota:
+  - id: !extend ota_main
+    encryption: !remove

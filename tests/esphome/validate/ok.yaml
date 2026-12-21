@@ -1,0 +1,5 @@
+# EXPECT-OK
+# RULE: R1 R5 R6 R7 R9 R10 R12 R13 R15 R16 R23 CODES
+# Every rule satisfied.
+packages:
+  base: !include base.yaml

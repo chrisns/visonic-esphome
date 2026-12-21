@@ -1,0 +1,10 @@
+# EXPECT: switch uses uart .panel_uart.
+# RULE: R5
+# Any second user of the panel UART is refused, not only a stream_server: here a switch that writes bytes.
+packages:
+  base: !include base.yaml
+switch:
+  - platform: uart
+    uart_id: panel_uart
+    name: Writes to the panel
+    data: [0x0D]

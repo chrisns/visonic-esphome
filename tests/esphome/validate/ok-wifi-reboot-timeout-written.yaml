@@ -1,0 +1,7 @@
+# EXPECT-OK
+# RULE: R2
+# Any value is accepted, as long as somebody wrote it. Each install picks the real one.
+packages:
+  base: !include base.yaml
+wifi:
+  reboot_timeout: 30min

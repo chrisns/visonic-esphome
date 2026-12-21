@@ -1,0 +1,21 @@
+# EXPECT: cloud.ca_certificate must be one PEM certificate
+# RULE: CHECK-h
+# fixc (review 2, M4): what is not a PEM certificate verifies nothing.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    tls_verify: ca
+    ca_certificate: not a certificate
+    port: 5001
+    https_port: 8443
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false

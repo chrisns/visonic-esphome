@@ -1,0 +1,9 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# Two maps from different base files, without display text.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: [pmax_8_63, pmax_7_150]
+    map_variant: lean

@@ -1,0 +1,27 @@
+# The local-only guard, end to end. This configuration names a panel link address that is
+# not loopback (192.0.2.1 is reserved for documentation and is not routed anywhere).
+# The host binary built from it must refuse the address before it makes any socket call.
+# run_host.sh starts it under a second, independent guard as well (build/loopback_guard.dylib,
+# which refuses non-loopback connects inside the C library), so that even a broken guard
+# could not put a packet on the network.
+esphome:
+  name: vcore-host-guard
+  friendly_name: Vcore host guard
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  host_serial:
+    address: 192.0.2.1
+    port: 6570
+  panel:
+    download_code: "5678"
+    user_code: "1234"

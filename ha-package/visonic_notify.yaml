@@ -1,0 +1,329 @@
+# Visonic firmware: the phone pushes (docs/design/ha-surface.md 2.4, 8.1 and 8.8). Plain YAML,
+# no blueprint (blueprints/automation/visonic has blueprint versions of the common ones). Copy
+# it to /config/packages, next to visonic_alerts.yaml.
+#
+# Before use:
+#   notify.visonic_phone  is a placeholder. Replace it with your phone's notify action
+#                         (notify.mobile_app_<device>), or make a notify group of that name.
+#   /lovelace/0           the dashboard a tap on a push opens. Change it to your own.
+#   The entity ids below assume the ESPHome node is named "visonic". With another node name,
+#   replace the "visonic_" prefix of each entity id with yours.
+#
+# Four automations. If you already have automations for the alarm push, the alarm cause or
+# an exit/entry delay countdown, turn those off when this goes in, or every alarm is pushed
+# twice.
+#
+# What it reads, all from the firmware:
+#   esphome.visonic_alarm_event   exit and entry delays, arm, disarm, alarm and its cause (8.8)
+#   esphome.visonic_panel_event   every panel event, with `category` and `restore` (8.1)
+#   alarm_control_panel.visonic_alarm, sensor.visonic_alarm_cause, sensor.visonic_alarm_source,
+#   sensor.visonic_alarm_zone, sensor.visonic_alarm_type, sensor.visonic_panel_state
+#
+# The zone names: edit `names` of sensor.visonic_zone_names below ({zone number: name}).
+# A zone that is not listed is shown as the panel names it: its own text from the panel memory
+# (for example "Front door") when the firmware read one, else "Zone 04".
+#
+# input_boolean.visonic_pushes turns off the countdown, arm, disarm and trouble pushes (for
+# a party, a test, a week of builders). It never turns off the two alarm pushes.
+
+input_boolean:
+  visonic_pushes:
+    name: "Alarm pushes"
+    icon: mdi:cellphone-message
+    initial: true
+
+template:
+  - sensor:
+      - name: "Visonic zone names"
+        unique_id: visonic_zone_names
+        icon: mdi:map-marker-radius
+        state: "{{ 'ok' }}"
+        attributes:
+          # {zone number: name}, for example {1: 'Front door', 2: 'Back window'}.
+          names: "{{ {} }}"
+
+automation:
+  # (a) A critical push the moment the alarm sounds, with its cause.
+  # It runs on the firmware's `triggered` event, which waits at most 3 s for the cause, and
+  # also on the alarm entity itself as a backstop: a bus event fired while Home Assistant
+  # was not connected is lost, the entity's state is not (a reconnect sends every state
+  # again). The backstop sends only when this automation has not run in the last 60 s.
+  - id: visonic_notify_alarm
+    alias: "Visonic: alarm (critical push)"
+    mode: queued
+    max: 10
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_alarm_event
+        event_data:
+          type: triggered
+        id: event
+      - trigger: state
+        entity_id: alarm_control_panel.visonic_alarm
+        to: triggered
+        for: "00:00:05"
+        id: backstop
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set last = this.attributes.last_triggered if this is defined and this.attributes is defined else none %}
+          {{ trigger.id == 'event'
+             or last is none
+             or (as_timestamp(now()) - as_timestamp(last, 0)) > 60 }}
+    actions:
+      - variables:
+          names: "{{ state_attr('sensor.visonic_zone_names', 'names') or {} }}"
+          from_event: "{{ trigger.id == 'event' }}"
+          cause: >-
+            {% if from_event %}{{ trigger.event.data.cause or 'Unknown' }}
+            {% else %}{{ states('sensor.visonic_alarm_cause') }}{% endif %}
+          zone: >-
+            {% if from_event %}{{ trigger.event.data.zone | int(0) }}
+            {% else %}{{ states('sensor.visonic_alarm_zone') | int(0) }}{% endif %}
+          source: >-
+            {% if from_event %}{{ trigger.event.data.name }}
+            {% else %}{{ states('sensor.visonic_alarm_source') }}{% endif %}
+          where: >-
+            {% set n = names.get(zone) or names.get(zone | string) if zone > 0 else none %}
+            {{ n or (source if source not in ['', 'unknown', 'unavailable'] else '') }}
+          kind: >-
+            {% set t = trigger.event.data.alarm_type if from_event else states('sensor.visonic_alarm_type') %}
+            {{ t if t in ['fire', 'panic', 'emergency', 'gas', 'flood'] else '' }}
+          message: >-
+            {% set what = cause if cause not in ['', 'unknown', 'unavailable', 'Unknown'] else 'cause unknown' %}
+            ALARM: {{ what }}{{ ' at ' ~ where if where else '' }}{{ ' (' ~ kind ~ ')' if kind else '' }}
+      - action: notify.visonic_phone
+        data:
+          title: ALARM
+          message: "{{ message }}"
+          data:
+            url: /lovelace/0
+            tag: visonic-alarm
+            group: visonic-alarm
+            push:
+              sound:
+                name: default
+                critical: 1
+                volume: 1
+
+  # (b) The original cause of the alarm, from the panel's own event, to the phone and as a
+  # persistent notification. It waits up to 10 s for the panel to be in alarm (the alarm entity triggered, an alarm
+  # type, or the firmware naming this very event as the cause: MO-08, where the panel shows
+  # triggered only once the status follows the event), so an event that leads to none is never
+  # pushed: an entry or exit countdown, a tamper while disarmed, and the Delay Alarm a real
+  # panel sends at the end of an exit delay with nothing breached (MO-10). That stale Delay
+  # Alarm is also refused outright when the panel was arming or had just armed, so that it
+  # cannot stand in for the cause of a real alarm a few seconds later.
+  - id: visonic_notify_alarm_cause
+    alias: "Visonic: alarm cause"
+    mode: queued
+    max: 20
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_panel_event
+        event_data:
+          action: panelupdate
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ trigger.event.data.get('category') in
+               ['alarm', 'tamper', 'panic', 'fire', 'emergency', 'gas', 'flood', 'temperature']
+             and trigger.event.data.get('restore') == '0' }}
+      - condition: template
+        value_template: >-
+          {% set p = states.alarm_control_panel.visonic_alarm %}
+          {% set just_armed = p is not none and p.state in ['armed_home', 'armed_away']
+               and (as_timestamp(now()) - as_timestamp(p.last_changed, 0)) < 5 %}
+          {{ not (trigger.event.data.event == 'Delay Alarm'
+                  and (states('sensor.visonic_panel_state') in ['arming_home', 'arming_away'] or just_armed)) }}
+    actions:
+      - wait_template: >-
+          {% set c = states.sensor.visonic_alarm_cause %}
+          {{ is_state('alarm_control_panel.visonic_alarm', 'triggered')
+             or states('sensor.visonic_alarm_type') in ['panic', 'fire', 'emergency', 'gas', 'flood']
+             or (c is not none and c.state == trigger.event.data.event
+                 and (as_timestamp(now()) - as_timestamp(c.last_reported, 0)) < 15) }}
+        timeout: "00:00:10"
+        continue_on_timeout: false
+      - variables:
+          names: "{{ state_attr('sensor.visonic_zone_names', 'names') or {} }}"
+          source_name: "{{ trigger.event.data.get('name') or 'Unknown source' }}"
+          cause_event: "{{ trigger.event.data.event }}"
+          zone_number: "{{ trigger.event.data.get('zone') | int(0) }}"
+          cause_time: >-
+            {% set t = as_datetime(trigger.event.data.get('time'), none) %}
+            {{ as_local(t).strftime('%d %b %Y %H:%M:%S %Z') if t is not none else 'Time not supplied by panel' }}
+          cause_source: >-
+            {% set n = names.get(zone_number) or names.get(zone_number | string) if zone_number > 0 else none %}
+            {{ n ~ ' (' ~ source_name ~ ')' if n else source_name }}
+          sensor_detail: >-
+            {% set kind = trigger.event.data.get('sensor_type') %}
+            {{ ' Sensor type: ' ~ kind ~ '.' if kind and kind != 'unknown' else '' }}
+          cause_message: >-
+            {{ 'TEST ONLY. No current alarm. Recorded event: ' if notification_test | default(false) else '' }}{{ cause_event }}: {{ cause_source }}.{{ sensor_detail }} Panel event: {{ cause_time }}.
+      - parallel:
+          - action: notify.visonic_phone
+            continue_on_error: true
+            data:
+              title: "{{ 'TEST ONLY - Alarm cause' if notification_test | default(false) else 'Alarm cause' }}"
+              message: "{{ cause_message }}"
+              data:
+                tag: "visonic-cause-{{ trigger.event.data.get('time') or now().isoformat() }}-{{ source_name }}"
+                group: visonic-alarm
+                url: /lovelace/0
+                push:
+                  sound:
+                    name: default
+                    critical: "{{ 0 if notification_test | default(false) else 1 }}"
+                    volume: "{{ 0 if notification_test | default(false) else 1 }}"
+          - action: persistent_notification.create
+            continue_on_error: true
+            data:
+              title: "{{ 'TEST ONLY - Alarm cause' if notification_test | default(false) else 'Alarm cause' }}"
+              message: "{{ cause_message }}"
+              notification_id: "{{ 'visonic_alarm_cause_test' if notification_test | default(false) else 'visonic_alarm_cause' }}"
+
+  # (c) The countdowns, as a live activity (a chronometer on the lock screen), with the
+  # panel's own seconds and the zone that started the entry delay, and the arm
+  # and disarm confirmations with who did it. The live activity is cleared when the delay
+  # ends whichever way.
+  - id: visonic_notify_countdown
+    alias: "Visonic: exit and entry delay, armed, disarmed"
+    mode: queued
+    max: 10
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_alarm_event
+    conditions:
+      - condition: state
+        entity_id: input_boolean.visonic_pushes
+        state: "on"
+      - condition: template
+        value_template: "{{ trigger.event.data.type in ['exit_delay', 'entry_delay', 'armed', 'disarmed', 'triggered'] }}"
+    actions:
+      - variables:
+          d: "{{ trigger.event.data }}"
+          names: "{{ state_attr('sensor.visonic_zone_names', 'names') or {} }}"
+          seconds: "{{ d.seconds | int(30) }}"
+          who_text: >-
+            {% set w = d.get('who', '') %}
+            {% if w == 'ha' %}Home Assistant
+            {% elif w == 'cloud' %}the Visonic app
+            {% elif w in ['user', 'keyfob', 'keypad', 'tag'] %}{{ d.name }}
+            {% elif w == 'panel' %}the panel
+            {% else %}{% endif %}
+          zone_text: >-
+            {% set z = d.zone | int(0) %}
+            {% set n = names.get(z) or names.get(z | string) if z > 0 else none %}
+            {{ n or d.name }}
+          mode_text: "{{ {'home': 'home', 'away': 'away'}.get(d.get('mode', ''), '') }}"
+      - choose:
+          - conditions: "{{ d.type == 'exit_delay' }}"
+            sequence:
+              - action: notify.visonic_phone
+                data:
+                  title: Alarm arming
+                  message: >-
+                    Exit delay {{ seconds }}s{{ ', arming ' ~ mode_text if mode_text else '' }}{{ ', by ' ~ who_text if who_text else '' }}.
+                  data:
+                    tag: alarm_delay_activity
+                    live_update: true
+                    chronometer: true
+                    when: "{{ seconds }}"
+                    when_relative: true
+                    notification_icon: mdi:shield-home-outline
+                    notification_icon_color: "#F5A623"
+                    url: /lovelace/0
+                    push:
+                      sound: none
+                      interruption-level: passive
+          - conditions: "{{ d.type == 'entry_delay' }}"
+            sequence:
+              - action: notify.visonic_phone
+                data:
+                  title: Disarm now
+                  message: >-
+                    Entry delay {{ seconds }}s{{ ': ' ~ zone_text ~ ' opened' if zone_text else '' }}.
+                  data:
+                    tag: alarm_delay_activity
+                    live_update: true
+                    chronometer: true
+                    when: "{{ seconds }}"
+                    when_relative: true
+                    notification_icon: mdi:shield-alert-outline
+                    notification_icon_color: "#D0021B"
+                    url: /lovelace/0
+                    push:
+                      interruption-level: time-sensitive
+          - conditions: "{{ d.type in ['armed', 'disarmed', 'triggered'] }}"
+            sequence:
+              - action: notify.visonic_phone
+                data:
+                  message: clear_notification
+                  data:
+                    tag: alarm_delay_activity
+              - if: "{{ d.type == 'armed' }}"
+                then:
+                  - action: notify.visonic_phone
+                    data:
+                      title: Alarm set
+                      message: >-
+                        Armed {{ mode_text or 'on' }}{{ ' by ' ~ who_text if who_text else '' }}.
+                      data:
+                        tag: visonic-arm
+                        group: visonic-arm
+                        url: /lovelace/0
+              - if: "{{ d.type == 'disarmed' }}"
+                then:
+                  - action: notify.visonic_phone
+                    data:
+                      title: Alarm off
+                      message: >-
+                        Disarmed{{ ' by ' ~ who_text if who_text else '' }}.
+                      data:
+                        tag: visonic-arm
+                        group: visonic-arm
+                        url: /lovelace/0
+
+  # (d) Trouble, tamper, low battery, mains power, radio jamming and lost communication, from
+  # the panel's own events. A restore is pushed too, quietly. A tamper that sounds the
+  # alarm goes through (a) and (b) as well.
+  - id: visonic_notify_trouble
+    alias: "Visonic: trouble, tamper, battery, power, jamming, comms"
+    mode: queued
+    max: 20
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_panel_event
+        event_data:
+          action: panelupdate
+    conditions:
+      - condition: state
+        entity_id: input_boolean.visonic_pushes
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ trigger.event.data.get('category') in ['tamper', 'battery', 'power', 'jamming', 'comms', 'trouble'] }}
+    actions:
+      - variables:
+          d: "{{ trigger.event.data }}"
+          names: "{{ state_attr('sensor.visonic_zone_names', 'names') or {} }}"
+          restore: "{{ d.get('restore') == '1' }}"
+          source: >-
+            {% set z = d.get('zone') | int(0) %}
+            {% set n = names.get(z) or names.get(z | string) if z > 0 else none %}
+            {{ n ~ ' (' ~ d.name ~ ')' if n else d.name }}
+          title: >-
+            {{ {'tamper': 'Alarm tamper', 'battery': 'Alarm battery', 'power': 'Alarm power',
+                'jamming': 'Alarm radio jamming', 'comms': 'Alarm communication',
+                'trouble': 'Alarm trouble'}[d.category] ~ (' cleared' if restore else '') }}
+      - action: notify.visonic_phone
+        data:
+          title: "{{ title }}"
+          message: "{{ d.event }}: {{ source }}."
+          data:
+            tag: "visonic-{{ d.category }}-{{ d.get('zone') or d.name }}"
+            group: visonic-trouble
+            url: /lovelace/0
+            push:
+              interruption-level: "{{ 'passive' if restore else 'active' }}"

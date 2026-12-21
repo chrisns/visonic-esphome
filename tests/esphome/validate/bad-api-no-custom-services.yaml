@@ -1,0 +1,7 @@
+# EXPECT: api needs .custom_services: true.
+# RULE: R9
+# The firmware's own actions need custom services.
+packages:
+  base: !include base.yaml
+api:
+  custom_services: false

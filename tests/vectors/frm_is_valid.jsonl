@@ -1,0 +1,185 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "frm_is_valid", "reflects": "panel_config.frames.is_valid", "count": 184, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "frm-13-0001", "fn": "frm_is_valid", "src": "designed", "frame": "", "x_valid": false}
+{"id": "frm-13-0002", "fn": "frm_is_valid", "src": "designed", "frame": "00ff4142", "x_valid": false}
+{"id": "frm-13-0003", "fn": "frm_is_valid", "src": "designed", "frame": "0243ba0a", "x_valid": false}
+{"id": "frm-13-0004", "fn": "frm_is_valid", "src": "designed", "frame": "0a0a", "x_valid": false}
+{"id": "frm-13-0005", "fn": "frm_is_valid", "src": "designed", "frame": "0c0243ba0a", "x_valid": false}
+{"id": "frm-13-0006", "fn": "frm_is_valid", "src": "designed", "frame": "0c0ff00a", "x_valid": false}
+{"id": "frm-13-0007", "fn": "frm_is_valid", "src": "designed", "frame": "0c3cfd0a00003f0801000000730a", "x_valid": false}
+{"id": "frm-13-0008", "fn": "frm_is_valid", "src": "designed", "frame": "0c3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "x_valid": false}
+{"id": "frm-13-0009", "fn": "frm_is_valid", "src": "designed", "frame": "0ca10000051234070000000043c80a", "x_valid": false}
+{"id": "frm-13-0010", "fn": "frm_is_valid", "src": "designed", "frame": "0ca5000400210a0d0000000043da0a", "x_valid": false}
+{"id": "frm-13-0011", "fn": "frm_is_valid", "src": "designed", "frame": "0cb000350a567801ff08ff036b000543810a", "x_valid": false}
+{"id": "frm-13-0012", "fn": "frm_is_valid", "src": "designed", "frame": "0cb001350702ff08ff026b0043570a", "x_valid": false}
+{"id": "frm-13-0013", "fn": "frm_is_valid", "src": "designed", "frame": "0cb0033509ff08ff046b00041e2143100a", "x_valid": false}
+{"id": "frm-13-0014", "fn": "frm_is_valid", "src": "designed", "frame": "0cf407000104050a01008dcb0a", "x_valid": false}
+{"id": "frm-13-0015", "fn": "frm_is_valid", "src": "designed", "frame": "0d", "x_valid": false}
+{"id": "frm-13-0016", "fn": "frm_is_valid", "src": "designed", "frame": "0d00110a", "x_valid": false}
+{"id": "frm-13-0017", "fn": "frm_is_valid", "src": "designed", "frame": "0d02", "x_valid": false}
+{"id": "frm-13-0018", "fn": "frm_is_valid", "src": "designed", "frame": "0d0243b90a", "x_valid": false}
+{"id": "frm-13-0019", "fn": "frm_is_valid", "src": "designed", "frame": "0d0243ba", "x_valid": false}
+{"id": "frm-13-0020", "fn": "frm_is_valid", "src": "tests", "frame": "0d0243ba0a", "x_valid": true}
+{"id": "frm-13-0021", "fn": "frm_is_valid", "src": "designed", "frame": "0d0243ba0a00", "x_valid": false}
+{"id": "frm-13-0022", "fn": "frm_is_valid", "src": "designed", "frame": "0d0243ba0b", "x_valid": false}
+{"id": "frm-13-0023", "fn": "frm_is_valid", "src": "tests", "frame": "0d0243bb0a", "x_valid": true}
+{"id": "frm-13-0024", "fn": "frm_is_valid", "src": "designed", "frame": "0d0243bc0a", "x_valid": false}
+{"id": "frm-13-0025", "fn": "frm_is_valid", "src": "tests", "frame": "0d02fd0a", "x_valid": true}
+{"id": "frm-13-0026", "fn": "frm_is_valid", "src": "tests", "frame": "0d02fe0a", "x_valid": false}
+{"id": "frm-13-0027", "fn": "frm_is_valid", "src": "designed", "frame": "0d06f90a", "x_valid": true}
+{"id": "frm-13-0028", "fn": "frm_is_valid", "src": "tests", "frame": "0d08f70a", "x_valid": true}
+{"id": "frm-13-0029", "fn": "frm_is_valid", "src": "tests", "frame": "0d09f60a", "x_valid": true}
+{"id": "frm-13-0030", "fn": "frm_is_valid", "src": "designed", "frame": "0d0bf40a", "x_valid": true}
+{"id": "frm-13-0031", "fn": "frm_is_valid", "src": "designed", "frame": "0d0d0d", "x_valid": false}
+{"id": "frm-13-0032", "fn": "frm_is_valid", "src": "designed", "frame": "0d0f", "x_valid": false}
+{"id": "frm-13-0033", "fn": "frm_is_valid", "src": "designed", "frame": "0d0fef0a", "x_valid": false}
+{"id": "frm-13-0034", "fn": "frm_is_valid", "src": "designed", "frame": "0d0ff0", "x_valid": false}
+{"id": "frm-13-0035", "fn": "frm_is_valid", "src": "tests", "frame": "0d0ff00a", "x_valid": true}
+{"id": "frm-13-0036", "fn": "frm_is_valid", "src": "designed", "frame": "0d0ff00a00", "x_valid": false}
+{"id": "frm-13-0037", "fn": "frm_is_valid", "src": "designed", "frame": "0d0ff00b", "x_valid": false}
+{"id": "frm-13-0038", "fn": "frm_is_valid", "src": "tests", "frame": "0d0ff10a", "x_valid": false}
+{"id": "frm-13-0039", "fn": "frm_is_valid", "src": "designed", "frame": "0d0ff20a", "x_valid": false}
+{"id": "frm-13-0040", "fn": "frm_is_valid", "src": "designed", "frame": "0d24000056780000000000000d0a", "x_valid": true}
+{"id": "frm-13-0041", "fn": "frm_is_valid", "src": "designed", "frame": "0d2500000000000000000000da0a", "x_valid": true}
+{"id": "frm-13-0042", "fn": "frm_is_valid", "src": "designed", "frame": "0d3c", "x_valid": false}
+{"id": "frm-13-0043", "fn": "frm_is_valid", "src": "designed", "frame": "0d3c0a00003f0801000000730a", "x_valid": false}
+{"id": "frm-13-0044", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd000a00003f0801000000730a", "x_valid": false}
+{"id": "frm-13-0045", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd0a00003f", "x_valid": false}
+{"id": "frm-13-0046", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000720a", "x_valid": false}
+{"id": "frm-13-0047", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd0a00003f080100000073", "x_valid": false}
+{"id": "frm-13-0048", "fn": "frm_is_valid", "src": "tests", "frame": "0d3cfd0a00003f0801000000730a", "x_valid": true}
+{"id": "frm-13-0049", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730a00", "x_valid": false}
+{"id": "frm-13-0050", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000730b", "x_valid": false}
+{"id": "frm-13-0051", "fn": "frm_is_valid", "src": "tests", "frame": "0d3cfd0a00003f0801000000740a", "x_valid": false}
+{"id": "frm-13-0052", "fn": "frm_is_valid", "src": "designed", "frame": "0d3cfd0a00003f0801000000750a", "x_valid": false}
+{"id": "frm-13-0053", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0d3d000404fe4ba0735c0a", "x_valid": true}
+{"id": "frm-13-0054", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0d3e00041000b00000000000fc0a", "x_valid": true}
+{"id": "frm-13-0055", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f", "x_valid": false}
+{"id": "frm-13-0056", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f0000041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "x_valid": false}
+{"id": "frm-13-0057", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f00041067381c8ff38c", "x_valid": false}
+{"id": "frm-13-0058", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41e0a", "x_valid": false}
+{"id": "frm-13-0059", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f", "x_valid": false}
+{"id": "frm-13-0060", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "x_valid": true}
+{"id": "frm-13-0061", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a00", "x_valid": false}
+{"id": "frm-13-0062", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0b", "x_valid": false}
+{"id": "frm-13-0063", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb4200a", "x_valid": false}
+{"id": "frm-13-0064", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f00041067381c8ff38ca6e07bbc82926e0bbeb4210a", "x_valid": false}
+{"id": "frm-13-0065", "fn": "frm_is_valid", "src": "designed", "frame": "0d3f041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "x_valid": false}
+{"id": "frm-13-0066", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0d3f440a0a0a0d0a0d0a0d0a0d0a0df40a", "x_valid": true}
+{"id": "frm-13-0067", "fn": "frm_is_valid", "src": "designed", "frame": "0da1", "x_valid": false}
+{"id": "frm-13-0068", "fn": "frm_is_valid", "src": "designed", "frame": "0da1000000051234070000000043c80a", "x_valid": false}
+{"id": "frm-13-0069", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000001234070000000043cd0a", "x_valid": true}
+{"id": "frm-13-0070", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234", "x_valid": false}
+{"id": "frm-13-0071", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043c70a", "x_valid": false}
+{"id": "frm-13-0072", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043c8", "x_valid": false}
+{"id": "frm-13-0073", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043c80a", "x_valid": true}
+{"id": "frm-13-0074", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043c80a00", "x_valid": false}
+{"id": "frm-13-0075", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043c80b", "x_valid": false}
+{"id": "frm-13-0076", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043c90a", "x_valid": true}
+{"id": "frm-13-0077", "fn": "frm_is_valid", "src": "designed", "frame": "0da10000051234070000000043ca0a", "x_valid": false}
+{"id": "frm-13-0078", "fn": "frm_is_valid", "src": "designed", "frame": "0da100051234070000000043c80a", "x_valid": false}
+{"id": "frm-13-0079", "fn": "frm_is_valid", "src": "designed", "frame": "0da20000080000000000000043120a", "x_valid": true}
+{"id": "frm-13-0080", "fn": "frm_is_valid", "src": "designed", "frame": "0da200003f0000000000000043da0a", "x_valid": true}
+{"id": "frm-13-0081", "fn": "frm_is_valid", "src": "designed", "frame": "0da5", "x_valid": false}
+{"id": "frm-13-0082", "fn": "frm_is_valid", "src": "designed", "frame": "0da500000400210a0d0000000043da0a", "x_valid": false}
+{"id": "frm-13-0083", "fn": "frm_is_valid", "src": "designed", "frame": "0da50002050000000000000043100a", "x_valid": true}
+{"id": "frm-13-0084", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a", "x_valid": false}
+{"id": "frm-13-0085", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043d90a", "x_valid": false}
+{"id": "frm-13-0086", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da", "x_valid": false}
+{"id": "frm-13-0087", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0a", "x_valid": true}
+{"id": "frm-13-0088", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0a00", "x_valid": false}
+{"id": "frm-13-0089", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043da0b", "x_valid": false}
+{"id": "frm-13-0090", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043db0a", "x_valid": true}
+{"id": "frm-13-0091", "fn": "frm_is_valid", "src": "designed", "frame": "0da5000400210a0d0000000043dc0a", "x_valid": false}
+{"id": "frm-13-0092", "fn": "frm_is_valid", "src": "tests", "frame": "0da50004004400002001000043ad0a", "x_valid": true}
+{"id": "frm-13-0093", "fn": "frm_is_valid", "src": "tests", "frame": "0da50004004400002001000043ae0a", "x_valid": true}
+{"id": "frm-13-0094", "fn": "frm_is_valid", "src": "designed", "frame": "0da50400210a0d0000000043da0a", "x_valid": false}
+{"id": "frm-13-0095", "fn": "frm_is_valid", "src": "designed", "frame": "0da7ff03015500000000000043bb0a", "x_valid": true}
+{"id": "frm-13-0096", "fn": "frm_is_valid", "src": "designed", "frame": "0da7ff03015500000000000043bc0a", "x_valid": true}
+{"id": "frm-13-0097", "fn": "frm_is_valid", "src": "tests", "frame": "0da7ff2f015c00004103000043450a", "x_valid": true}
+{"id": "frm-13-0098", "fn": "frm_is_valid", "src": "tests", "frame": "0da7ffcc006100ff000c000043db0a", "x_valid": true}
+{"id": "frm-13-0099", "fn": "frm_is_valid", "src": "designed", "frame": "0dab03001e00312e3000000043600a", "x_valid": true}
+{"id": "frm-13-0100", "fn": "frm_is_valid", "src": "designed", "frame": "0dab0a00005678000000000043380a", "x_valid": true}
+{"id": "frm-13-0101", "fn": "frm_is_valid", "src": "designed", "frame": "0dab0e00171e00000301050043c40a", "x_valid": true}
+{"id": "frm-13-0102", "fn": "frm_is_valid", "src": "designed", "frame": "0dad0a00000000000000000043050a", "x_valid": true}
+{"id": "frm-13-0103", "fn": "frm_is_valid", "src": "designed", "frame": "0dad0b0501ffff000000000043fd0a", "x_valid": true}
+{"id": "frm-13-0104", "fn": "frm_is_valid", "src": "tests", "frame": "0dad0d0b000000000000000043f60a", "x_valid": true}
+{"id": "frm-13-0105", "fn": "frm_is_valid", "src": "designed", "frame": "0db0", "x_valid": false}
+{"id": "frm-13-0107", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db0002510567801ff08ff0931323334353637040043840a", "x_valid": true}
+{"id": "frm-13-0108", "fn": "frm_is_valid", "src": "designed", "frame": "0db000350a567801ff", "x_valid": false}
+{"id": "frm-13-0109", "fn": "frm_is_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543800a", "x_valid": false}
+{"id": "frm-13-0110", "fn": "frm_is_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b00054381", "x_valid": false}
+{"id": "frm-13-0111", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a", "x_valid": true}
+{"id": "frm-13-0112", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543810a00", "x_valid": false}
+{"id": "frm-13-0113", "fn": "frm_is_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543810b", "x_valid": false}
+{"id": "frm-13-0114", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db000350a567801ff08ff036b000543820a", "x_valid": true}
+{"id": "frm-13-0115", "fn": "frm_is_valid", "src": "designed", "frame": "0db000350a567801ff08ff036b000543830a", "x_valid": false}
+{"id": "frm-13-0116", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c052d0004000243a10a", "x_valid": true}
+{"id": "frm-13-0117", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db000420c567801ff080c05360004000343970a", "x_valid": true}
+{"id": "frm-13-0118", "fn": "frm_is_valid", "src": "designed", "frame": "0db00100350702ff08ff026b0043570a", "x_valid": false}
+{"id": "frm-13-0119", "fn": "frm_is_valid", "src": "tests", "frame": "0db0010c010543f80a", "x_valid": true}
+{"id": "frm-13-0120", "fn": "frm_is_valid", "src": "designed", "frame": "0db001170806ff080003243542433f0a", "x_valid": true}
+{"id": "frm-13-0121", "fn": "frm_is_valid", "src": "designed", "frame": "0db00124010543e00a", "x_valid": true}
+{"id": "frm-13-0122", "fn": "frm_is_valid", "src": "tests", "frame": "0db0012504ff08ff0043d90a", "x_valid": true}
+{"id": "frm-13-0123", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff", "x_valid": false}
+{"id": "frm-13-0124", "fn": "frm_is_valid", "src": "tests", "frame": "0db001350702ff08ff022d0143940a", "x_valid": true}
+{"id": "frm-13-0125", "fn": "frm_is_valid", "src": "tests", "frame": "0db001350702ff08ff02310043910a", "x_valid": true}
+{"id": "frm-13-0126", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043560a", "x_valid": false}
+{"id": "frm-13-0127", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b004357", "x_valid": false}
+{"id": "frm-13-0128", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570a", "x_valid": true}
+{"id": "frm-13-0129", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570a00", "x_valid": false}
+{"id": "frm-13-0130", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043570b", "x_valid": false}
+{"id": "frm-13-0131", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043580a", "x_valid": true}
+{"id": "frm-13-0132", "fn": "frm_is_valid", "src": "designed", "frame": "0db001350702ff08ff026b0043590a", "x_valid": false}
+{"id": "frm-13-0133", "fn": "frm_is_valid", "src": "designed", "frame": "0db001420b02ff080c062d0000000f0043650a", "x_valid": true}
+{"id": "frm-13-0134", "fn": "frm_is_valid", "src": "tests", "frame": "0db001420b02ff080c0633000c000c0043560a", "x_valid": true}
+{"id": "frm-13-0135", "fn": "frm_is_valid", "src": "designed", "frame": "0db003003509ff08ff046b00041e2143100a", "x_valid": false}
+{"id": "frm-13-0136", "fn": "frm_is_valid", "src": "tests", "frame": "0db00306020d0043f30a", "x_valid": true}
+{"id": "frm-13-0137", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db003240bff08ff060102030405062443920a", "x_valid": true}
+{"id": "frm-13-0141", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff", "x_valid": false}
+{"id": "frm-13-0142", "fn": "frm_is_valid", "src": "tests", "frame": "0db0033509ff08ff042d010401b943d10a", "x_valid": true}
+{"id": "frm-13-0143", "fn": "frm_is_valid", "src": "tests", "frame": "0db0033509ff08ff045800041ead43960a", "x_valid": true}
+{"id": "frm-13-0144", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e21430f0a", "x_valid": false}
+{"id": "frm-13-0145", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e214310", "x_valid": false}
+{"id": "frm-13-0146", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a", "x_valid": true}
+{"id": "frm-13-0147", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a00", "x_valid": false}
+{"id": "frm-13-0148", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100b", "x_valid": false}
+{"id": "frm-13-0149", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143110a", "x_valid": true}
+{"id": "frm-13-0150", "fn": "frm_is_valid", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143120a", "x_valid": false}
+{"id": "frm-13-0151", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff05080001123421434c0a", "x_valid": true}
+{"id": "frm-13-0153", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000000020001022343eb0a", "x_valid": true}
+{"id": "frm-13-0155", "fn": "frm_is_valid", "src": "tests", "frame": "0db0035106ff08ff0124ca43b90a", "x_valid": true}
+{"id": "frm-13-0156", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0db0042509567801ff080302040043f80a", "x_valid": true}
+{"id": "frm-13-0157", "fn": "frm_is_valid", "src": "designed", "frame": "0db0350702ff08ff026b0043570a", "x_valid": false}
+{"id": "frm-13-0158", "fn": "frm_is_valid", "src": "designed", "frame": "0db03509ff08ff046b00041e2143100a", "x_valid": false}
+{"id": "frm-13-0159", "fn": "frm_is_valid", "src": "designed", "frame": "0db0350a567801ff08ff036b000543810a", "x_valid": false}
+{"id": "frm-13-0160", "fn": "frm_is_valid", "src": "designed", "frame": "0df4", "x_valid": false}
+{"id": "frm-13-0161", "fn": "frm_is_valid", "src": "designed", "frame": "0df4000104050a01008dcb0a", "x_valid": false}
+{"id": "frm-13-0162", "fn": "frm_is_valid", "src": "designed", "frame": "0df401000000e4c00a", "x_valid": false}
+{"id": "frm-13-0163", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0df40300001500052101000000002c0102f704050700000102030100000a", "x_valid": false}
+{"id": "frm-13-0164", "fn": "frm_is_valid", "src": "designed", "synthetic": true, "frame": "0df405001040efaa33e511b4531e682975597772f4ccc4b1f9a7fb92410a58621c32445eb7f33f4f9c6cff5477f7d8ff1c605ca5c75743f0a3298eb68eabe80f1d784ea2dc5d00000a", "x_valid": false}
+{"id": "frm-13-0165", "fn": "frm_is_valid", "src": "designed", "frame": "0df40700000104050a01008dcb0a", "x_valid": false}
+{"id": "frm-13-0166", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104", "x_valid": false}
+{"id": "frm-13-0167", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008d620a", "x_valid": false}
+{"id": "frm-13-0168", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dca0a", "x_valid": false}
+{"id": "frm-13-0169", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dcb", "x_valid": false}
+{"id": "frm-13-0170", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dcb0a", "x_valid": false}
+{"id": "frm-13-0171", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dcb0a00", "x_valid": false}
+{"id": "frm-13-0172", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dcb0b", "x_valid": false}
+{"id": "frm-13-0173", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dcc0a", "x_valid": false}
+{"id": "frm-13-0174", "fn": "frm_is_valid", "src": "designed", "frame": "0df407000104050a01008dcd0a", "x_valid": false}
+{"id": "frm-13-0175", "fn": "frm_is_valid", "src": "designed", "frame": "0df41000010400050a018e6d0a", "x_valid": false}
+{"id": "frm-13-0176", "fn": "frm_is_valid", "src": "designed", "frame": "0dfd110a", "x_valid": false}
+{"id": "frm-13-0177", "fn": "frm_is_valid", "src": "designed", "frame": "0ff00a", "x_valid": false}
+{"id": "frm-13-0178", "fn": "frm_is_valid", "src": "designed", "frame": "3cfd0a00003f0801000000730a", "x_valid": false}
+{"id": "frm-13-0179", "fn": "frm_is_valid", "src": "designed", "frame": "3f00041067381c8ff38ca6e07bbc82926e0bbeb41f0a", "x_valid": false}
+{"id": "frm-13-0180", "fn": "frm_is_valid", "src": "designed", "frame": "945e2457a8998aa01fe0d3d41c2e25114d4ee4e9d8762f167a15a973ebe97b288656972527f43fd2", "x_valid": false}
+{"id": "frm-13-0181", "fn": "frm_is_valid", "src": "designed", "frame": "a10000051234070000000043c80a", "x_valid": false}
+{"id": "frm-13-0182", "fn": "frm_is_valid", "src": "designed", "frame": "a5000400210a0d0000000043da0a", "x_valid": false}
+{"id": "frm-13-0183", "fn": "frm_is_valid", "src": "designed", "frame": "b000350a567801ff08ff036b000543810a", "x_valid": false}
+{"id": "frm-13-0184", "fn": "frm_is_valid", "src": "designed", "frame": "b001350702ff08ff026b0043570a", "x_valid": false}
+{"id": "frm-13-0185", "fn": "frm_is_valid", "src": "designed", "frame": "b0033509ff08ff046b00041e2143100a", "x_valid": false}
+{"id": "frm-13-0186", "fn": "frm_is_valid", "src": "designed", "frame": "f407000104050a01008dcb0a", "x_valid": false}
+{"id": "frm-13-0187", "fn": "frm_is_valid", "src": "designed", "frame": "0db000350a56780001ff08ff036b000543810a", "x_valid": false}
+{"id": "frm-13-0188", "fn": "frm_is_valid", "src": "tests", "frame": "0db003241aff08ff15040000002000000006050403020114040107840000cb43050a", "x_valid": true}
+{"id": "frm-13-0189", "fn": "frm_is_valid", "src": "tests", "frame": "0db0034214ff08ff0f3300400008000000041e0c0001000081436f0a", "x_valid": true}
+{"id": "frm-13-0190", "fn": "frm_is_valid", "src": "tests", "frame": "0db0034223ff08ff1e3100400008000000041e00001000000102030001020300010203000102038c432d0a", "x_valid": true}

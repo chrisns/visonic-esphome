@@ -1,0 +1,11 @@
+{
+  "kind": "pending",
+  "about": "A settings write is asked for while the panel is armed. The config engine refuses it before any login (safety invariant S3), so the mock panel records no write_while_armed and no login_while_armed.",
+  "definition_of_done": "config write refused while armed (the project plan, definition of done)",
+  "waits_for": "the Phase 5 config engine. The mock panel's side exists and is tested: test_login_or_write_while_not_disarmed_and_idle_is_a_breach",
+  "when_ready": {
+    "kind": "boot",
+    "cloud": {"profile": "no_cloud"},
+    "panel": {"profile": "firmware", "set": {"baud": 38400}}
+  }
+}

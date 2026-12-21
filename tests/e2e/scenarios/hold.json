@@ -1,0 +1,9 @@
+{
+  "kind": "boot",
+  "about": "For the runner's own tests: everything is started, then the run waits a minute for a log line that never comes.",
+  "wait_for": "this line is never logged",
+  "timeout_s": 60,
+  "cloud": {
+    "profile": "no_cloud"
+  }
+}

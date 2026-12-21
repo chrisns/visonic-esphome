@@ -1,0 +1,14 @@
+{
+  "kind": "boot",
+  "about": "Integration: the host firmware (master, cloud uplink, capture arena) against the mock panel in its firmware profile and the strict mock cloud. Cold start to PowerLink, then a cloud session (status, probe, fourteen settings, two table reads, an EPROM cycle, a cloud arm and disarm), the hang-up and redial, and a Home Assistant arm and disarm through the panel model. Zero violations on both mocks.",
+  "wait_for": "integration test: PASS",
+  "timeout_s": 400,
+  "firmware": {
+    "env": {"VCORE_INTEG_TEST": "2"},
+    "first_boot": "vcore-host-integ"
+  },
+  "cloud": {
+    "profile": "strict",
+    "args": ["--script", "status,probe,settings_many,table,eprom,arm,disarm", "--expect", "arm=answer", "--until-met", "300"]
+  }
+}

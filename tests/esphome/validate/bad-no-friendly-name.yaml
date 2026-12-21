@@ -1,0 +1,7 @@
+# EXPECT: friendly_name:. must be set
+# RULE: R12
+# The friendly name is the first part of every entity id.
+packages:
+  base: !include base.yaml
+esphome:
+  friendly_name: !remove

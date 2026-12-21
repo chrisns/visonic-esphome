@@ -1,0 +1,8 @@
+# EXPECT: zones.overrides names slot 40, and zones.slots is 36
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    overrides:
+      40: {device_class: door}

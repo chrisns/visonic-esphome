@@ -1,0 +1,10 @@
+# EXPECT: captures.endpoint.token must come from the secrets file on a device build
+# RULE: R23
+# The capture token opens the pictures of the inside of the house.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    endpoint:
+      enabled: true
+      token: "dummy-capture-token-0123456789"

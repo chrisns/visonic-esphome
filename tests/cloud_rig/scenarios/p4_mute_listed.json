@@ -1,0 +1,28 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: the mute profile, with the mock's stand-in body put on the rig's mute list (VCORE_RIG_MUTE_STAND_IN): the mute is acknowledged and written, the siren trigger is refused (G-C25). The firmware's own list stays empty.",
+ "cloud": {
+  "profile": "mute",
+  "args": [
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads,mute",
+   "VCORE_RIG_MUTE_STAND_IN": "1",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200,
+ "panel": {
+  "allow_violations": [
+   "malformed_frame"
+  ],
+  "why": {
+   "malformed_frame": "the mock panel knows B0 00 3E only at the 15-byte length of the siren trigger; the cloud's mute is 16 bytes of body (layout not yet known) and the mock's stand-in for it is not modelled by the mock panel. The firmware wrote it because this run puts the stand-in on the rig's list"
+  }
+ }
+}

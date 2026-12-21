@@ -1,0 +1,19 @@
+{
+ "kind": "boot",
+ "about": "Phase 4: cloud.allow_code_reads on (a full-feature YAML): the read of the setting that holds the download code is answered with its data (G-C13).",
+ "cloud": {
+  "profile": "code_read",
+  "args": [
+   "--until-met",
+   "150"
+  ]
+ },
+ "firmware": {
+  "env": {
+   "VCORE_RIG_ALLOW": "arm,download,images,code_reads",
+   "VCORE_RIG_SECONDS": "20"
+  }
+ },
+ "wait_for": "cloud rig RESULT",
+ "timeout_s": 200
+}

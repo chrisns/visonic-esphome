@@ -1,0 +1,18 @@
+# vtap, LOOPBACK TEST build for a classic ESP32 dev board. Not for use on the panel.
+#
+# Same as vtap-esp32dev.yaml, plus a test transmitter on two spare pins. For the test, fit
+# two jumper wires and nothing else:
+#   GPIO25 (test TX A)  ->  GPIO34 (tap A)
+#   GPIO26 (test TX B)  ->  GPIO35 (tap B)
+# GPIO25 and GPIO26 are OUTPUTS in this build. Take every other wire off the board first.
+# Flash vtap-esp32dev.yaml again before the board goes near the panel.
+packages:
+  base: !include vtap-esp32dev.yaml
+
+esphome:
+  name: vtap-esp32dev-loop
+
+vtap:
+  loopback:
+    tx_a_pin: 25
+    tx_b_pin: 26

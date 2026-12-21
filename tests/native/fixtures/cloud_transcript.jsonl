@@ -1,0 +1,9 @@
+{"schema":1,"kind":"mock_cloud_transcript","oracle_tag":"esphome-port-oracle-1","profile":"strict","panel_id":"1A2B3C","time_scale_ppm":1000000,"sealed":false}
+{"t_ms":0,"ch":"note","about":"mock","event":"ready","tcp_port":5001,"https_port":8443}
+{"t_ms":12,"ch":"note","about":"cloud","event":"connect","conn":1}
+{"t_ms":14,"ch":"cloud","dir":"tx","hex":"0a0102","conn":1,"type":"hello","id":6000,"cls":""}
+{"t_ms":15,"ch":"cloud","dir":"rx","hex":"0a0103","conn":1,"type":"ack","id":6000,"cls":"","step":"hello","resend":false,"cut":false}
+{"t_ms":40,"ch":"https","dir":"tx","hex":"504f5354202f20485454502f312e310d0a","conn":2,"method":"POST","path":"/scripts/update.php","body_len":0,"body_hex":""}
+{"t_ms":41,"ch":"https","dir":"rx","hex":"485454502f312e3120323030204f4b0d0a","conn":2,"status":200,"reply":"ok","body_len":2}
+{"t_ms":41,"ch":"state","online":true,"connected":true}
+{"t_ms":60,"ch":"note","about":"cloud","event":"finding","rule":"hello_first","tag":"live","answer":"hung up","detail":"class a5, 12 bytes"}

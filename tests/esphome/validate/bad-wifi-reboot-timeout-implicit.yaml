@@ -1,0 +1,7 @@
+# EXPECT: wifi reboot_timeout must be written out
+# RULE: R2
+# The default (15 minutes) would reboot the master during a Wi-Fi outage.
+packages:
+  base: !include base.yaml
+wifi:
+  reboot_timeout: !remove

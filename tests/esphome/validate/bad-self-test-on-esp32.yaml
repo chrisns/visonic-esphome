@@ -1,0 +1,7 @@
+# EXPECT: self_test sends test bytes and is for the host build only
+# RULE: SCHEMA
+# The self-test that sends bytes must never be built for a device on a panel.
+packages:
+  base: !include base.yaml
+visonic:
+  self_test: true

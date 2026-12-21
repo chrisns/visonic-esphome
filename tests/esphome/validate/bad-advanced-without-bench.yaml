@@ -1,0 +1,8 @@
+# EXPECT: advanced: is for bench work
+# RULE: CHECK-l
+# Bench options change how the firmware talks to the panel.
+packages:
+  base: !include base.yaml
+visonic:
+  advanced:
+    image_ack: two_step

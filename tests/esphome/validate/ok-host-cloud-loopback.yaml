@@ -1,0 +1,28 @@
+# EXPECT-OK
+# RULE: R18 R20
+# A host build with the cloud role aimed at the mock cloud. Host builds need not write every allow flag.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+    panel_id: "1A2B3C"
+  cloud:
+    enabled: true
+    host: 127.0.0.1
+    port: 5001
+    https_port: 8443
+    tls_verify: none

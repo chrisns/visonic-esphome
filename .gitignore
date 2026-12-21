@@ -1,0 +1,54 @@
+# live-derived material never goes in git
+/private/
+# build output
+.esphome/
+build/
+build-*/
+.pio/
+__pycache__/
+*.pyc
+.venv*/
+*.o
+*.dSYM/
+# generated tables and other spike output
+out/
+/spikes/
+# internal notes and runbooks stay on disk, out of the public tree
+/docs/internal/
+
+# Added by ggshield
+.cache_ggshield
+
+# Carriers of secrets and captures, wherever they sit. tools/leak_check.py refuses the same names
+# when one is staged with `git add -f`, and tools/tests_leak/test_gitignore.py keeps the two lists in step.
+# secrets files
+secrets.yaml
+secrets.yml
+.env
+.env.*
+.token
+# captures: the bench kit's own format and packet captures
+*.vtap
+*.pcap
+*.pcapng
+# keys, certificates and key stores
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+# logs: a log of a live run is a capture
+*.log
+# firmware images: they hold the build secrets
+*.elf
+*.ota.bin
+*.factory.bin
+firmware.bin
+
+# Internal runbooks and owner notes: on disk, never in the public tree
+/docs/internal/
+# make examples-config scratch output
+/examples/.config-check.txt

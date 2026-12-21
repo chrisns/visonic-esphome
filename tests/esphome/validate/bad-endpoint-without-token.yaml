@@ -1,0 +1,9 @@
+# EXPECT: captures.endpoint.token is required when the endpoint is enabled
+# RULE: CHECK-g
+# The endpoint serves pictures of the inside of the house.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    endpoint:
+      enabled: true

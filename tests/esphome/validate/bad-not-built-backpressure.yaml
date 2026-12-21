@@ -1,0 +1,8 @@
+# EXPECT: captures.backpressure is not built in this version
+# RULE: SCHEMA
+# The firmware always paces then drops and has no setting: any value is refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    backpressure: pace

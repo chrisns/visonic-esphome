@@ -1,0 +1,22 @@
+# RULE: SCHEMA
+# Every option of the Home Assistant surface, set to an accepted value.
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    slots: 40
+    entities: [state, trigger, battery_low, trouble, tamper]
+    device_class: door
+    overrides:
+      7: {device_class: window, disabled_by_default: true}
+  actions:
+    response_size: 8192
+    inline_wait: 15s
+  diagnostics:
+    frame_log: none
+    extra_entities: [trouble_detail, panel_event]
+  entities:
+    last_command: {disabled_by_default: true}
+    panel_trouble: {icon: "mdi:alert"}
+  timing:
+    panel_quiet: 120s

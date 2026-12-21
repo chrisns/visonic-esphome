@@ -1,0 +1,11 @@
+# EXPECT: sensor uses uart .panel_uart. .*through a lambda
+# RULE: R5
+# The same in a template sensor: a second reader that steals bytes from the firmware.
+packages:
+  base: !include base.yaml
+sensor:
+  - platform: template
+    name: Stolen byte
+    lambda: |-
+      uint8_t byte = 0;
+      return id(panel_uart).read_byte(&byte) ? byte : 0;

@@ -1,0 +1,11 @@
+# EXPECT: interval uses uart .panel_uart. .*through a lambda
+# RULE: R5
+# A lambda that names the panel UART can write to the panel, read its bytes away from the
+# firmware, or change its baud.
+packages:
+  base: !include base.yaml
+interval:
+  - interval: 60s
+    then:
+      - lambda: |-
+          id(panel_uart).write_byte(0x0D);

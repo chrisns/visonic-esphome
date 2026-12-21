@@ -1,0 +1,14 @@
+# EXPECT: cloud.tls_verify: ca needs cloud.ca_certificate
+# RULE: CHECK-h
+# Verifying against nothing is not verifying.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: ca

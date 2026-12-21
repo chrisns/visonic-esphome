@@ -1,0 +1,8 @@
+# EXPECT: panel.user_code is required
+# RULE: CODES
+# The user code is a build secret with no default.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    user_code: !remove

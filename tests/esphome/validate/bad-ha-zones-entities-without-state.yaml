@@ -1,0 +1,7 @@
+# EXPECT: zones.entities must hold .state.
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    entities: [trigger, battery_low]

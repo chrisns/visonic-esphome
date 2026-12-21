@@ -1,0 +1,15 @@
+# Compile-only configs in this repo use fixed dummy credentials (never real ones, never !secret).
+# Each dummy value is listed here by hash so the secret scan still catches anything else.
+version: 2
+secret:
+  ignored_matches:
+    - name: dummy OTA password in compile-only configs ("dummy-ota")
+      match: e028fcbce5c033f65d86a7711012f60d8f06e6d593b33f419bb6705c31294fbb
+    - name: test encryption key in the secrets proof (a fixed pattern, set "b")
+      match: 73fe24553493f70a503f0b31f3800820708579a997450903072aa899f71843cd
+    - name: dummy API key reused as OTA password in a YAML the validator must refuse
+      match: 3055f5a26e7ac55629672b3b957b5454463bc9fc84eea59de5225986aa7c4481
+    - name: invented dummy secrets in the secrets-hidden test (h_* values)
+      match: 55a91a87b482faacbc95ac73044b3fc6a754ca95a33e331bd2b21840ebb8ddd6
+    - name: prose comment about OTA passwords in a validation YAML (no secret)
+      match: 55099d5b551384ed54412dc190798cc602d280840c57b3b93b78510206e8a359

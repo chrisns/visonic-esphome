@@ -1,0 +1,23 @@
+# EXPECT: zones.entities is read by the Home Assistant surface only
+# RULE: SCHEMA
+# Without `api:` the surface is not built, so this option would change nothing.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+  zones:
+    entities: [state, tamper]

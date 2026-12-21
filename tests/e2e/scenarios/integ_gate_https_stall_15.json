@@ -1,0 +1,40 @@
+{
+  "kind": "boot",
+  "about": "Test review F6: as integ_gate_tls_slow_15, with every keep-alive and every film reply held back 15 s.",
+  "wait_for": "integration test: PASS",
+  "timeout_s": 500,
+  "firmware": {
+    "env": {
+      "VCORE_INTEG_TEST": "1",
+      "VCORE_LOOP_REPORT_MS": "2000"
+    },
+    "first_boot": "vcore-host-integ"
+  },
+  "cloud": {
+    "profile": "film_streamed",
+    "args": [
+      "--script",
+      "status,arm,disarm,capture",
+      "--expect",
+      "arm=answer",
+      "--capture-zone",
+      "4",
+      "--until-met",
+      "400",
+      "--fault",
+      "https.update@*=stall_reply:15",
+      "--fault",
+      "https.film@*=stall_reply:15"
+    ]
+  },
+  "panel": {
+    "set": {
+      "image_resend_after_s": 4
+    }
+  },
+  "loop_gate": {
+    "after_log": "integration test: PowerLink reached",
+    "max_tick_gap_ms": 50,
+    "min_reports": 20
+  }
+}

@@ -1,0 +1,35 @@
+# RULE: SCHEMA
+# The camera end-to-end shape (tests/camera): a host build with the API whose master meets the mock panel over host_serial.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+api:
+  port: 6799
+  reboot_timeout: 0s
+  custom_services: true
+  homeassistant_services: true
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  host_serial:
+    address: 127.0.0.1
+    port: 6798
+  run_master: true
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+  captures:
+    endpoint:
+      enabled: true
+      port: 6797
+      token: "dummy-capture-token-0123456789abcdef"

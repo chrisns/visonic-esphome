@@ -1,0 +1,11 @@
+# EXPECT: the panel UART uses GPIO1
+# RULE: R14
+# GPIO1 is where the boot ROM and the bootloader print at every reset, with the logger
+# turned off as well. The panel would be sent that text.
+packages:
+  base: !include base.yaml
+logger:
+  baud_rate: 0
+uart:
+  - id: !extend panel_uart
+    tx_pin: GPIO1

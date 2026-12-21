@@ -1,0 +1,7 @@
+# EXPECT: api needs .homeassistant_services: true.
+# RULE: R9
+# The events the firmware fires need Home Assistant services.
+packages:
+  base: !include base.yaml
+api:
+  homeassistant_services: !remove

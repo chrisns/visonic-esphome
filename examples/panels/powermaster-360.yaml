@@ -1,0 +1,31 @@
+# PowerMaster-360: one build of the Visonic PowerMaster PowerLink firmware.
+# Compiles in CI. Not yet tested on a live panel.
+#
+# Compile:   esphome compile examples/panels/powermaster-360.yaml
+# Secrets:   copy examples/secrets.example.yaml to examples/panels/secrets.yaml first.
+# All the shared settings are in ../common/visonic-base.yaml; override any of them below.
+
+substitutions:
+  name: visonic-pm360
+  friendly_name: Visonic PowerMaster-360
+
+packages:
+  visonic: !include ../common/visonic-base.yaml
+
+visonic:
+  panel:
+    # The panel model. It stands in for the panel's own type until the panel reports it,
+    # and sets the zone count the firmware expects.
+    type: powermaster_360
+    # Every settings map this repository has for the PowerMaster-360 family (pmax_13_*),
+    # one per panel software revision. The maps are read-only data: they cost flash, not
+    # RAM, and the firmware picks the one that matches the panel. Keep the whole list unless
+    # you need the flash.
+    maps: [
+        pmax_13_1, pmax_13_80, pmax_13_82, pmax_13_85, pmax_13_87, pmax_13_88, pmax_13_91,
+        pmax_13_100, pmax_13_101, pmax_13_102, pmax_13_104, pmax_13_115, pmax_13_125,
+        pmax_13_126, pmax_13_128, pmax_13_134, pmax_13_135, pmax_13_136, pmax_13_137,
+        pmax_13_139, pmax_13_140, pmax_13_141, pmax_13_142, pmax_13_143, pmax_13_144,
+        pmax_13_150, pmax_13_152, pmax_13_153, pmax_13_154, pmax_13_155, pmax_13_156,
+        pmax_13_170, pmax_13_171
+    ]

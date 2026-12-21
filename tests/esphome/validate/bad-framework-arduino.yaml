@@ -1,0 +1,8 @@
+# EXPECT: visonic needs the esp-idf framework
+# RULE: R15
+# esp-tls and the IDF UART driver are not in an Arduino build.
+packages:
+  base: !include base.yaml
+esp32:
+  framework:
+    type: arduino

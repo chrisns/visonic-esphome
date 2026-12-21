@@ -1,0 +1,8 @@
+# EXPECT: needs rx_buffer_size of at least 2048
+# RULE: R13
+# The default receive ring (256 bytes) overflows in 67 ms at 38400 baud.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    rx_buffer_size: 256

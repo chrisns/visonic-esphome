@@ -1,0 +1,8 @@
+# EXPECT: deep_sleep must not be in this build
+# RULE: R1
+# An alarm master that sleeps loses the panel link.
+packages:
+  base: !include base.yaml
+deep_sleep:
+  run_duration: 60s
+  sleep_duration: 60s

@@ -1,0 +1,11 @@
+# EXPECT: captures.endpoint.port 6053 is the port of the API
+# RULE: CHECK-g
+# Two listeners cannot share a port.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    endpoint:
+      enabled: true
+      port: 6053
+      <<: !include ../build/secrets/vcore_capture_token.yaml

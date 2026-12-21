@@ -1,0 +1,16 @@
+# EXPECT-OK
+# RULE: R5
+# A second UART may have a debug sequence that only logs and writes to its own UART. Only
+# a use of the panel UART is refused.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend other_uart
+    debug:
+      direction: BOTH
+      sequence:
+        - uart.write:
+            id: other_uart
+            data: [0x0D]
+        - lambda: |-
+            ESP_LOGD("other", "seen");

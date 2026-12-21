@@ -1,0 +1,8 @@
+# EXPECT: zones.trigger_hold is not built in this version
+# RULE: SCHEMA
+# Read only with zones.trigger_pulse, which is not built: refused, its old default included.
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    trigger_hold: 120s

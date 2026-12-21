@@ -1,0 +1,9 @@
+# EXPECT: advanced.image_ack: only two_step is built
+# RULE: SCHEMA
+# There is no paired image ACK: any other value is refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  advanced:
+    bench: true
+    image_ack: paired

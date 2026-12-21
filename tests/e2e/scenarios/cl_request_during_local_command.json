@@ -1,0 +1,19 @@
+{
+  "kind": "pending",
+  "about": "A cloud request arrives while a local command (an arm from Home Assistant) is in flight. The line scheduler serves them one at a time, by the contention matrix, and the mock panel sees no frame of one inside the other.",
+  "definition_of_done": "cloud request during a local command (the project plan, definition of done)",
+  "waits_for": "the Phase 3 line scheduler and master, and the Phase 4 uplink: neither the local command nor the cloud request exists in the firmware yet",
+  "when_ready": {
+    "kind": "boot",
+    "cloud": {
+      "profile": "strict"
+    },
+    "panel": {
+      "profile": "firmware"
+    },
+    "also_with_cloud_profiles": [
+      "stay_up",
+      "burst"
+    ]
+  }
+}

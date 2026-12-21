@@ -1,0 +1,16 @@
+# EXPECT: run_master needs mode: master
+# RULE: R19
+# An observer cannot transmit, so it cannot run the master. Refused by `esphome config`,
+# not only at code generation.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_pin: !remove
+visonic:
+  mode: observer
+  run_master: true
+  panel:
+    download_code: !remove
+    user_code: !remove
+  home_assistant: !remove

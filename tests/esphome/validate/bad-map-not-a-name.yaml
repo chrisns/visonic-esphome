@@ -1,0 +1,8 @@
+# EXPECT: '\.\./pmax_8_63' is not a map name
+# RULE: SCHEMA
+# A map is named, never given as a path: the generator reads the pinned directory only.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: ["../pmax_8_63"]

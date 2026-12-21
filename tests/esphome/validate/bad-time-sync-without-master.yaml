@@ -1,0 +1,12 @@
+# EXPECT: time_sync needs the master
+# RULE: SCHEMA
+# Without the master nothing writes the panel's clock: refused, not ignored.
+packages:
+  base: !include base.yaml
+time:
+  - platform: sntp
+    servers: [192.0.2.123]
+    timezone: Europe/London
+visonic:
+  run_master: false
+  time_sync: true

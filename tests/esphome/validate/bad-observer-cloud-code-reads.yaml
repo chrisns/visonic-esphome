@@ -1,0 +1,12 @@
+# EXPECT: mode: observer cannot send anything, and cloud.allow_code_reads is on
+# RULE: R19
+# An observer has every allow flag off, the two new cloud flags included.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_pin: !remove
+visonic:
+  mode: observer
+  cloud:
+    allow_code_reads: true

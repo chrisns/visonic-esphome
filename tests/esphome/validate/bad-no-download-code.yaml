@@ -1,0 +1,8 @@
+# EXPECT: panel.download_code is required
+# RULE: CODES
+# The download code is a build secret with no default. The firmware never guesses one.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    download_code: !remove

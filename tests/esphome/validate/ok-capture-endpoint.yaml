@@ -1,0 +1,12 @@
+# EXPECT-OK
+# RULE: R8
+# The endpoint with a token of its own, different from the API key (which is also the
+# key for updates: rule R7).
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    endpoint:
+      enabled: true
+      port: 8080
+      <<: !include ../build/secrets/vcore_capture_token.yaml

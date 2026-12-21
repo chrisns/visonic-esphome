@@ -1,0 +1,11 @@
+# Gitignore settings for ESPHome
+# This is an example and may include too much for your use-case.
+# You can modify this file to suit your needs.
+/.esphome/
+/secrets.yaml
+# Written by maps_proof.sh and panel_link.sh for one run.
+/vcore-host-maps.yaml
+/vcore-esp32-maps.yaml
+# Written by secrets_proof.py for one run.
+/vcore-host-secrets.yaml
+/vcore-esp32-secrets.yaml

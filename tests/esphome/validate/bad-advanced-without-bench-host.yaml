@@ -1,0 +1,23 @@
+# EXPECT: advanced: is for bench work
+# RULE: CHECK-l
+# Check l holds on host as well: no host or oracle YAML needs a bench key without bench: true.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+  advanced:
+    image_ack: two_step

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Where the time of make check goes, per target and phase, and per live run.
+# tools/checkperf/checktime.py says how to use it.
+exec python3 -B "$(dirname "$0")/checkperf/checktime.py" "$@"

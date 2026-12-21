@@ -1,0 +1,99 @@
+blueprint:
+  name: "Visonic: PIR camera capture notification"
+  description: >-
+    Pushes a notification when a PowerMaster PIR camera (for example a Next CAM PG2) has sent
+    its pictures, with a picture from a camera entity attached.
+
+    The firmware only announces the capture (`esphome.visonic_capture`); the pictures are
+    fetched from the board by ha-package/visonic_capture.yaml, which keeps the latest still of
+    each camera zone in a "Local file" camera. Pick that camera here. Without the package you
+    still get the notification, with no picture.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/capture_notify.yaml
+  input:
+    alarm_panel:
+      name: Alarm panel
+      description: >-
+        The firmware's alarm panel entity. Only events from its board count: another ESPHome
+        node that fires the same event names is ignored.
+      selector:
+        entity:
+          filter:
+            - integration: esphome
+              domain: alarm_control_panel
+    zone:
+      name: Zone
+      description: The camera's zone number. 0 for any zone.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 64
+          mode: box
+    camera:
+      name: Camera (optional)
+      description: The Local file camera that shows this zone's latest still.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - integration: local_file
+              domain: camera
+    picture_delay:
+      name: Wait for the picture (seconds)
+      description: Time for the capture package to fetch the pictures before the push is sent.
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 120
+          unit_of_measurement: s
+    notify_device:
+      name: Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event
+    event_type: esphome.visonic_capture
+
+variables:
+  alarm_panel: !input alarm_panel
+  # The board's device id; every esphome.* event carries the id of the node that fired it.
+  alarm_device: "{{ device_id(alarm_panel) or '' }}"
+  zone: !input zone
+  camera: !input camera
+  picture_delay: !input picture_delay
+  notify_device: !input notify_device
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ alarm_device != '' and trigger.event.data.get('device_id') == alarm_device
+         and (trigger.event.data.get('files') | int(0)) > 0
+         and ((zone | int(0)) == 0 or (trigger.event.data.get('zone') | int(0)) == (zone | int(0))) }}
+
+actions:
+  - delay:
+      seconds: "{{ picture_delay | int(0) }}"
+  - variables:
+      d: "{{ trigger.event.data }}"
+      push_data: >-
+        {% set base = {'tag': 'visonic-capture-' ~ d.zone, 'group': 'visonic-camera'} %}
+        {% if camera %}{% set base = dict(base, image='/api/camera_proxy/' ~ camera, entity_id=camera) %}{% endif %}
+        {{ base }}
+  - action: "{{ notify_service }}"
+    data:
+      title: "Alarm camera: zone {{ d.zone }}"
+      message: >-
+        {{ d.files }} pictures{{ ', some lost' if (d.get('lost') | int(0)) > 0 else '' }}{{
+        ' (asked by Home Assistant)' if d.get('origin') == 'ha' else (' (asked by the Visonic app)' if d.get('origin') == 'cloud' else '') }}.
+      data: "{{ push_data }}"

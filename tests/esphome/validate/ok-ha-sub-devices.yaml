@@ -1,0 +1,14 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# Zone sub-devices with no esphome: devices: list: the component declares one per slot.
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    sub_devices: true
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false
+    zone_entities:
+      2: [reed_switch]

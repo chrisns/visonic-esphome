@@ -1,0 +1,8 @@
+# EXPECT: panel.download_code must be exactly 4 hex digits. The value is not shown here
+# RULE: CODES
+# A download code is two bytes.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_download_code_short.yaml

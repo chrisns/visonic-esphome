@@ -1,0 +1,31 @@
+# PowerMaster-33: one build of the Visonic PowerMaster PowerLink firmware.
+# Compiles in CI. Not yet tested on a live panel.
+#
+# Compile:   esphome compile examples/panels/powermaster-33.yaml
+# Secrets:   copy examples/secrets.example.yaml to examples/panels/secrets.yaml first.
+# All the shared settings are in ../common/visonic-base.yaml; override any of them below.
+
+substitutions:
+  name: visonic-pm33
+  friendly_name: Visonic PowerMaster-33
+
+packages:
+  visonic: !include ../common/visonic-base.yaml
+
+visonic:
+  panel:
+    # The panel model. It stands in for the panel's own type until the panel reports it,
+    # and sets the zone count the firmware expects.
+    type: powermaster_33
+    # Every settings map this repository has for the PowerMaster-33 family (pmax_10_* and pmax_15_*),
+    # one per panel software revision. The maps are read-only data: they cost flash, not
+    # RAM, and the firmware picks the one that matches the panel. Keep the whole list unless
+    # you need the flash.
+    maps: [
+        pmax_10_60, pmax_10_63, pmax_10_64, pmax_10_66, pmax_10_67, pmax_10_68, pmax_10_71,
+        pmax_10_81, pmax_10_85, pmax_10_100, pmax_10_105, pmax_10_115, pmax_10_116,
+        pmax_10_125, pmax_15_135, pmax_15_136, pmax_15_137, pmax_15_138, pmax_15_140,
+        pmax_15_141, pmax_15_142, pmax_15_143, pmax_15_144, pmax_15_145, pmax_15_146,
+        pmax_15_147, pmax_15_150, pmax_15_151, pmax_15_153, pmax_15_154, pmax_15_156,
+        pmax_15_158, pmax_15_159, pmax_15_170, pmax_15_171, pmax_15_172, pmax_15_173
+    ]

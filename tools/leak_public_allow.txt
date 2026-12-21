@@ -1,0 +1,40 @@
+# Exceptions to tools/leak_public.py: `<rule> <path glob> [<value>]` (fnmatch, * crosses /).
+# A value line exempts that value only, in those files. A full scan fails on a value line that
+# matches nothing, so remove the line with the fixture.
+#
+# Test fixtures: invented values that tests plant on purpose, to prove a guard finds or refuses them.
+panel tests/esphome/secrets_hidden.sh 7C91E4
+panel tests/esphome/secrets_proof.py 4D5E6F
+panel tools/tests_leak/test_fixture_check.py C4D9E7
+lan tests/native/test_basics.cpp 192.168.0.10
+lan tools/mock_cloud/tests/test_wire.py 192.168.0.10
+lan tests/vectors/smap_decode.jsonl 192.168.001.010
+mac tools/exporter/test_scrub.py 7e:57:ab:00:c0:de
+mac tools/tests_leak/test_fixture_check.py 5a:c3:9e:71:d2:4b
+mac tools/tests_leak/test_leak_check.py 5a:c3:9e:71:d2:4b
+mac tools/ha_migrate/live_tests/test_live.py AA:BB:CC:00:00:01
+mac tools/ha_migrate/migrate.py 00:00:00:00:00:00
+# The address ESPHome gives every host build (not a real board's): the fixture check and its test.
+mac tools/fixture_check.py 98:35:69:ab:f6:79
+mac tools/tests_leak/test_leak_check.py 98:35:69:ab:f6:79
+# Upstream pyvisonic, pinned and unchanged: documentation example addresses.
+lan third_party/pyvisonic-4.1.6/src/pyvisonic-4.1.6.dist-info/METADATA 192.168.0.7
+lan third_party/pyvisonic-4.1.6/src/pyvisonic/examples/complete_example.py 192.168.0.5
+lan third_party/pyvisonic-4.1.6/src/pyvisonic/py_types_receiving.py 192.168.010.001
+# This scanner and its exception list describe the patterns themselves.
+* tools/leak_public.py
+* tools/leak_public_allow.txt
+# The QEMU user network (10.0.2.x) in the emulator documents: the guest's fixed addresses.
+lan docs/design/emu-full.md
+lan docs/design/robustness.md
+# The licence rule's own tests describe what they plant (the planted values are built at run time).
+licence tools/tests_leak/test_leak_public.py
+# npm writes each dependency's own licence field into the lock file: not this project's statement.
+licence site/package-lock.json license
+licence site/package-lock.json MIT
+licence site/package-lock.json Apache
+licence site/package-lock.json BSD-3-Clause
+licence site/package-lock.json 0BSD
+licence site/package-lock.json GPL-3.0-or-later
+licence site/package-lock.json MPL-2.0
+licence site/package-lock.json Unlicense

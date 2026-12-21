@@ -1,0 +1,6 @@
+{"schema": 1, "kind": "trace", "oracle_tag": "esphome-port-oracle-1", "note": "synthetic sample for the reader's own test"}
+{"t_ms": 0, "ch": "note", "dir": "tx", "hex": ""}
+{"t_ms": 120, "ch": "panel", "dir": "tx", "hex": "0d02fd0a"}
+{"t_ms": 135, "ch": "panel", "dir": "rx", "hex": "0d0243ba0a"}
+
+{"t_ms": 19600, "ch": "state", "dir": "rx", "panel_id": "1A2B3C", "mode": "powerlink", "ready": true, "zones": 3}

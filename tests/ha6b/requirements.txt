@@ -1,0 +1,10 @@
+# The Phase 6b contract test's own virtualenv (for example ../visonic-esphome-tools/ha-venv; make passes it as HA6_PY).
+# Home Assistant at the harness version, the native API client it pins, and the other two
+# requirements of its esphome integration (homeassistant/components/esphome/manifest.json).
+# The test plugin at the same release. Nothing else. The make target never installs: it
+# refuses to run when the virtualenv is missing and says how it is made.
+homeassistant==2026.11.0
+aioesphomeapi==46.25.0
+esphome-dashboard-api==1.4.0
+bleak-esphome==4.0.0
+pytest-homeassistant==2026.11.0

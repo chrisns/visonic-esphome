@@ -1,0 +1,12 @@
+# EXPECT: mode: observer cannot send anything, and home_assistant.allow_arm is on
+# RULE: R19
+# An observer has no transmit function. A flag that allows sending is a contradiction.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend panel_uart
+    tx_pin: !remove
+visonic:
+  mode: observer
+  home_assistant:
+    allow_arm: true

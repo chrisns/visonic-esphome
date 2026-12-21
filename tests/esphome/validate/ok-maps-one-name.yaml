@@ -1,0 +1,8 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# One name without a list is a list of one.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    maps: pmax_8_67

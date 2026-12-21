@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the firmware does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Never post a user code, installer or download code, panel id, phone number, cloud key, capture token or Wi-Fi details.
+        A problem that could help someone disarm, blind or impersonate an alarm is a vulnerability: report it privately as SECURITY.md says, not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: The `version:` line of the debug dump, or the commit or tag you built from.
+    validations:
+      required: true
+  - type: input
+    id: esphome
+    attributes:
+      label: ESPHome version
+      placeholder: "2026.10.2"
+    validations:
+      required: true
+  - type: input
+    id: panel
+    attributes:
+      label: Panel model
+      description: For example PowerMaster-30, and the panel's software revision if you know it (the dump has it).
+    validations:
+      required: true
+  - type: textarea
+    id: dump
+    attributes:
+      label: Debug dump
+      description: |
+        Fetch it from `http://<board>:<port>/visonic/dump` with the `X-Capture-Token` header (see "Reporting a bug" on the project site). It is redacted on the board, but **read the whole file before you attach it** and remove anything you are not happy to publish. Drag the file here, or paste it.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The ESPHome log around the moment it went wrong (`esphome logs <yaml>`). Read it before you paste it.
+      render: text
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have read the dump and the logs, and they hold no code, panel id, phone number, key, token or Wi-Fi detail.
+          required: true

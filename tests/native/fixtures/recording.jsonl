@@ -1,0 +1,7 @@
+{"description":"Recorded by the mock panel's TCP server on real time.","kind":"recording","name":"tcp","oracle_tag":"esphome-port-oracle-1","pace":"byte","panel_baud":9600,"schema":1}
+{"t_ms":3,"t_us":3120,"ch":"panel","dir":"tx","k":"link","baud":9600,"ctl":"open"}
+{"t_ms":3,"t_us":3410,"ch":"panel","dir":"tx","k":"link","baud":9600,"ctl":"baud"}
+{"t_ms":5,"t_us":5002,"ch":"panel","dir":"tx","hex":"0da2000008000000000000000043120a","baud":9600,"n":1,"raw":true}
+{"t_ms":21,"t_us":21668,"ch":"panel","dir":"rx","hex":"0d0243ba0a","baud":9600,"n":2,"note":"ack 02 43"}
+{"t_ms":900,"t_us":900120,"ch":"note","k":"control","text":"state"}
+{"t_ms":1500,"t_us":1500000,"ch":"panel","dir":"tx","k":"link","baud":0,"ctl":"close"}

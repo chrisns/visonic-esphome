@@ -1,0 +1,41 @@
+{"schema": 1, "kind": "vectors", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "fn": "arb_reply_records", "reflects": "pl31.arbiter.b0_reply_records", "count": 40, "derived_from": "outputs of the reference Python tree at the oracle tag"}
+{"id": "arb-04-0001", "fn": "arb_reply_records", "src": "designed", "frame": "0da5000400210a0d0000000043da0a", "x_ok": false}
+{"id": "arb-04-0002", "fn": "arb_reply_records", "src": "designed", "frame": "0db00135010043d40a", "x_ok": false}
+{"id": "arb-04-0003", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0023509ff08ff046b00040122432d0a", "x_ok": true, "x_n": 1, "x_records": "6b000401"}
+{"id": "arb-04-0004", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0024215ff080c102d0040000800000004000000020001022343ec0a", "x_ok": true, "x_n": 1, "x_records": "2d004000080000000400000002000102"}
+{"id": "arb-04-0005", "fn": "arb_reply_records", "src": "designed", "frame": "0db003", "x_ok": false}
+{"id": "arb-04-0006", "fn": "arb_reply_records", "src": "designed", "frame": "0db00306020d0043f30a", "x_ok": false}
+{"id": "arb-04-0008", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0031707ff08000224352043670a", "x_ok": true, "x_n": 1, "x_records": "2435"}
+{"id": "arb-04-0010", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db003240bff08ff060102030405062443920a", "x_ok": true, "x_n": 1, "x_records": "010203040506"}
+{"id": "arb-04-0011", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db003350043d30a", "x_ok": false}
+{"id": "arb-04-0012", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0033506ff08ff016b2043390a", "x_ok": true, "x_n": 1, "x_records": "6b"}
+{"id": "arb-04-0013", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0033506ff08ff096b0043510a", "x_ok": false}
+{"id": "arb-04-0014", "fn": "arb_reply_records", "src": "designed", "frame": "0db0033509000a", "x_ok": false}
+{"id": "arb-04-0015", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff042d010401b943d10a", "x_ok": true, "x_n": 1, "x_records": "2d010401"}
+{"id": "arb-04-0016", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff0430000401b943cf0a", "x_ok": true, "x_n": 1, "x_records": "30000401"}
+{"id": "arb-04-0017", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff0458000401b943a70a", "x_ok": true, "x_n": 1, "x_records": "58000401"}
+{"id": "arb-04-0018", "fn": "arb_reply_records", "src": "designed", "frame": "0db0033509ff08ff045800041e2143230a", "x_ok": true, "x_n": 1, "x_records": "5800041e"}
+{"id": "arb-04-0019", "fn": "arb_reply_records", "src": "designed", "frame": "0db0033509ff08ff046b00041e2143100a", "x_ok": true, "x_n": 1, "x_records": "6b00041e"}
+{"id": "arb-04-0020", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff05080001123421434c0a", "x_ok": true, "x_n": 1, "x_records": "0800011234"}
+{"id": "arb-04-0021", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db003350aff08ff0554000156782143770a", "x_ok": true, "x_n": 1, "x_records": "5400015678"}
+{"id": "arb-04-0023", "fn": "arb_reply_records", "src": "designed", "frame": "0db0033511ff08ff046b000401ff08ff04580004022243b90a", "x_ok": true, "x_n": 2, "x_records": "6b000401,58000402"}
+{"id": "arb-04-0024", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0033571ff08ff0460000401ff08ff0461000402ff08ff0462000403ff08ff0463000404ff08ff0464000405ff08ff0465000406ff08ff0466000407ff08ff0467000408ff08ff0468000409ff08ff046900040aff08ff046a00040bff08ff046b00040cff08ff046c00040dff08ff046d00040e2243550a", "x_ok": true, "x_n": 14, "x_records": "60000401,61000402,62000403,63000404,64000405,65000406,66000407,67000408,68000409,6900040a,6a00040b,6b00040c,6c00040d,6d00040e"}
+{"id": "arb-04-0025", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034206ff080c012d20435e0a", "x_ok": true, "x_n": 1, "x_records": "2d"}
+{"id": "arb-04-0026", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034213ff080c0e2d004000080000000400000000002343f40a", "x_ok": true, "x_n": 1, "x_records": "2d00400008000000040000000000"}
+{"id": "arb-04-0027", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034214ff080c0f2d00400008000000040009000100012343e70a", "x_ok": true, "x_n": 1, "x_records": "2d0040000800000004000900010001"}
+{"id": "arb-04-0028", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000000020001022343eb0a", "x_ok": true, "x_n": 1, "x_records": "2d004000080000000400000002000102"}
+{"id": "arb-04-0029", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102d0040000800000004000a00020001022343e10a", "x_ok": true, "x_n": 1, "x_records": "2d0040000800000004000a0002000102"}
+{"id": "arb-04-0030", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c102e0040000800000004000000020001022343ea0a", "x_ok": true, "x_n": 1, "x_records": "2e004000080000000400000002000102"}
+{"id": "arb-04-0031", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034215ff080c10360040000800000004000000020001022343e20a", "x_ok": true, "x_n": 1, "x_records": "36004000080000000400000002000102"}
+{"id": "arb-04-0032", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0034219ff080c142d004000080000000400040006000102030405062343c90a", "x_ok": true, "x_n": 1, "x_records": "2d00400008000000040004000600010203040506"}
+{"id": "arb-04-0034", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0035807ff08ff02010220437c0a", "x_ok": true, "x_n": 1, "x_records": "0102"}
+{"id": "arb-04-0035", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff0400000400b943010a", "x_ok": true, "x_n": 1, "x_records": "00000400"}
+{"id": "arb-04-0036", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff042c000446b9438e0a", "x_ok": true, "x_n": 1, "x_records": "2c000446"}
+{"id": "arb-04-0037", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff042d000446b9438d0a", "x_ok": true, "x_n": 1, "x_records": "2d000446"}
+{"id": "arb-04-0038", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff043c000446b9437e0a", "x_ok": true, "x_n": 1, "x_records": "3c000446"}
+{"id": "arb-04-0039", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff043d000446b9437d0a", "x_ok": true, "x_n": 1, "x_records": "3d000446"}
+{"id": "arb-04-0040", "fn": "arb_reply_records", "src": "tests", "frame": "0db0033509ff08ff043e000446b9437c0a", "x_ok": true, "x_n": 1, "x_records": "3e000446"}
+{"id": "arb-04-0041", "fn": "arb_reply_records", "src": "designed", "synthetic": true, "frame": "0db0033512ff08ff046b000401ff08ff0508000412342243c30a", "x_ok": true, "x_n": 2, "x_records": "6b000401,0800041234"}
+{"id": "arb-04-0042", "fn": "arb_reply_records", "src": "tests", "frame": "0db0034214ff080c0f0d00200008000000040000000100461143fd0a", "x_ok": true, "x_n": 1, "x_records": "0d0020000800000004000000010046"}
+{"id": "arb-04-0043", "fn": "arb_reply_records", "src": "tests", "frame": "0db0034214ff080c0f4200200008000000040000000100461143c80a", "x_ok": true, "x_n": 1, "x_records": "420020000800000004000000010046"}
+{"id": "arb-04-0044", "fn": "arb_reply_records", "src": "tests", "frame": "0db0034233ff080c2e0d0020000800000004000000200046495854555245205445585420202020464958545552452054455854202020201143c60a", "x_ok": true, "x_n": 1, "x_records": "0d002000080000000400000020004649585455524520544558542020202046495854555245205445585420202020"}

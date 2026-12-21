@@ -1,0 +1,8 @@
+# EXPECT: names are identity, rename in Home Assistant
+# RULE: SCHEMA
+# A hub entity's name is its unique id in Home Assistant (ha-surface.md section 1).
+packages:
+  base: !include base.yaml
+visonic:
+  entities:
+    last_command: {name: Recent command}

@@ -1,0 +1,9 @@
+{
+  "kind": "boot",
+  "about": "The smallest scenario: both mocks up, the host program boots and passes its own self-test.",
+  "wait_for": "boot self-test: PASS",
+  "timeout_s": 20,
+  "cloud": {
+    "profile": "no_cloud"
+  }
+}

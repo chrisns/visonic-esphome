@@ -1,0 +1,20 @@
+# EXPECT-OK
+# RULE: R20 R22
+# The cloud role on, with everything it needs written out. Curve P-256 is then forced on in the build.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: true
+    allow_write: false
+    allow_download: true
+    allow_images: true
+    allow_code_reads: true
+    allow_mute: false

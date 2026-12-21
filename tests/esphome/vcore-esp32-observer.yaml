@@ -1,0 +1,20 @@
+# The esp32dev skeleton as an observer: the transmit function is compiled out of the core
+# and of the adapter. COMPILE ONLY. `make observer-builds` checks that the firmware image
+# holds no transmit function at all.
+packages:
+  base: !include vcore-esp32.yaml
+
+esphome:
+  name: vcore-esp32-observer
+
+# An observer has no transmit pin at all (rule R19): nothing in the build can then put a
+# byte on the panel line, whatever else the YAML holds.
+uart:
+  tx_pin: !remove
+
+visonic:
+  mode: observer
+  build_layout_probe: false
+  # An observer cannot serve the cloud (rule R19).
+  cloud:
+    enabled: false

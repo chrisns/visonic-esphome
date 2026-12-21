@@ -1,0 +1,8 @@
+# EXPECT: captures.request_queue is not built in this version
+# RULE: SCHEMA
+# The firmware queues no capture requests: any value, 5 included, is refused, not ignored.
+packages:
+  base: !include base.yaml
+visonic:
+  captures:
+    request_queue: 10

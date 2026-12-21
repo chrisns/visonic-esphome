@@ -1,0 +1,10 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# panel.baud: 9600 with the master: the baud command is never sent (USE_VISONIC_NO_BAUD_CHANGE).
+# The UART's own baud_rate stays 9600 (rule R13), whatever panel.baud says.
+packages:
+  base: !include base.yaml
+visonic:
+  run_master: true
+  panel:
+    baud: "9600"

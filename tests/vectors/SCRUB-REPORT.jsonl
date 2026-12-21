@@ -1,0 +1,1429 @@
+{"schema": 1, "kind": "scrub-report", "oracle_tag": "esphome-port-oracle-1", "unit": "distinct inputs recorded from the reference tests"}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "09-with-payload", "count": 1}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "b0-write", "count": 2}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "checksum", "count": 1}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "class-not-allowed", "count": 2}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "length", "count": 3}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "not-one-frame", "count": 4}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "panel-memory", "count": 1}
+{"what": "input", "fn": "arb_classify", "outcome": "dropped", "rule": "read-area-not-reviewed", "count": 1}
+{"what": "input", "fn": "arb_classify", "outcome": "kept", "rule": "allowed", "count": 15}
+{"what": "input", "fn": "arb_classify", "outcome": "kept", "rule": "rewritten", "count": 2}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 8}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "b0-42-table-not-reviewed", "count": 4}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "b0-reply-code-index", "count": 6}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 5}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "checksum", "count": 2}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "not-one-frame", "count": 3}
+{"what": "input", "fn": "arb_is_reply", "outcome": "dropped", "rule": "panel-memory", "count": 2}
+{"what": "input", "fn": "arb_is_reply", "outcome": "kept", "rule": "allowed", "count": 8}
+{"what": "input", "fn": "arb_is_reply", "outcome": "kept", "rule": "rewritten", "count": 10}
+{"what": "input", "fn": "arb_reply_records", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 8}
+{"what": "input", "fn": "arb_reply_records", "outcome": "dropped", "rule": "b0-42-table-not-reviewed", "count": 4}
+{"what": "input", "fn": "arb_reply_records", "outcome": "dropped", "rule": "b0-reply-code-index", "count": 4}
+{"what": "input", "fn": "arb_reply_records", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 2}
+{"what": "input", "fn": "arb_reply_records", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "arb_reply_records", "outcome": "dropped", "rule": "not-one-frame", "count": 2}
+{"what": "input", "fn": "arb_reply_records", "outcome": "kept", "rule": "allowed", "count": 3}
+{"what": "input", "fn": "arb_reply_records", "outcome": "kept", "rule": "rewritten", "count": 9}
+{"what": "input", "fn": "arb_request_items", "outcome": "kept", "rule": "allowed", "count": 8}
+{"what": "input", "fn": "arb_single", "outcome": "dropped", "rule": "b0-write", "count": 2}
+{"what": "input", "fn": "arb_single", "outcome": "dropped", "rule": "class-not-allowed", "count": 1}
+{"what": "input", "fn": "arb_single", "outcome": "dropped", "rule": "not-one-frame", "count": 1}
+{"what": "input", "fn": "arb_single", "outcome": "dropped", "rule": "read-area-not-reviewed", "count": 1}
+{"what": "input", "fn": "arb_single", "outcome": "kept", "rule": "allowed", "count": 15}
+{"what": "input", "fn": "arb_single", "outcome": "kept", "rule": "rewritten", "count": 1}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "09-with-payload", "count": 1}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 8}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "b0-42-table-not-reviewed", "count": 4}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "b0-reply-code-index", "count": 4}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 4}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "b0-write", "count": 1}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "class-not-allowed", "count": 2}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "length", "count": 3}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "not-one-frame", "count": 8}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "panel-memory", "count": 6}
+{"what": "input", "fn": "codec_checksum", "outcome": "dropped", "rule": "read-area-not-reviewed", "count": 1}
+{"what": "input", "fn": "codec_checksum", "outcome": "kept", "rule": "allowed", "count": 13}
+{"what": "input", "fn": "codec_checksum", "outcome": "kept", "rule": "rewritten", "count": 10}
+{"what": "input", "fn": "codec_cloud_build", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 1}
+{"what": "input", "fn": "codec_cloud_build", "outcome": "dropped", "rule": "not-a-frame", "count": 3}
+{"what": "input", "fn": "codec_cloud_build", "outcome": "kept", "rule": "allowed", "count": 9}
+{"what": "input", "fn": "codec_cloud_build", "outcome": "kept", "rule": "rewritten", "count": 7}
+{"what": "input", "fn": "codec_cloud_parse", "outcome": "dropped", "rule": "cloud-encrypted", "count": 5}
+{"what": "input", "fn": "codec_cloud_parse", "outcome": "dropped", "rule": "cloud-length-or-crc", "count": 8}
+{"what": "input", "fn": "codec_cloud_parse", "outcome": "kept", "rule": "rewritten", "count": 6}
+{"what": "input", "fn": "codec_cloud_reader", "outcome": "dropped", "rule": "bytes-not-verifiable", "count": 20}
+{"what": "input", "fn": "codec_crc16", "outcome": "dropped", "rule": "bytes-not-verifiable", "count": 9}
+{"what": "input", "fn": "codec_frame_valid", "outcome": "dropped", "rule": "checksum", "count": 232}
+{"what": "input", "fn": "codec_frame_valid", "outcome": "dropped", "rule": "not-one-frame", "count": 3}
+{"what": "input", "fn": "codec_frame_valid", "outcome": "kept", "rule": "allowed", "count": 2}
+{"what": "input", "fn": "codec_id_ahead", "outcome": "kept", "rule": "allowed", "count": 4}
+{"what": "input", "fn": "codec_next_id", "outcome": "kept", "rule": "allowed", "count": 2}
+{"what": "input", "fn": "codec_panel_reader", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 89}
+{"what": "input", "fn": "codec_panel_reader", "outcome": "dropped", "rule": "bytes-outside-a-valid-frame", "count": 13}
+{"what": "input", "fn": "codec_panel_reader", "outcome": "dropped", "rule": "checksum", "count": 3}
+{"what": "input", "fn": "codec_panel_reader", "outcome": "dropped", "rule": "image-data", "count": 1}
+{"what": "input", "fn": "codec_panel_reader", "outcome": "kept", "rule": "allowed", "count": 2}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 8}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "b0-42-table-not-reviewed", "count": 4}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "b0-reply-code-index", "count": 4}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 2}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "b0-write", "count": 2}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "checksum", "count": 1}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "image-data", "count": 3}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "not-a-frame", "count": 3}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "not-one-frame", "count": 5}
+{"what": "input", "fn": "codec_redact", "outcome": "dropped", "rule": "panel-memory", "count": 3}
+{"what": "input", "fn": "codec_redact", "outcome": "kept", "rule": "allowed", "count": 27}
+{"what": "input", "fn": "codec_redact", "outcome": "kept", "rule": "rewritten", "count": 11}
+{"what": "input", "fn": "film_assembler", "outcome": "dropped", "rule": "image-data", "count": 5}
+{"what": "input", "fn": "film_body", "outcome": "dropped", "rule": "http-body-never-copied", "count": 2}
+{"what": "input", "fn": "film_camera", "outcome": "kept", "rule": "allowed", "count": 3}
+{"what": "input", "fn": "film_crc", "outcome": "dropped", "rule": "checksum", "count": 3}
+{"what": "input", "fn": "frm_build", "outcome": "dropped", "rule": "bytes-not-verifiable", "count": 7}
+{"what": "input", "fn": "frm_build", "outcome": "dropped", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_build", "outcome": "dropped", "rule": "not-one-frame", "count": 2}
+{"what": "input", "fn": "frm_build", "outcome": "dropped", "rule": "panel-memory", "count": 45}
+{"what": "input", "fn": "frm_build", "outcome": "kept", "rule": "allowed", "count": 6}
+{"what": "input", "fn": "frm_build_b0", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 1}
+{"what": "input", "fn": "frm_build_b0", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 2}
+{"what": "input", "fn": "frm_build_b0", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_build_b0", "outcome": "dropped", "rule": "bytes-not-verifiable", "count": 2}
+{"what": "input", "fn": "frm_build_b0", "outcome": "kept", "rule": "allowed", "count": 2}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "09-with-payload", "count": 8}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "b0-write", "count": 2}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "class-not-allowed", "count": 1357}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "f4-subtype-not-allowed", "count": 10}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "length", "count": 53}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "not-a-frame", "count": 1}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "not-one-frame", "count": 558}
+{"what": "input", "fn": "frm_checksum", "outcome": "dropped", "rule": "panel-memory", "count": 14}
+{"what": "input", "fn": "frm_checksum", "outcome": "kept", "rule": "allowed", "count": 8}
+{"what": "input", "fn": "frm_delete", "outcome": "dropped", "rule": "b0-write", "count": 9377}
+{"what": "input", "fn": "frm_delete", "outcome": "dropped", "rule": "not-representable", "count": 4}
+{"what": "input", "fn": "frm_enrol", "outcome": "dropped", "rule": "b0-write", "count": 9377}
+{"what": "input", "fn": "frm_enrol", "outcome": "dropped", "rule": "not-representable", "count": 5}
+{"what": "input", "fn": "frm_index_read", "outcome": "kept", "rule": "allowed", "count": 4}
+{"what": "input", "fn": "frm_index_reply", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 1}
+{"what": "input", "fn": "frm_index_reply", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_index_reply", "outcome": "dropped", "rule": "not-a-frame", "count": 1}
+{"what": "input", "fn": "frm_index_reply", "outcome": "dropped", "rule": "panel-memory", "count": 1}
+{"what": "input", "fn": "frm_index_reply", "outcome": "kept", "rule": "allowed", "count": 7}
+{"what": "input", "fn": "frm_index_reply", "outcome": "kept", "rule": "rewritten", "count": 1}
+{"what": "input", "fn": "frm_index_write", "outcome": "dropped", "rule": "b0-write", "count": 261}
+{"what": "input", "fn": "frm_index_write", "outcome": "dropped", "rule": "not-representable", "count": 1}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 2}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "b0-write", "count": 6}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "checksum", "count": 3818}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "class-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "not-a-frame", "count": 514}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "not-one-frame", "count": 2}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "panel-memory", "count": 20}
+{"what": "input", "fn": "frm_is_valid", "outcome": "dropped", "rule": "read-area-not-reviewed", "count": 3}
+{"what": "input", "fn": "frm_is_valid", "outcome": "kept", "rule": "allowed", "count": 24}
+{"what": "input", "fn": "frm_is_valid", "outcome": "kept", "rule": "rewritten", "count": 3}
+{"what": "input", "fn": "frm_parse_3c", "outcome": "dropped", "rule": "not-a-frame", "count": 1}
+{"what": "input", "fn": "frm_parse_3c", "outcome": "dropped", "rule": "panel-memory", "count": 1}
+{"what": "input", "fn": "frm_parse_3c", "outcome": "kept", "rule": "allowed", "count": 1}
+{"what": "input", "fn": "frm_parse_3f", "outcome": "dropped", "rule": "not-a-frame", "count": 2}
+{"what": "input", "fn": "frm_parse_3f", "outcome": "dropped", "rule": "panel-memory", "count": 3}
+{"what": "input", "fn": "frm_parse_3f", "outcome": "kept", "rule": "allowed", "count": 2}
+{"what": "input", "fn": "frm_parse_b0", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_parse_b0", "outcome": "dropped", "rule": "b0-write", "count": 1}
+{"what": "input", "fn": "frm_parse_b0", "outcome": "dropped", "rule": "not-a-frame", "count": 2}
+{"what": "input", "fn": "frm_parse_b0", "outcome": "kept", "rule": "allowed", "count": 4}
+{"what": "input", "fn": "frm_parse_b0", "outcome": "kept", "rule": "rewritten", "count": 1}
+{"what": "input", "fn": "frm_partition", "outcome": "dropped", "rule": "b0-write", "count": 9376}
+{"what": "input", "fn": "frm_partition", "outcome": "dropped", "rule": "not-representable", "count": 4}
+{"what": "input", "fn": "frm_predicates", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_predicates", "outcome": "dropped", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "input", "fn": "frm_predicates", "outcome": "dropped", "rule": "not-a-frame", "count": 2}
+{"what": "input", "fn": "frm_predicates", "outcome": "dropped", "rule": "not-one-frame", "count": 2}
+{"what": "input", "fn": "frm_predicates", "outcome": "dropped", "rule": "panel-memory", "count": 4}
+{"what": "input", "fn": "frm_predicates", "outcome": "kept", "rule": "allowed", "count": 8}
+{"what": "input", "fn": "frm_read_req", "outcome": "dropped", "rule": "not-representable", "count": 2}
+{"what": "input", "fn": "frm_read_req", "outcome": "dropped", "rule": "output:read-area-not-reviewed", "count": 3}
+{"what": "input", "fn": "frm_read_req", "outcome": "kept", "rule": "allowed", "count": 6}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "b0-35-index-not-reviewed", "count": 1}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 83}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "b0-write", "count": 208}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "bytes-outside-a-valid-frame", "count": 1083}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "checksum", "count": 3349}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "not-one-frame", "count": 16}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "panel-memory", "count": 704}
+{"what": "input", "fn": "frm_reader", "outcome": "dropped", "rule": "read-area-not-reviewed", "count": 62}
+{"what": "input", "fn": "frm_reader", "outcome": "kept", "rule": "allowed", "count": 536}
+{"what": "input", "fn": "frm_reader", "outcome": "kept", "rule": "rewritten", "count": 72}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "09-with-payload", "count": 1}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 1}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "b0-reply-sub-not-allowed", "count": 3}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "b0-write", "count": 28655}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "checksum", "count": 16}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "not-a-frame", "count": 7717}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "not-representable", "count": 4}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "panel-memory", "count": 54}
+{"what": "input", "fn": "frm_redact", "outcome": "dropped", "rule": "read-area-not-reviewed", "count": 3}
+{"what": "input", "fn": "frm_redact", "outcome": "kept", "rule": "allowed", "count": 28}
+{"what": "input", "fn": "frm_redact", "outcome": "kept", "rule": "rewritten", "count": 4}
+{"what": "input", "fn": "frm_table_read", "outcome": "kept", "rule": "allowed", "count": 4}
+{"what": "input", "fn": "frm_table_reply", "outcome": "dropped", "rule": "b0-reply-records-unparsed", "count": 1}
+{"what": "input", "fn": "frm_table_reply", "outcome": "dropped", "rule": "not-a-frame", "count": 1}
+{"what": "input", "fn": "frm_table_reply", "outcome": "kept", "rule": "allowed", "count": 4}
+{"what": "input", "fn": "frm_table_reply", "outcome": "kept", "rule": "rewritten", "count": 3}
+{"what": "input", "fn": "frm_table_write", "outcome": "dropped", "rule": "b0-write", "count": 260}
+{"what": "input", "fn": "frm_table_write", "outcome": "dropped", "rule": "not-representable", "count": 1}
+{"what": "input", "fn": "frm_write_req", "outcome": "dropped", "rule": "panel-memory", "count": 9}
+{"what": "input", "fn": "ka_interval", "outcome": "dropped", "rule": "http-body-never-copied", "count": 13}
+{"what": "input", "fn": "ka_interval", "outcome": "dropped", "rule": "not-representable", "count": 1}
+{"what": "input", "fn": "sess_payload", "outcome": "dropped", "rule": "b0-write", "count": 2}
+{"what": "input", "fn": "sess_payload", "outcome": "dropped", "rule": "checksum", "count": 1}
+{"what": "input", "fn": "sess_payload", "outcome": "kept", "rule": "allowed", "count": 17}
+{"what": "input", "fn": "sess_payload", "outcome": "kept", "rule": "rewritten", "count": 1}
+{"what": "input", "fn": "sess_update_reply", "outcome": "dropped", "rule": "not-representable", "count": 1}
+{"what": "input", "fn": "sess_update_reply", "outcome": "kept", "rule": "allowed", "count": 1}
+{"what": "input", "fn": "smap_decode", "outcome": "dropped", "rule": "device-id-value", "count": 3}
+{"what": "input", "fn": "smap_decode", "outcome": "dropped", "rule": "free-text-value", "count": 4}
+{"what": "input", "fn": "smap_decode", "outcome": "dropped", "rule": "network-setting-value", "count": 2}
+{"what": "input", "fn": "smap_decode", "outcome": "dropped", "rule": "not-representable", "count": 1}
+{"what": "input", "fn": "smap_decode", "outcome": "dropped", "rule": "sensitive-setting-value", "count": 35}
+{"what": "input", "fn": "smap_decode", "outcome": "kept", "rule": "allowed", "count": 299}
+{"what": "input", "fn": "smap_encode", "outcome": "dropped", "rule": "device-id-value", "count": 1}
+{"what": "input", "fn": "smap_encode", "outcome": "dropped", "rule": "free-text-value", "count": 5}
+{"what": "input", "fn": "smap_encode", "outcome": "dropped", "rule": "network-setting-value", "count": 1}
+{"what": "input", "fn": "smap_encode", "outcome": "dropped", "rule": "not-representable", "count": 15851}
+{"what": "input", "fn": "smap_encode", "outcome": "dropped", "rule": "sensitive-setting-value", "count": 21}
+{"what": "input", "fn": "smap_encode", "outcome": "kept", "rule": "allowed", "count": 682}
+{"what": "input", "fn": "smap_filename", "outcome": "kept", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "00", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "00", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "00", "outcome": "drop", "rule": "not-one-frame", "count": 9}
+{"what": "frame", "class": "01", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "01", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "01", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "01", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (10 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "02 (11 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (122 bytes)", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "02 (13 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (14 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (141 bytes)", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (150 bytes)", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (151 bytes)", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "02 (165 bytes)", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (17 bytes)", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "02 (174 bytes)", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (18 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (20 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (21 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "02 (210 bytes)", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "02 (23 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (25 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (26 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "02 (266 bytes)", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (27 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (287 bytes)", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "02 (3 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "02 (30 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "02 (31 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (38 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (39 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (4 bytes)", "outcome": "drop", "rule": "checksum", "count": 3}
+{"what": "frame", "class": "02 (4 bytes)", "outcome": "keep", "rule": "allowed", "count": 2}
+{"what": "frame", "class": "02 (5 bytes)", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "02 (5 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "02 (5 bytes)", "outcome": "keep", "rule": "allowed", "count": 2}
+{"what": "frame", "class": "02 (6 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "02 (7 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "02 (8 bytes)", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "02 (8 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "02 (80 bytes)", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "02 (84 bytes)", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "02 (9 bytes)", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "02 (94 bytes)", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "03", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "03", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "03", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "03", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "04", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "04", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "04", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "04", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "05", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "05", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "05", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "05", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "06", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "06", "outcome": "drop", "rule": "length", "count": 5}
+{"what": "frame", "class": "06", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "06", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "06", "outcome": "keep", "rule": "allowed", "count": 2}
+{"what": "frame", "class": "07", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "07", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "07", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "07", "outcome": "keep", "rule": "allowed", "count": 5}
+{"what": "frame", "class": "08", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "08", "outcome": "drop", "rule": "length", "count": 1}
+{"what": "frame", "class": "08", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "08", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "08", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "09", "outcome": "drop", "rule": "09-with-payload", "count": 9}
+{"what": "frame", "class": "09", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "09", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "09", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "09", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "0a", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "0a", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "0a", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "0a", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "0b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "0b", "outcome": "drop", "rule": "length", "count": 4}
+{"what": "frame", "class": "0b", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "0b", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "0b", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "0c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "0c", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "0c", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "0c", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "0d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "0d", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "0d", "outcome": "drop", "rule": "not-a-frame", "count": 20}
+{"what": "frame", "class": "0d", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "0e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "0e", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "0e", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "0e", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "0f", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "0f", "outcome": "drop", "rule": "length", "count": 5}
+{"what": "frame", "class": "0f", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "0f", "outcome": "drop", "rule": "not-one-frame", "count": 6}
+{"what": "frame", "class": "0f", "outcome": "keep", "rule": "allowed", "count": 2}
+{"what": "frame", "class": "10", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "10", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "10", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "10", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "11", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "11", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "11", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "11", "outcome": "drop", "rule": "not-one-frame", "count": 6}
+{"what": "frame", "class": "12", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "12", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "12", "outcome": "drop", "rule": "not-a-frame", "count": 16}
+{"what": "frame", "class": "12", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "13", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "13", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "13", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "14", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "14", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "14", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "14", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "15", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "15", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "15", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "15", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "16", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "16", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "16", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "17", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "17", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "17", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "18", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "18", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "18", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "18", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "19", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "19", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "19", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "19", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "1a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "1a", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "1a", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "1b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "1b", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "1b", "outcome": "drop", "rule": "not-a-frame", "count": 37}
+{"what": "frame", "class": "1c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "1c", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "1c", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "1c", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "1d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "1d", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "1d", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "1d", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "1e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "1e", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "1e", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "1e", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "1f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "1f", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "1f", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "1f", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "20", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "20", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "20", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "20", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "21", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "21", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "21", "outcome": "drop", "rule": "not-a-frame", "count": 39}
+{"what": "frame", "class": "21", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "22", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "22", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "22", "outcome": "drop", "rule": "not-one-frame", "count": 6}
+{"what": "frame", "class": "23", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "23", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "23", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "23", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "24", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "24", "outcome": "drop", "rule": "length", "count": 9}
+{"what": "frame", "class": "24", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "24", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "24", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "24", "outcome": "rewrite", "rule": "code-field", "count": 1}
+{"what": "frame", "class": "25", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "25", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "25", "outcome": "drop", "rule": "not-one-frame", "count": 7}
+{"what": "frame", "class": "26", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "26", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "26", "outcome": "drop", "rule": "not-a-frame", "count": 18}
+{"what": "frame", "class": "27", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "27", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "27", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "27", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "28", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "28", "outcome": "drop", "rule": "class-not-allowed", "count": 10}
+{"what": "frame", "class": "28", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "28", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "29", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "29", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "29", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "29", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "2a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "2a", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "2a", "outcome": "drop", "rule": "not-a-frame", "count": 19}
+{"what": "frame", "class": "2a", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "2b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "2b", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "2b", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "2b", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "2c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "2c", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "2c", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "2d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "2d", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "2d", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "2e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "2e", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "2e", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "2e", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "2f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "2f", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "2f", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "2f", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "30", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "30", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "30", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "30", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "31", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "31", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "31", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "32", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "32", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "32", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "32", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "33", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "33", "outcome": "drop", "rule": "not-a-frame", "count": 37}
+{"what": "frame", "class": "33", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "34", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "34", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "34", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "34", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "35", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "35", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "35", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "35", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "36", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "36", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "36", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "37", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "37", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "37", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "37", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "38", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "38", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "38", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "39", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "39", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "39", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "3a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "3a", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "3a", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "3a", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "3b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "3b", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "3b", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "3b", "outcome": "drop", "rule": "panel-memory", "count": 13}
+{"what": "frame", "class": "3c", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "3c", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "3c", "outcome": "drop", "rule": "not-one-frame", "count": 11}
+{"what": "frame", "class": "3c", "outcome": "keep", "rule": "allowed", "count": 4}
+{"what": "frame", "class": "3d", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "3d", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "3d", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "3d", "outcome": "drop", "rule": "panel-memory", "count": 29}
+{"what": "frame", "class": "3e", "outcome": "drop", "rule": "checksum", "count": 13}
+{"what": "frame", "class": "3e", "outcome": "drop", "rule": "length", "count": 12}
+{"what": "frame", "class": "3e", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "3e", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "3e", "outcome": "drop", "rule": "read-area-not-reviewed", "count": 5}
+{"what": "frame", "class": "3e", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "3f", "outcome": "drop", "rule": "checksum", "count": 3556}
+{"what": "frame", "class": "3f", "outcome": "drop", "rule": "not-a-frame", "count": 552}
+{"what": "frame", "class": "3f", "outcome": "drop", "rule": "not-one-frame", "count": 11}
+{"what": "frame", "class": "3f", "outcome": "drop", "rule": "panel-memory", "count": 45}
+{"what": "frame", "class": "40", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "40", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "40", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "41", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "41", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "41", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "41", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "42", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "42", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "42", "outcome": "drop", "rule": "not-a-frame", "count": 36}
+{"what": "frame", "class": "42", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "43", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "43", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "43", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "43", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "44", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "44", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "44", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "45", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "45", "outcome": "drop", "rule": "class-not-allowed", "count": 12}
+{"what": "frame", "class": "45", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "45", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "46", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "46", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "46", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "46", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "47", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "47", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "47", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "48", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "48", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "48", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "48", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "49", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "49", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "49", "outcome": "drop", "rule": "not-a-frame", "count": 24}
+{"what": "frame", "class": "49", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "4a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "4a", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "4a", "outcome": "drop", "rule": "not-a-frame", "count": 24}
+{"what": "frame", "class": "4a", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "4b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "4b", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "4b", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "4c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "4c", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "4c", "outcome": "drop", "rule": "not-a-frame", "count": 36}
+{"what": "frame", "class": "4c", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "4d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "4d", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "4d", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "4d", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "4e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "4e", "outcome": "drop", "rule": "class-not-allowed", "count": 10}
+{"what": "frame", "class": "4e", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "4e", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "4f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "4f", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "4f", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "4f", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "50", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "50", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "50", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "51", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "51", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "51", "outcome": "drop", "rule": "not-a-frame", "count": 24}
+{"what": "frame", "class": "51", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "52", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "52", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "52", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "52", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "53", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "53", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "53", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "53", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "54", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "54", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "54", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "54", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "55", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "55", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "55", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "55", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "56", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "56", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "56", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "56", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "57", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "57", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "57", "outcome": "drop", "rule": "not-a-frame", "count": 52}
+{"what": "frame", "class": "57", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "58", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "58", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "58", "outcome": "drop", "rule": "not-a-frame", "count": 21}
+{"what": "frame", "class": "58", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "59", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "59", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "59", "outcome": "drop", "rule": "not-a-frame", "count": 37}
+{"what": "frame", "class": "59", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "5a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "5a", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "5a", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "5a", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "5b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "5b", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "5b", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "5b", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "5c", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "5c", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "5c", "outcome": "drop", "rule": "not-a-frame", "count": 21}
+{"what": "frame", "class": "5c", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "5d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "5d", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "5d", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "5d", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "5e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "5e", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "5e", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "5f", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "5f", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "5f", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "5f", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "60", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "60", "outcome": "drop", "rule": "class-not-allowed", "count": 10}
+{"what": "frame", "class": "60", "outcome": "drop", "rule": "not-a-frame", "count": 21}
+{"what": "frame", "class": "60", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "61", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "61", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "61", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "62", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "62", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "62", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "62", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "63", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "63", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "63", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "63", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "64", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "64", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "64", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "65", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "65", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "65", "outcome": "drop", "rule": "not-a-frame", "count": 24}
+{"what": "frame", "class": "66", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "66", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "66", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "66", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "67", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "67", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "67", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "67", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "68", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "68", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "68", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "68", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "69", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "69", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "69", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "69", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "6a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "6a", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "6a", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "6a", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "6b", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "6b", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "6b", "outcome": "drop", "rule": "not-a-frame", "count": 36}
+{"what": "frame", "class": "6b", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "6c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "6c", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "6c", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "6c", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "6d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "6d", "outcome": "drop", "rule": "class-not-allowed", "count": 10}
+{"what": "frame", "class": "6d", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "6d", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "6e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "6e", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "6e", "outcome": "drop", "rule": "not-a-frame", "count": 24}
+{"what": "frame", "class": "6e", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "6f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "6f", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "6f", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "70", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "70", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "70", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "70", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "71", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "71", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "71", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "71", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "72", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "72", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "72", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "72", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "73", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "73", "outcome": "drop", "rule": "class-not-allowed", "count": 1}
+{"what": "frame", "class": "73", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "73", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "74", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "74", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "74", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "74", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "75", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "75", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "75", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "75", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "76", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "76", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "76", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "76", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "77", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "77", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "77", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "77", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "78", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "78", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "78", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "78", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "79", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "79", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "79", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "7a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "7a", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "7a", "outcome": "drop", "rule": "not-a-frame", "count": 20}
+{"what": "frame", "class": "7a", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "7b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "7b", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "7b", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "7b", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "7c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "7c", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "7c", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "7c", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "7d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "7d", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "7d", "outcome": "drop", "rule": "not-a-frame", "count": 41}
+{"what": "frame", "class": "7d", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "7e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "7e", "outcome": "drop", "rule": "class-not-allowed", "count": 12}
+{"what": "frame", "class": "7e", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "7e", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "7f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "7f", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "7f", "outcome": "drop", "rule": "not-a-frame", "count": 37}
+{"what": "frame", "class": "7f", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "80", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "80", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "80", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "80", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "81", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "81", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "81", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "81", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "82", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "82", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "82", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "82", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "83", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "83", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "83", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "84", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "84", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "84", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "84", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "85", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "85", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "85", "outcome": "drop", "rule": "not-a-frame", "count": 37}
+{"what": "frame", "class": "85", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "86", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "86", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "86", "outcome": "drop", "rule": "not-a-frame", "count": 24}
+{"what": "frame", "class": "87", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "87", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "87", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "87", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "88", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "88", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "88", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "88", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "89", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "89", "outcome": "drop", "rule": "class-not-allowed", "count": 14}
+{"what": "frame", "class": "89", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "89", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "8a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "8a", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "8a", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "8a", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "8b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "8b", "outcome": "drop", "rule": "class-not-allowed", "count": 12}
+{"what": "frame", "class": "8b", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "8c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "8c", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "8c", "outcome": "drop", "rule": "not-a-frame", "count": 19}
+{"what": "frame", "class": "8c", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "8d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "8d", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "8d", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "8d", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "8e", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "8e", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "8e", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "8e", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "8f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "8f", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "8f", "outcome": "drop", "rule": "not-a-frame", "count": 42}
+{"what": "frame", "class": "8f", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "90", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "90", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "90", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "90", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "91", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "91", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "91", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "91", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "92", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "92", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "92", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "92", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "93", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "93", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "93", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "93", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "94", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "94", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "94", "outcome": "drop", "rule": "not-a-frame", "count": 38}
+{"what": "frame", "class": "94", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "95", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "95", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "95", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "95", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "96", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "96", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "96", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "96", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "97", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "97", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "97", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "98", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "98", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "98", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "98", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "99", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "99", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "99", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "9a", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "9a", "outcome": "drop", "rule": "class-not-allowed", "count": 1}
+{"what": "frame", "class": "9a", "outcome": "drop", "rule": "not-a-frame", "count": 36}
+{"what": "frame", "class": "9a", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "9b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "9b", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "9b", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "9b", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "9c", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "9c", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "9c", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "9d", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "9d", "outcome": "drop", "rule": "class-not-allowed", "count": 13}
+{"what": "frame", "class": "9d", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "9e", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "9e", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "9e", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "9e", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "9f", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "9f", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "9f", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "9f", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "a0", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a0", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "a0", "outcome": "drop", "rule": "not-one-frame", "count": 7}
+{"what": "frame", "class": "a1", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a1", "outcome": "drop", "rule": "length", "count": 5}
+{"what": "frame", "class": "a1", "outcome": "drop", "rule": "not-a-frame", "count": 38}
+{"what": "frame", "class": "a1", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "a1", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "a1", "outcome": "rewrite", "rule": "code-field", "count": 1}
+{"what": "frame", "class": "a2", "outcome": "drop", "rule": "checksum", "count": 234}
+{"what": "frame", "class": "a2", "outcome": "drop", "rule": "length", "count": 9}
+{"what": "frame", "class": "a2", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "a2", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "a2", "outcome": "keep", "rule": "allowed", "count": 2}
+{"what": "frame", "class": "a3", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "a3", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "a3", "outcome": "drop", "rule": "not-one-frame", "count": 12}
+{"what": "frame", "class": "a4", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a4", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "a4", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "a4", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "a5", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "a5 00", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 03", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 04", "outcome": "drop", "rule": "checksum", "count": 14}
+{"what": "frame", "class": "a5 04", "outcome": "keep", "rule": "allowed", "count": 5}
+{"what": "frame", "class": "a5 0d", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "a5 14", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 22", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 24", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 30", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 3f", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 40", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 4e", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 52", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 54", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 74", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 7e", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 83", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "a5 84", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a5 94", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 b8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a5 ba", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 c3", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "a5 d5", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 d9", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 df", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 ed", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a5 f1", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 f3", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "a5 fc", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "a6", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a6", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "a6", "outcome": "drop", "rule": "not-one-frame", "count": 7}
+{"what": "frame", "class": "a7", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a7", "outcome": "drop", "rule": "not-a-frame", "count": 39}
+{"what": "frame", "class": "a7", "outcome": "drop", "rule": "not-one-frame", "count": 11}
+{"what": "frame", "class": "a7", "outcome": "keep", "rule": "allowed", "count": 3}
+{"what": "frame", "class": "a8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a8", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "a8", "outcome": "drop", "rule": "not-a-frame", "count": 39}
+{"what": "frame", "class": "a8", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "a9", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "a9", "outcome": "drop", "rule": "class-not-allowed", "count": 10}
+{"what": "frame", "class": "a9", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "aa", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "aa", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "aa", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "aa", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "ab", "outcome": "drop", "rule": "not-a-frame", "count": 4}
+{"what": "frame", "class": "ab 00", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 03", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "ab 04", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab 05", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "ab 0a", "outcome": "rewrite", "rule": "code-field", "count": 1}
+{"what": "frame", "class": "ab 11", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 1c", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab 22", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 23", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 26", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 28", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 35", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab 37", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 3a", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 4b", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 4d", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 60", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab 64", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 72", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 78", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 79", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 7e", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 81", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 85", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 8b", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab 8b", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab 92", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab a1", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab a4", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab a6", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab a7", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab ac", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab b0", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab bc", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ab c1", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab ca", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab cd", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab d0", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ab ea", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ab ed", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ac", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ac", "outcome": "drop", "rule": "not-a-frame", "count": 21}
+{"what": "frame", "class": "ac", "outcome": "drop", "rule": "not-one-frame", "count": 7}
+{"what": "frame", "class": "ad", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "ad 02", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 0a", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad 0a", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "ad 0b", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ad 0b", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "ad 0c", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 0d", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "ad 0d", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "ad 1b", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 23", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 30", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad 39", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 50", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 53", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 61", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 64", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 6c", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 70", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 77", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 7a", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 7d", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 7f", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 92", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 95", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad 96", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad 9c", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad a3", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad aa", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad af", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad be", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad be", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad c6", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad cf", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad d3", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad e1", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad e6", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad e7", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ad ea", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ad fd", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad fe", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ad ff", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "ae", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ae", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "ae", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "af", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "af", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "af", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "af", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b0", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "b0 type 00 cmd 25", "outcome": "drop", "rule": "b0-write", "count": 9369}
+{"what": "frame", "class": "b0 type 00 cmd 35", "outcome": "drop", "rule": "b0-write", "count": 259}
+{"what": "frame", "class": "b0 type 00 cmd 42", "outcome": "drop", "rule": "b0-write", "count": 9626}
+{"what": "frame", "class": "b0 type 00 cmd 47", "outcome": "drop", "rule": "b0-write", "count": 1}
+{"what": "frame", "class": "b0 type 01 cmd 0c", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 01 cmd 17", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 01 cmd 24", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 01 cmd 25", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 01 cmd 35", "outcome": "keep", "rule": "allowed", "count": 5}
+{"what": "frame", "class": "b0 type 01 cmd 42", "outcome": "keep", "rule": "allowed", "count": 4}
+{"what": "frame", "class": "b0 type 01 cmd 6a", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 02 cmd 42", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "b0 type 03 cmd 06", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 0d", "outcome": "drop", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 0f", "outcome": "drop", "rule": "b0-reply-sub-not-allowed", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 24", "outcome": "drop", "rule": "b0-reply-records-unparsed", "count": 3}
+{"what": "frame", "class": "b0 type 03 cmd 24", "outcome": "rewrite", "rule": "clock-field", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 25", "outcome": "drop", "rule": "b0-reply-sub-not-allowed", "count": 2}
+{"what": "frame", "class": "b0 type 03 cmd 25", "outcome": "drop", "rule": "checksum", "count": 9}
+{"what": "frame", "class": "b0 type 03 cmd 25", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 35", "outcome": "drop", "rule": "b0-35-index-not-reviewed", "count": 9}
+{"what": "frame", "class": "b0 type 03 cmd 35", "outcome": "drop", "rule": "b0-reply-code-index", "count": 4}
+{"what": "frame", "class": "b0 type 03 cmd 35", "outcome": "keep", "rule": "allowed", "count": 4}
+{"what": "frame", "class": "b0 type 03 cmd 35", "outcome": "rewrite", "rule": "setting-value", "count": 6}
+{"what": "frame", "class": "b0 type 03 cmd 42", "outcome": "drop", "rule": "b0-42-table-not-reviewed", "count": 4}
+{"what": "frame", "class": "b0 type 03 cmd 42", "outcome": "drop", "rule": "b0-reply-records-unparsed", "count": 2}
+{"what": "frame", "class": "b0 type 03 cmd 42", "outcome": "rewrite", "rule": "setting-value", "count": 5}
+{"what": "frame", "class": "b0 type 03 cmd 51", "outcome": "drop", "rule": "b0-reply-records-unparsed", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 51", "outcome": "keep", "rule": "allowed", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd 6c", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 03 cmd a5", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b0 type 04 cmd 25", "outcome": "drop", "rule": "b0-write", "count": 9369}
+{"what": "frame", "class": "b0 type 07 cmd d7", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 0f cmd 53", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 19 cmd ec", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 1c cmd f7", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 1e cmd ae", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 21 cmd 60", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 23 cmd 5c", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 2a cmd 5a", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 2a cmd b7", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b0 type 2c cmd b2", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 32 cmd 74", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b0 type 39 cmd 58", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 3a cmd 09", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 3c cmd a4", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 3d cmd 06", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 3f cmd 39", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b0 type 3f cmd 40", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 47 cmd 54", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 52 cmd 6b", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type 58 cmd 22", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b0 type 83 cmd 25", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b0 type a1 cmd 0a", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type ae cmd 7f", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type cc cmd e0", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type d7 cmd a7", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type d7 cmd de", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type da cmd e2", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b0 type e1 cmd ac", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "b0 type ea cmd b8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b1", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b1", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "b1", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "b1", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b2", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b2", "outcome": "drop", "rule": "class-not-allowed", "count": 13}
+{"what": "frame", "class": "b2", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "b3", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b3", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "b3", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "b3", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b4", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b4", "outcome": "drop", "rule": "class-not-allowed", "count": 13}
+{"what": "frame", "class": "b4", "outcome": "drop", "rule": "not-a-frame", "count": 12}
+{"what": "frame", "class": "b5", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b5", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "b5", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "b5", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b6", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b6", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "b6", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "b6", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "b7", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b7", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "b7", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "b7", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "b8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b8", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "b8", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "b8", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "b9", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "b9", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "b9", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "b9", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ba", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ba", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "ba", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "bb", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "bb", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "bb", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "bc", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "bc", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "bc", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "bc", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "bd", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "bd", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "bd", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "be", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "be", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "be", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "be", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "bf", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "bf", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "bf", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "c0", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "c0", "outcome": "drop", "rule": "not-a-frame", "count": 21}
+{"what": "frame", "class": "c0", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "c1", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c1", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "c1", "outcome": "drop", "rule": "not-a-frame", "count": 26}
+{"what": "frame", "class": "c1", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "c2", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c2", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "c2", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "c2", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "c3", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c3", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "c3", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "c3", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "c4", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "c4", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "c4", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "c4", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "c5", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c5", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "c5", "outcome": "drop", "rule": "not-a-frame", "count": 40}
+{"what": "frame", "class": "c6", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c6", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "c6", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "c7", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c7", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "c7", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "c7", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "c8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c8", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "c8", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "c8", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "c9", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "c9", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "c9", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "c9", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ca", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ca", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "ca", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "ca", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "cb", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "cb", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "cb", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "cb", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "cc", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "cc", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "cc", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "cc", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "cd", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "cd", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "cd", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "cd", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ce", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ce", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "ce", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "cf", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "cf", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "cf", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "cf", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "d0", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d0", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "d0", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "d0", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "d1", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d1", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "d1", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "d1", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "d2", "outcome": "drop", "rule": "checksum", "count": 2}
+{"what": "frame", "class": "d2", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "d2", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "d2", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "d3", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d3", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "d3", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "d4", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d4", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "d4", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "d4", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "d5", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d5", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "d5", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "d5", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "d6", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d6", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "d6", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "d6", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "d7", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d7", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "d7", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "d7", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "d8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d8", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "d8", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "d9", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "d9", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "d9", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "d9", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "da", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "da", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "da", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "da", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "db", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "db", "outcome": "drop", "rule": "class-not-allowed", "count": 1}
+{"what": "frame", "class": "db", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "db", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "dc", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "dc", "outcome": "drop", "rule": "class-not-allowed", "count": 10}
+{"what": "frame", "class": "dc", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "dd", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "dd", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "dd", "outcome": "drop", "rule": "not-a-frame", "count": 34}
+{"what": "frame", "class": "dd", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "de", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "de", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "de", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "de", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "df", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "df", "outcome": "drop", "rule": "class-not-allowed", "count": 9}
+{"what": "frame", "class": "df", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "df", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "e0", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e0", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "e0", "outcome": "drop", "rule": "not-one-frame", "count": 10}
+{"what": "frame", "class": "e1", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e1", "outcome": "drop", "rule": "not-a-frame", "count": 38}
+{"what": "frame", "class": "e1", "outcome": "drop", "rule": "not-one-frame", "count": 13}
+{"what": "frame", "class": "e2", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e2", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "e2", "outcome": "drop", "rule": "not-a-frame", "count": 37}
+{"what": "frame", "class": "e2", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "e3", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e3", "outcome": "drop", "rule": "class-not-allowed", "count": 1}
+{"what": "frame", "class": "e3", "outcome": "drop", "rule": "not-a-frame", "count": 32}
+{"what": "frame", "class": "e3", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "e4", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e4", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "e4", "outcome": "drop", "rule": "not-a-frame", "count": 27}
+{"what": "frame", "class": "e4", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "e5", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e5", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "e5", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "e5", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "e6", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e6", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "e6", "outcome": "drop", "rule": "not-a-frame", "count": 36}
+{"what": "frame", "class": "e6", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "e7", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e7", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "e7", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "e7", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "e8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e8", "outcome": "drop", "rule": "class-not-allowed", "count": 12}
+{"what": "frame", "class": "e8", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "e8", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "e9", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "e9", "outcome": "drop", "rule": "class-not-allowed", "count": 15}
+{"what": "frame", "class": "e9", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "e9", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ea", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ea", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "ea", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "ea", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "eb", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "eb", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "eb", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "eb", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "ec", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ec", "outcome": "drop", "rule": "class-not-allowed", "count": 11}
+{"what": "frame", "class": "ec", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "ec", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "ed", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ed", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "ed", "outcome": "drop", "rule": "not-a-frame", "count": 22}
+{"what": "frame", "class": "ed", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "ee", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ee", "outcome": "drop", "rule": "class-not-allowed", "count": 6}
+{"what": "frame", "class": "ee", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "ee", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "ef", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "ef", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "ef", "outcome": "drop", "rule": "not-a-frame", "count": 43}
+{"what": "frame", "class": "ef", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "f0", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f0", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "f0", "outcome": "drop", "rule": "not-a-frame", "count": 36}
+{"what": "frame", "class": "f0", "outcome": "drop", "rule": "not-one-frame", "count": 5}
+{"what": "frame", "class": "f1", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f1", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "f1", "outcome": "drop", "rule": "not-one-frame", "count": 6}
+{"what": "frame", "class": "f2", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f2", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "f2", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "f2", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "f3", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f3", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "f3", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "f3", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "f4", "outcome": "drop", "rule": "not-a-frame", "count": 3}
+{"what": "frame", "class": "f4 00", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 03", "outcome": "drop", "rule": "image-data", "count": 1}
+{"what": "frame", "class": "f4 04", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 05", "outcome": "drop", "rule": "image-data", "count": 3}
+{"what": "frame", "class": "f4 07", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 0b", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 0f", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 0f", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "f4 11", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 13", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 15", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 23", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 2a", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 32", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 42", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 47", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 49", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 4c", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 5b", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 60", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 61", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "f4 63", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 6b", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 76", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 79", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 7a", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 7e", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 84", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 86", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 87", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 88", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 8a", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 96", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 99", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 9d", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 b2", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 b8", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 c8", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 ca", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 ce", "outcome": "drop", "rule": "not-a-frame", "count": 2}
+{"what": "frame", "class": "f4 d0", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 e0", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 e8", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 ea", "outcome": "drop", "rule": "f4-subtype-not-allowed", "count": 1}
+{"what": "frame", "class": "f4 ea", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 f2", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f4 f8", "outcome": "drop", "rule": "not-a-frame", "count": 1}
+{"what": "frame", "class": "f5", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f5", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "f5", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "f5", "outcome": "drop", "rule": "not-one-frame", "count": 4}
+{"what": "frame", "class": "f6", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f6", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "f6", "outcome": "drop", "rule": "not-a-frame", "count": 30}
+{"what": "frame", "class": "f6", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "f7", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f7", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "f7", "outcome": "drop", "rule": "not-a-frame", "count": 25}
+{"what": "frame", "class": "f7", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "f8", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f8", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "f8", "outcome": "drop", "rule": "not-a-frame", "count": 28}
+{"what": "frame", "class": "f8", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "f9", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "f9", "outcome": "drop", "rule": "class-not-allowed", "count": 5}
+{"what": "frame", "class": "f9", "outcome": "drop", "rule": "not-a-frame", "count": 35}
+{"what": "frame", "class": "f9", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "fa", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "fa", "outcome": "drop", "rule": "class-not-allowed", "count": 3}
+{"what": "frame", "class": "fa", "outcome": "drop", "rule": "not-a-frame", "count": 31}
+{"what": "frame", "class": "fa", "outcome": "drop", "rule": "not-one-frame", "count": 3}
+{"what": "frame", "class": "fb", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "fb", "outcome": "drop", "rule": "class-not-allowed", "count": 4}
+{"what": "frame", "class": "fb", "outcome": "drop", "rule": "not-a-frame", "count": 21}
+{"what": "frame", "class": "fb", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "fc", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "fc", "outcome": "drop", "rule": "class-not-allowed", "count": 2}
+{"what": "frame", "class": "fc", "outcome": "drop", "rule": "not-a-frame", "count": 33}
+{"what": "frame", "class": "fd", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "fd", "outcome": "drop", "rule": "not-a-frame", "count": 23}
+{"what": "frame", "class": "fd", "outcome": "drop", "rule": "not-one-frame", "count": 12}
+{"what": "frame", "class": "fe", "outcome": "drop", "rule": "checksum", "count": 1}
+{"what": "frame", "class": "fe", "outcome": "drop", "rule": "class-not-allowed", "count": 8}
+{"what": "frame", "class": "fe", "outcome": "drop", "rule": "not-a-frame", "count": 29}
+{"what": "frame", "class": "fe", "outcome": "drop", "rule": "not-one-frame", "count": 1}
+{"what": "frame", "class": "ff", "outcome": "drop", "rule": "checksum", "count": 3}
+{"what": "frame", "class": "ff", "outcome": "drop", "rule": "class-not-allowed", "count": 7}
+{"what": "frame", "class": "ff", "outcome": "drop", "rule": "not-a-frame", "count": 39}
+{"what": "frame", "class": "ff", "outcome": "drop", "rule": "not-one-frame", "count": 2}
+{"what": "frame", "class": "short", "outcome": "drop", "rule": "not-a-frame", "count": 65}
+{"what": "literal", "rule": "allowed", "count": 110}
+{"what": "literal", "rule": "drop 3d, 3b, 33", "count": 4}
+{"what": "literal", "rule": "drop 3f", "count": 15}
+{"what": "literal", "rule": "drop ab or ad sub-type", "count": 2}
+{"what": "literal", "rule": "drop b0 write", "count": 10}
+{"what": "literal", "rule": "drop f4 03, f4 05", "count": 4}
+{"what": "literal", "rule": "not a panel frame", "count": 142}
+{"what": "literal", "rule": "review 3e", "count": 4}
+{"what": "literal", "rule": "review b0 cmd 35 reply", "count": 6}
+{"what": "literal", "rule": "review b0 cmd 42 reply", "count": 5}
+{"what": "literal", "rule": "rewrite a1, 24, ab 0a", "count": 6}

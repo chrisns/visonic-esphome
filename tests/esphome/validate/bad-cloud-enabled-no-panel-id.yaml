@@ -1,0 +1,12 @@
+# EXPECT: panel.panel_id is required when cloud.enabled is true
+# RULE: CHECK-h
+# The cloud role speaks as the panel's module and needs the panel's id.
+packages:
+  base: !include base.yaml
+visonic:
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none

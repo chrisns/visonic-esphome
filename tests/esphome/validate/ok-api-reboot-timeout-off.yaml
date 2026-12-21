@@ -1,0 +1,6 @@
+# EXPECT-OK
+# RULE: R1
+# api with reboot_timeout: 0s, as base.yaml has it: Home Assistant being away never reboots
+# the alarm master.
+packages:
+  base: !include base.yaml

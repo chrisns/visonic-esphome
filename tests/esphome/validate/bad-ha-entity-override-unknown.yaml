@@ -1,0 +1,7 @@
+# EXPECT: zone_01. is an invalid option for .entities
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  entities:
+    zone_01: {icon: mdi:door}

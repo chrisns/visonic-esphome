@@ -1,0 +1,12 @@
+# EXPECT-OK
+# RULE: R7
+# The one install that moves a device from firmware that asks for an OTA password: ESPHome
+# takes a password beside `encryption:` only with allow_plaintext_upload. The firmware this
+# builds still refuses a plaintext upload, and the password is not built into it.
+packages:
+  base: !include base.yaml
+ota:
+  - id: !extend ota_main
+    password: "dummy-ota"
+    encryption:
+      allow_plaintext_upload: true

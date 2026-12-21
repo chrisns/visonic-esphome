@@ -1,0 +1,271 @@
+# Visonic firmware: the capture package for stock Home Assistant (no custom integration).
+# docs/design/ha-migration-map.md section 3, pieces P1 to P8 and P10. Nothing here is
+# installed by the repo: copy this file to the packages folder.
+#
+# Before use, replace the four placeholders in this file:
+#   VISONIC_NODE          the ESPHome node name with "-" as "_" (actions are esphome.<node>_<name>)
+#   VISONIC_ADDRESS       the board's address on the LAN
+#   VISONIC_CAPTURE_PORT  captures.endpoint.port of the firmware's YAML
+#   VISONIC_MEDIA         a media folder that is NOT under /config/www (www is public)
+#
+# P1, the token. It lives in one file and nowhere else: not in this package, not in a
+# service call, not in an event, not in a URL. Home Assistant stores the data of every
+# automation step in its traces and puts service calls on the event bus, so the only safe
+# place for the token is a file that curl reads itself. Make it once, readable by Home
+# Assistant only, outside every folder that is served:
+#   printf 'X-Capture-Token: %s\n' '<the token>' > /config/.visonic_capture_token
+#   chmod 600 /config/.visonic_capture_token
+# Every Home Assistant backup holds /config, and so this file (config-ha review F10). Keep
+# the backups as private as the token, or change the token in the firmware's secrets and in
+# this file when a backup goes anywhere shared.
+#
+# P2, the zone map: which zones have a camera, and the fixed still file of each (P5). Edit
+# `cameras` in the three automations below; a zone that is not listed is fetched and kept, and
+# gets no still. Name each local_file camera (P5) "Visonic <camera name>", so that its entity
+# is camera.visonic_<camera name>: the notification (P7) shows that camera's picture.
+
+shell_command:
+  # P3. Arguments: the capture id, the index, the file type and which automation fetches (`e`
+  # the event, `p` the poll), nothing else. Home Assistant renders the template and runs the
+  # words with no shell, so a value cannot become a command; the automation also checks their
+  # shape first. curl reads the header from the token file itself (`-H @file`, curl 7.55 or
+  # later). The file is written under a .part name of its own and kept only once whole (P3b):
+  # a cut response is removed (--remove-on-error, curl 7.83), and a fetch that is repeated
+  # never leaves a half file over a whole one. A busy endpoint (503) or a refused connection is
+  # tried again, within Home Assistant's 60 s limit for a command.
+  visonic_capture_fetch: >-
+    curl --silent --show-error --fail --max-time 10 --retry 5 --retry-delay 1 --retry-max-time 40
+    --retry-connrefused --remove-on-error --noproxy *
+    -H @/config/.visonic_capture_token
+    -o VISONIC_MEDIA/frames/{{ capture_id }}_{{ '%02d' % (index | int) }}.{{ 'wav' if type == 'audio' else 'jpg' }}.{{ 'p' if part == 'p' else 'e' }}.part
+    http://VISONIC_ADDRESS:VISONIC_CAPTURE_PORT/capture/{{ capture_id }}/{{ index | int }}
+  # P3b: a whole file takes its name. No shell.
+  visonic_capture_keep: >-
+    mv -f VISONIC_MEDIA/frames/{{ capture_id }}_{{ '%02d' % (index | int) }}.{{ 'wav' if type == 'audio' else 'jpg' }}.{{ 'p' if part == 'p' else 'e' }}.part
+    VISONIC_MEDIA/frames/{{ capture_id }}_{{ '%02d' % (index | int) }}.{{ 'wav' if type == 'audio' else 'jpg' }}
+  # P5 helper: copy a fetched picture over the zone's fixed still. No shell.
+  visonic_capture_still: >-
+    cp VISONIC_MEDIA/frames/{{ capture_id }}_{{ '%02d' % (index | int) }}.jpg VISONIC_MEDIA/stills/zone_{{ '%02d' % (zone | int) }}.jpg
+  # P5 seed: a grey placeholder still for one zone. local_file refuses a file that is not there,
+  # in its config flow and at every start of Home Assistant, so run this once per camera zone
+  # (data: zone) before adding the camera. It overwrites the still: run it by hand only.
+  visonic_capture_seed: >-
+    ffmpeg -nostdin -loglevel error -y -f lavfi -i color=c=gray:s=320x240 -frames:v 1
+    VISONIC_MEDIA/stills/zone_{{ '%02d' % (zone | int) }}.jpg
+  # P6: one clip from the fetched frames. The frame rate comes from the number of frames,
+  # as the old integration's audio length did. The file name is <camera>_<date>_<time>.mp4.
+  visonic_capture_clip: >-
+    ffmpeg -nostdin -loglevel error -y -framerate {{ rate }} -pattern_type glob
+    -i VISONIC_MEDIA/frames/{{ capture_id }}_*.jpg
+    -c:v libx264 -pix_fmt yuv420p VISONIC_MEDIA/clips/{{ camera }}_{{ stamp }}.mp4
+  # P10: frames older than a day, clips older than 30 days, and any .part a stopped fetch left.
+  # A command with no template runs through a shell, so its patterns are quoted.
+  visonic_capture_cleanup: >-
+    find VISONIC_MEDIA/frames VISONIC_MEDIA/clips -type f \( -name '*.jpg' -mtime +1 -o -name '*.wav' -mtime +1 -o -name '*.part' -mmin +10 -o -name '*.mp4' -mtime +30 \) -delete
+
+automation:
+  # P4. Fetch every file as it becomes readable. A file is fetchable once and briefly (a
+  # few seconds), so this runs on the event, and while `Capture active` is on it also asks
+  # the firmware what it holds (capture_index) and fetches what it does not have yet: an
+  # event missed while the automation was busy is not a file lost. A fetch is safe to repeat.
+  - id: visonic_capture_fetch
+    alias: "Visonic: fetch capture files"
+    mode: queued
+    max: 50
+    variables:
+      cameras: {}  # P2: {zone number: camera name}, for example {4: front, 12: garden}
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_capture_file
+        id: file
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: file
+              - condition: template
+                value_template: >-
+                  {{ trigger.event.data.capture_id is match('^[0-9a-f]{8}$')
+                     and trigger.event.data.index is match('^[0-9]{1,3}$')
+                     and trigger.event.data.type in ['image', 'audio'] }}
+            sequence:
+              - action: shell_command.visonic_capture_fetch
+                data:
+                  capture_id: "{{ trigger.event.data.capture_id }}"
+                  index: "{{ trigger.event.data.index }}"
+                  type: "{{ trigger.event.data.type }}"
+                  part: e
+                response_variable: fetched
+              - condition: template
+                value_template: "{{ fetched.returncode == 0 }}"
+              - action: shell_command.visonic_capture_keep
+                data:
+                  capture_id: "{{ trigger.event.data.capture_id }}"
+                  index: "{{ trigger.event.data.index }}"
+                  type: "{{ trigger.event.data.type }}"
+                  part: e
+                response_variable: kept
+              - if:
+                  - condition: template
+                    value_template: >-
+                      {{ kept.returncode == 0 and trigger.event.data.type == 'image'
+                         and (trigger.event.data.zone | int) in cameras }}
+                then:
+                  - action: shell_command.visonic_capture_still
+                    data:
+                      capture_id: "{{ trigger.event.data.capture_id }}"
+                      index: "{{ trigger.event.data.index }}"
+                      zone: "{{ trigger.event.data.zone }}"
+
+  # P4, second half: while `Capture active` is on, ask the firmware what it holds and fetch
+  # what is there. Its own automation, so that it never queues behind the file events.
+  - id: visonic_capture_poll
+    alias: "Visonic: fetch what the capture index lists"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.visonic_capture_active
+        to: "on"
+        not_from: [unknown, unavailable]
+    actions:
+    - repeat:
+        while:
+          - condition: state
+            entity_id: binary_sensor.visonic_capture_active
+            state: "on"
+          - condition: template
+            value_template: "{{ repeat.index <= 200 }}"
+        sequence:
+          - action: esphome.VISONIC_NODE_capture_index
+            response_variable: held
+          - repeat:
+              for_each: >-
+                {% set out = namespace(files=[]) %}
+                {% for c in held.captures %}{% for f in c.files %}
+                {% set out.files = out.files + [{'capture_id': c.capture_id, 'index': f.index, 'type': f.type}] %}
+                {% endfor %}{% endfor %}
+                {{ out.files }}
+              sequence:
+                - condition: template
+                  value_template: "{{ repeat.item.capture_id is match('^[0-9a-f]{8}$') }}"
+                - action: shell_command.visonic_capture_fetch
+                  data:
+                    capture_id: "{{ repeat.item.capture_id }}"
+                    index: "{{ repeat.item.index }}"
+                    type: "{{ repeat.item.type }}"
+                    part: p
+                  response_variable: fetched
+                - condition: template
+                  value_template: "{{ fetched.returncode == 0 }}"
+                - action: shell_command.visonic_capture_keep
+                  data:
+                    capture_id: "{{ repeat.item.capture_id }}"
+                    index: "{{ repeat.item.index }}"
+                    type: "{{ repeat.item.type }}"
+                    part: p
+          - delay: "00:00:03"
+
+
+  # P6 and P7. When a capture ends: wait for the last fetches, build the clip, tell the phone.
+  # `visonic_camera_clip` is fired for the dashboard and automations that listened for it.
+  - id: visonic_capture_clip
+    alias: "Visonic: build the clip"
+    mode: queued
+    variables:
+      cameras: {}  # P2, as above
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_capture
+    conditions:
+      # The zone is a number from 1 to 64 and nothing else, before it can reach ffmpeg's
+      # words (config-ha review F10): Home Assistant splits a templated command at spaces.
+      # The event comes from the node that owns the alarm entity, not from any other node
+      # allowed to fire esphome.* events.
+      - condition: template
+        value_template: >-
+          {% set zone = trigger.event.data.zone | string %}
+          {{ trigger.event.data.capture_id is match('^[0-9a-f]{8}$') and (trigger.event.data.files | int) > 0
+             and (zone | int(0)) >= 1 and (zone | int(0)) <= 64 and ((zone | int(0)) | string) == zone
+             and trigger.event.data.device_id == device_id('alarm_control_panel.visonic_alarm') }}
+    actions:
+      - delay: "00:00:05"
+      - variables:
+          camera: "{{ cameras.get(trigger.event.data.zone | int, 'zone_' ~ (trigger.event.data.zone | int)) }}"
+          stamp: "{{ now().strftime('%Y%m%d_%H%M%S') }}"
+      - action: shell_command.visonic_capture_clip
+        data:
+          capture_id: "{{ trigger.event.data.capture_id }}"
+          rate: "{{ [1, (trigger.event.data.files | int) // 5] | max }}"
+          camera: "{{ camera }}"
+          stamp: "{{ stamp }}"
+        response_variable: built
+      - event: visonic_camera_clip
+        event_data:
+          zone: "{{ trigger.event.data.zone }}"
+          camera: "{{ camera }}"
+          file: "{{ camera }}_{{ stamp }}.mp4"
+          partial: "{{ (trigger.event.data.lost | int) > 0 }}"
+      # P7: the phone, with the zone's still as the picture (the companion app reads `image`
+      # through Home Assistant's own camera proxy, and iOS also `entity_id`). It goes to
+      # `notify.visonic_phone`, the placeholder of visonic_alerts.yaml and visonic_notify.yaml.
+      # The link to the clip is question Q16 and is left out.
+      - action: notify.visonic_phone
+        data:
+          title: "Alarm camera: {{ camera }}"
+          message: >-
+            {{ trigger.event.data.files }} files{{ ', some lost' if (trigger.event.data.lost | int) > 0 else '' }}
+            ({{ 'clip ready' if built.returncode == 0 else 'the clip could not be built' }}).
+          data:
+            image: "/api/camera_proxy/camera.visonic_{{ camera }}"
+            entity_id: "camera.visonic_{{ camera }}"
+
+  # P8. While the alarm sounds, ask each camera zone for pictures, then wait until the panel
+  # has stopped sending, with a cap. `Capture active` follows the panel's stream now, which
+  # can last 25 minutes, so the wait has its own limit and nothing new is asked meanwhile.
+  - id: visonic_capture_loop
+    alias: "Visonic: capture while the alarm sounds"
+    mode: single
+    variables:
+      cameras: {}  # P2, as above
+    triggers:
+      - trigger: state
+        entity_id: alarm_control_panel.visonic_alarm
+        to: triggered
+        not_from: [unknown, unavailable]
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.visonic_panel_link
+        state: "on"
+    actions:
+      - repeat:
+          while:
+            - condition: state
+              entity_id: alarm_control_panel.visonic_alarm
+              state: triggered
+          sequence:
+            - repeat:
+                for_each: "{{ cameras.keys() | list }}"
+                sequence:
+                  - action: esphome.VISONIC_NODE_request_capture
+                    data:
+                      zone: "{{ repeat.item | int }}"
+                      frames: 10
+                    continue_on_error: true
+            - wait_template: "{{ is_state('binary_sensor.visonic_capture_active', 'off') and states('sensor.visonic_captures_queued') | int(0) == 0 }}"
+              timeout: "00:10:00"
+
+  # P10.
+  - id: visonic_capture_cleanup
+    alias: "Visonic: prune frames and clips"
+    triggers:
+      - trigger: time
+        at: "04:15:00"
+    actions:
+      - action: shell_command.visonic_capture_cleanup
+
+# P5. One stock local_file camera per camera zone, each on one fixed file that P4 overwrites.
+# The path is never moved with local_file.update_file_path, which changes memory only.
+# local_file is set up in the user interface. For each camera zone: run
+# shell_command.visonic_capture_seed with `zone: N` once (local_file refuses a missing file),
+# then add a "Local file" camera on VISONIC_MEDIA/stills/zone_NN.jpg and name it
+# "Visonic <camera name>" (P2), so that its entity is camera.visonic_<camera name>.

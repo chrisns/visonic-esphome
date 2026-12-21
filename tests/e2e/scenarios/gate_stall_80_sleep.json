@@ -1,0 +1,44 @@
+{
+  "kind": "stall_gate",
+  "about": "NEGATIVE CONTROL OF THE GAP: gate_tls_slow_5, judged as a run that must pass, with one 80 ms stall planted on the loop thread (a blocking sleep) after the pass was timed. It must fail, caught by the gap check, every time, and never be set aside.",
+  "panel": {
+    "set": {
+      "baud": 38400,
+      "image_first_s": 0.5,
+      "image_next_after_ack_s": 0.3,
+      "image_jpeg_bytes": 12000,
+      "image_resend_always": false
+    },
+    "profile": "firmware",
+    "why": {
+      "image_resend_always": "The gate's stand-in acknowledges after a count of bytes worked out in advance from one send of each file (tests/e2e/README.md). The resend regime of I13 would add sends that the count does not know. The regime itself is judged by MO-48 and the mock's own self-tests"
+    }
+  },
+  "cloud": {
+    "profile": "tls_slow_5"
+  },
+  "steps": [
+    {
+      "after_log": "gate self-test READY",
+      "timeout_s": 20,
+      "panel": "capture 4 2"
+    }
+  ],
+  "gate": {
+    "zone": 4,
+    "pictures": 2,
+    "stall_s": 5,
+    "job_ms": 25000,
+    "expect_job": "ok",
+    "inline": false,
+    "expect": "pass",
+    "planted_stall_ms": 80
+  },
+  "timeout_s": 90,
+  "firmware": {
+    "env": {
+      "VCORE_GATE_STALL_MS": "80",
+      "VCORE_GATE_STALL_HOW": "sleep"
+    }
+  }
+}

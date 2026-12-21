@@ -1,0 +1,13 @@
+# EXPECT: uart uses uart .panel_uart. .*through a lambda
+# RULE: R5
+# A second UART's debug sequence is an automation. A lambda in it that names the panel
+# UART can write to the panel.
+packages:
+  base: !include base.yaml
+uart:
+  - id: !extend other_uart
+    debug:
+      direction: BOTH
+      sequence:
+        - lambda: |-
+            id(panel_uart).write_byte(0x0D);

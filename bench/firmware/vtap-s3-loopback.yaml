@@ -1,0 +1,19 @@
+# vtap, LOOPBACK TEST build for the ESP32-S3 dev board. Not for use on the panel.
+#
+# Same as vtap-s3.yaml, plus a test transmitter on two spare pins. For the test, fit two
+# jumper wires and nothing else:
+#   GPIO9  (test TX A)  ->  GPIO11 (tap A)
+#   GPIO13 (test TX B)  ->  GPIO15 (tap B)
+# GPIO9 and GPIO13 are OUTPUTS in this build. Take every other wire off the board first: on
+# the earlier bench rig these two pins went to the PowerLink module.
+# Flash vtap-s3.yaml again before the board goes near the panel.
+packages:
+  base: !include vtap-s3.yaml
+
+esphome:
+  name: vtap-s3-loop
+
+vtap:
+  loopback:
+    tx_a_pin: 9
+    tx_b_pin: 13

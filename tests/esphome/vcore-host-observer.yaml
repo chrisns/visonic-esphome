@@ -1,0 +1,20 @@
+# The host skeleton as an observer: the transmit function is compiled out.
+esphome:
+  name: vcore-host-observer
+  friendly_name: Vcore host observer
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  mode: observer
+  host_serial:
+    address: 127.0.0.1
+    port: 6570

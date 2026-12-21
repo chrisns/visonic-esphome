@@ -1,0 +1,11 @@
+# EXPECT: panel.user_code must be written as text
+# RULE: CODES
+# The slip that is easiest to make: four digits written without quotes in the secrets file.
+# YAML reads a number, which loses leading zeros (and 0123 is read in base 8). The secret
+# here is `vcore_user_code_unquoted: 1234`. The refusal must not show the number either:
+# validate.sh looks for it in everything this prints.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_user_code_unquoted.yaml

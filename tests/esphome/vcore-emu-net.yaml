@@ -1,0 +1,21 @@
+# robust: the emulated target with a cloud it can reach. Everything of vcore-emu.yaml, with
+# these changes only:
+#   * cloud.host is 10.0.2.100, an address QEMU's user network forwards (guestfwd, one
+#     connection per dial) to a server of tests/emu/run_emu_net.py on 127.0.0.1. So the real
+#     TCP adapter (components/visonic/va_tcp.cpp) runs on lwIP against a peer this machine
+#     controls. restrict=on still holds: nothing else leaves QEMU;
+#   * a fixed wall clock at boot (emu_probe.wall_clock), because the uplink sends nothing
+#     before the time is known (R17) and the image has no time source.
+# Never flashed: QEMU only.
+packages:
+  base: !include vcore-emu.yaml
+
+esphome:
+  name: vcore-emu-net
+
+visonic:
+  cloud:
+    host: 10.0.2.100
+
+emu_probe:
+  wall_clock: 1797000000

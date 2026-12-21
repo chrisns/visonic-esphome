@@ -1,0 +1,28 @@
+# EXPECT: on host, cloud.host must be a loopback address
+# RULE: R18
+# A host build talks to the mock cloud on this machine and to nothing else. 192.0.2.1 is a documentation address.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  panel:
+    download_code: "5678"
+    user_code: "1234"
+    panel_id: "1A2B3C"
+  cloud:
+    enabled: true
+    host: 192.0.2.1
+    port: 5001
+    https_port: 8443
+    tls_verify: none

@@ -1,0 +1,7 @@
+# EXPECT: prometheus must not be in this build
+# RULE: R10
+# prometheus starts the shared web listener (web_server_base) with no auth of its own: it
+# serves alarm, zone and bypass state in clear and keeps a plaintext /update path open.
+packages:
+  base: !include base.yaml
+prometheus:

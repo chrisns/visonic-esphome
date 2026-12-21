@@ -1,0 +1,27 @@
+# EXPECT: a host build with `api:` is the contract test and needs fake_panel: true
+# RULE: SCHEMA
+# A host build with the API and neither the fake panel nor a master on the mock panel would hold setup for a panel that cannot come.
+esphome:
+  name: vcore-validate-host
+  friendly_name: Vcore validate host
+
+host:
+
+api:
+  port: 6799
+  reboot_timeout: 0s
+  custom_services: true
+  homeassistant_services: true
+
+external_components:
+  - source:
+      type: local
+      path: ../../../components
+
+logger:
+  level: DEBUG
+
+visonic:
+  panel:
+    download_code: "5678"
+    user_code: "1234"

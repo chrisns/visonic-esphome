@@ -1,0 +1,12 @@
+{
+  "kind": "boot",
+  "about": "Test review F3, MO-31: the panel answers the first start login with 25 (not ready, retry later). The master leaves the mode, waits its gap, logs in again inside its cap and reaches PowerLink, then arms and disarms. The mock panel in its firmware profile judges every login (start_login_max, the gap, the budget).",
+  "panel": {"set": {"download_retry_next": 1}},
+  "wait_for": "master test: PASS",
+  "timeout_s": 240,
+  "firmware": {
+    "env": {"VCORE_MASTER_TEST": "arm_cycle"},
+    "first_boot": "vcore-host-master"
+  },
+  "cloud": {"profile": "no_cloud"}
+}

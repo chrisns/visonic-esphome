@@ -1,0 +1,19 @@
+{
+  "kind": "pending",
+  "about": "The cloud hangs up every few seconds. The uplink redials inside the window, never loses a keep-alive past the offline timer, and the panel line is untouched.",
+  "definition_of_done": "cloud hang-up every few seconds (the project plan, definition of done)",
+  "waits_for": "the Phase 4 uplink session: nothing in the firmware dials the session port yet",
+  "when_ready": {
+    "kind": "boot",
+    "cloud": {
+      "profile": "hangup_storm"
+    },
+    "panel": {
+      "profile": "firmware"
+    },
+    "also_with_cloud_profiles": [
+      "strict",
+      "stay_up"
+    ]
+  }
+}

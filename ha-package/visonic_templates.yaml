@@ -1,0 +1,31 @@
+# Visonic firmware: optional templates (docs/design/ha-migration-map.md pieces P12 and P13).
+# Copy only what is wanted. P14, a template alarm panel with the old integration's attributes, is left out
+# on purpose: it puts a template in the arming path.
+
+template:
+  # P12. A pulse binary sensor per motion zone, fed by its trigger event, for a dashboard or a motion light.
+  # One block per zone; NN is the zone. 120 s is the old motion_off_delay.
+  # With zones.sub_devices: true on a fresh install the event id is event.zone_NN_zone_NN_trigger
+  # (the zone device's name, then the entity's): use the id your install shows, or rename it in
+  # Home Assistant. An install that turned sub_devices on later keeps event.visonic_zone_NN_trigger.
+  - triggers:
+      - trigger: state
+        entity_id: event.visonic_zone_NN_trigger
+        not_from: [unknown, unavailable]
+    binary_sensor:
+      - name: "Zone NN motion"
+        unique_id: visonic_zone_NN_motion_pulse
+        device_class: motion
+        state: "true"
+        auto_off: "00:02:00"
+
+  # P13. A "Request image" button per camera zone that keeps the old button id: give it
+  # that id in the entity settings after step B of the migration.
+  - button:
+      - name: "Zone NN request image"
+        unique_id: visonic_zone_NN_request_image
+        press:
+          - action: esphome.VISONIC_NODE_request_capture
+            data:
+              zone: NN
+              frames: 1

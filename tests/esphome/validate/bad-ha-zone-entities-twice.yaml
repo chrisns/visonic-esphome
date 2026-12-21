@@ -1,0 +1,11 @@
+# EXPECT: lists a setting twice
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false
+    zone_entities:
+      5: [reed_switch, reed_switch]

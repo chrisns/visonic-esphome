@@ -1,0 +1,113 @@
+# Visonic firmware: the alerts (docs/design/ha-migration-map.md piece P9). Copy to the
+# packages folder. Every alert goes to `notify.visonic_phone`, the same placeholder as
+# visonic_notify.yaml: make a notify group of that name (it then sends to whichever phones you
+# list in it), or replace it here with your phone's notify action (notify.mobile_app_<device>).
+# Every trigger on a firmware entity carries not_from: [unknown, unavailable], so a restart
+# of the node, an update or a lost API never looks like a change (ha-migration-map.md 1.8).
+# Two do not: `Store reset`, `Restart needed` and the `interrupted` mark of `Last command`
+# are decided at boot and first reach Home Assistant straight from `unavailable`, so a
+# not_from would hide the very restart they report (config-ha review F2). They may alert
+# again when the API comes back while the value still holds: that value is still true.
+
+automation:
+  - id: visonic_alert_command_failed
+    alias: "Visonic: a command was refused"
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_command_failed
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "{{ trigger.event.data.command }} from {{ trigger.event.data.origin }} was refused: {{ trigger.event.data.reason }}"
+
+  # The panel link. "Not on" covers off, unavailable and unknown in one test, whose timer
+  # does not start again when the state moves between those. With the 60 s quiet-panel
+  # detector this alerts 2 minutes after the link is lost (Q4).
+  - id: visonic_alert_panel_link
+    alias: "Visonic: the alarm is unreachable"
+    triggers:
+      - trigger: template
+        value_template: "{{ not is_state('binary_sensor.visonic_panel_link', 'on') }}"
+        for: "00:01:00"
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "The alarm panel cannot be reached ({{ states('binary_sensor.visonic_panel_link') }})."
+
+  - id: visonic_alert_store
+    alias: "Visonic: store reset or restart needed"
+    triggers:
+      # No not_from: both are decided at boot and arrive from `unavailable` (see the top).
+      - trigger: state
+        entity_id: [binary_sensor.visonic_store_reset, binary_sensor.visonic_restart_needed]
+        to: "on"
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "{{ trigger.to_state.name }} is on. Restart the alarm board once the panel is disarmed."
+
+  - id: visonic_alert_code_mismatch
+    alias: "Visonic: a code does not fit the panel"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.visonic_code_mismatch
+        to: "on"
+        not_from: [unknown, unavailable]
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "The panel refuses a code of the firmware build. Commands from Home Assistant may fail."
+
+  - id: visonic_alert_limited
+    alias: "Visonic: limited mode for long"
+    triggers:
+      - trigger: template
+        value_template: "{{ states('sensor.visonic_limited_mode_reason') not in ['none', 'unknown', 'unavailable'] }}"
+        for: "00:30:00"
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "Limited mode for 30 minutes: {{ states('sensor.visonic_limited_mode_reason') }}. Bypass and zone detail are missing."
+
+  - id: visonic_alert_interrupted
+    alias: "Visonic: a job was cut short by a restart"
+    triggers:
+      # No not_from: the mark is published once, at boot, and arrives from `unavailable`.
+      - trigger: state
+        entity_id: sensor.visonic_last_command
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.state.endswith(':interrupted') }}"
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: >-
+            A restart cut {{ trigger.to_state.state.split(':')[1] }} short. A zone may hold the panel's
+            default, alarm-raising zone type: check it with the zone_info action.
+
+  # An enrol or a remove that handed the panel its command and could not read the result
+  # back, or was cut at its deadline after that (config-ha review F4). The zone may now hold
+  # a device with the panel's default, alarm-raising zone type, or still hold the old one.
+  - id: visonic_alert_unconfirmed_change
+    alias: "Visonic: an enrol or remove was not confirmed"
+    triggers:
+      - trigger: event
+        event_type: esphome.visonic_job_done
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ trigger.event.data.op in ['enrol', 'remove']
+             and trigger.event.data.error in ['verify_failed', 'timeout'] }}
+    actions:
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: >-
+            The {{ trigger.event.data.op }} of job {{ trigger.event.data.job_id }} was not confirmed
+            ({{ trigger.event.data.error }}). Look at the zone with refresh_start before arming.

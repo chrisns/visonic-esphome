@@ -1,0 +1,9 @@
+# EXPECT: stream_server uses uart .panel_uart.
+# RULE: R5
+# A second reader on the panel UART, and a TCP path to write to the panel.
+packages:
+  base: !include base.yaml
+stream_server:
+  - uart_id: other_uart
+    port: 6639
+  - uart_id: panel_uart

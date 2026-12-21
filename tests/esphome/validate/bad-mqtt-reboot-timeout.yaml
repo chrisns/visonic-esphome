@@ -1,0 +1,8 @@
+# EXPECT: mqtt reboot_timeout must be 0s
+# RULE: R1
+# mqtt has a reboot timer of its own (15 minutes by default): a broker being away would
+# reboot the alarm master, which is what R1 and R2 exist to prevent.
+packages:
+  base: !include base.yaml
+mqtt:
+  broker: 127.0.0.1

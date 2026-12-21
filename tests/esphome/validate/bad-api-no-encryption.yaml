@@ -1,0 +1,13 @@
+# EXPECT: api needs .encryption: key:
+# RULE: R6
+# An API with no key lets anyone on the network command the alarm master.
+packages:
+  base: !include base.yaml
+api:
+  encryption: !remove
+# With no API key the OTA entry has none to take over, and ESPHome would stop there first.
+# It is given one of its own, so that the API is the only fault of this file.
+ota:
+  - id: !extend ota_main
+    encryption:
+      key: "dmNvcmUtZHVtbXkta2V5LTAxMjM0NTY3ODlhYmNkZWY="

@@ -1,0 +1,12 @@
+# EXPECT-OK
+# RULE: SCHEMA
+# fixm (review 2 F3): with a clock and its time zone the clock write is accepted.
+packages:
+  base: !include base.yaml
+time:
+  - platform: sntp
+    servers: [192.0.2.123]
+    timezone: Europe/London
+visonic:
+  run_master: true
+  time_sync: true

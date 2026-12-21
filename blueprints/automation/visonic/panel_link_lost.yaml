@@ -1,0 +1,104 @@
+blueprint:
+  name: "Visonic: panel link or board offline"
+  description: >-
+    Warns when the firmware loses its link to the alarm panel (`Panel link` goes off), when the
+    board itself goes offline (the entity becomes unavailable), or, optionally, when the cloud
+    link drops, for longer than a few minutes, and says so again when it is back. The minutes
+    count from when the link stopped being `on`: moving between off and unavailable (a board
+    restart) does not start them again, and the "back" message follows every warning. Two
+    limits, as no helper entity is used: a link that is already down when Home Assistant
+    starts is not reported until it has been back once, and a Home Assistant restart during
+    an outage loses that outage's "back" message.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/chrisns/visonic-esphome/blob/main/blueprints/automation/visonic/panel_link_lost.yaml
+  input:
+    links:
+      name: Link sensors
+      description: >-
+        The firmware's `Panel link` sensor, and `Cloud link` if you want it watched. Up to
+        four; each is watched on its own.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: esphome
+              domain: binary_sensor
+              device_class: connectivity
+    minutes:
+      name: Minutes down before a warning
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: min
+    notify_device:
+      name: Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: parallel
+max: 10
+
+trigger_variables:
+  links: !input links
+
+# One trigger per link (a template trigger is one true or false with one timer). "Not on"
+# covers off, unavailable and unknown in one test, so its timer does not start again when the
+# state moves between them, as a state trigger's `for` would.
+triggers:
+  - trigger: template
+    value_template: >-
+      {% set l = [links] if links is string else links %}{{ l | count > 0 and not is_state(l[0], 'on') }}
+    for:
+      minutes: !input minutes
+    id: "0"
+  - trigger: template
+    value_template: >-
+      {% set l = [links] if links is string else links %}{{ l | count > 1 and not is_state(l[1], 'on') }}
+    for:
+      minutes: !input minutes
+    id: "1"
+  - trigger: template
+    value_template: >-
+      {% set l = [links] if links is string else links %}{{ l | count > 2 and not is_state(l[2], 'on') }}
+    for:
+      minutes: !input minutes
+    id: "2"
+  - trigger: template
+    value_template: >-
+      {% set l = [links] if links is string else links %}{{ l | count > 3 and not is_state(l[3], 'on') }}
+    for:
+      minutes: !input minutes
+    id: "3"
+
+variables:
+  notify_device: !input notify_device
+  notify_service: "notify.mobile_app_{{ device_attr(notify_device, 'name') | slugify }}"
+  link: "{{ ([links] if links is string else links)[trigger.id | int] }}"
+  link_name: "{{ state_attr(link, 'friendly_name') or link }}"
+
+actions:
+  # The state now, not the one that started the minutes: off may have become unavailable.
+  - action: "{{ notify_service }}"
+    data:
+      title: Alarm link down
+      message: >-
+        {{ link_name }} is {{ 'off' if is_state(link, 'off') else 'offline (the board is not reachable)' }}.
+      data:
+        tag: "visonic-link-{{ link }}"
+        group: visonic-trouble
+  # This run holds the outage: it ends when the link is on again, however the state moved
+  # in between.
+  - wait_template: "{{ is_state(link, 'on') }}"
+  - action: "{{ notify_service }}"
+    data:
+      title: Alarm link back
+      message: "{{ link_name }} is back."
+      data:
+        tag: "visonic-link-{{ link }}"
+        group: visonic-trouble

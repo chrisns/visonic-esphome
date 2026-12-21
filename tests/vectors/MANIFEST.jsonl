@@ -1,0 +1,77 @@
+{"schema": 1, "kind": "manifest", "oracle_tag": "esphome-port-oracle-1", "oracle_commit": "0990cb04698457910882c2b60d6f6e0ea6bc4890", "families": 76, "count": 9878}
+{"fn": "codec_crc16", "file": "codec_crc16.jsonl", "ids": "codec-01", "count": 7, "from_tests": 0, "designed": 7, "synthetic": 0, "reflects": "pl31.codec.crc16_arc"}
+{"fn": "codec_checksum", "file": "codec_checksum.jsonl", "ids": "codec-02", "count": 79, "from_tests": 22, "designed": 57, "synthetic": 12, "reflects": "pl31.codec.panel_checksum, panel_checksum_alt, build_panel_frame"}
+{"fn": "codec_frame_valid", "file": "codec_frame_valid.jsonl", "ids": "codec-03", "count": 336, "from_tests": 2, "designed": 334, "synthetic": 36, "reflects": "pl31.codec.panel_frame_valid"}
+{"fn": "codec_redact", "file": "codec_redact.jsonl", "ids": "codec-04", "count": 193, "from_tests": 38, "designed": 155, "synthetic": 18, "reflects": "pl31.codec.redact_panel"}
+{"fn": "codec_mask_id", "file": "codec_mask_id.jsonl", "ids": "codec-05", "count": 6, "from_tests": 0, "designed": 6, "synthetic": 0, "reflects": "pl31.codec.mask_panel_id"}
+{"fn": "codec_next_id", "file": "codec_next_id.jsonl", "ids": "codec-06", "count": 8, "from_tests": 2, "designed": 6, "synthetic": 0, "reflects": "pl31.codec.next_msg_id"}
+{"fn": "codec_id_ahead", "file": "codec_id_ahead.jsonl", "ids": "codec-07", "count": 12, "from_tests": 4, "designed": 8, "synthetic": 0, "reflects": "pl31.codec.msg_id_ahead"}
+{"fn": "codec_cloud_build", "file": "codec_cloud_build.jsonl", "ids": "codec-08", "count": 38, "from_tests": 14, "designed": 24, "synthetic": 2, "reflects": "pl31.codec.build_frame"}
+{"fn": "codec_cloud_parse", "file": "codec_cloud_parse.jsonl", "ids": "codec-09", "count": 41, "from_tests": 4, "designed": 37, "synthetic": 4, "reflects": "pl31.codec.parse_frame"}
+{"fn": "codec_cloud_reader", "file": "codec_cloud_reader.jsonl", "ids": "codec-10", "count": 76, "from_tests": 0, "designed": 76, "synthetic": 0, "reflects": "pl31.codec.Pl31Reassembler.feed, reset"}
+{"fn": "codec_panel_reader", "file": "codec_panel_reader.jsonl", "ids": "codec-11", "count": 773, "from_tests": 2, "designed": 771, "synthetic": 158, "reflects": "pl31.codec.PanelFrameReassembler.feed, reset"}
+{"fn": "codec_length_table", "file": "codec_length_table.jsonl", "ids": "codec-12", "count": 288, "from_tests": 0, "designed": 288, "synthetic": 0, "reflects": "pl31.codec.PANEL_LENGTHS, PANEL_F4_LENGTHS"}
+{"fn": "codec_cloud_seal", "file": "codec_cloud_seal.jsonl", "ids": "codec-13", "count": 14, "from_tests": 0, "designed": 14, "synthetic": 0, "reflects": "pl31.codec.build_encrypted_frame"}
+{"fn": "codec_cloud_unseal", "file": "codec_cloud_unseal.jsonl", "ids": "codec-14", "count": 27, "from_tests": 0, "designed": 27, "synthetic": 0, "reflects": "pl31.codec.parse_frame, decrypt_frame"}
+{"fn": "dc09_key", "file": "dc09_key.jsonl", "ids": "dc09-01", "count": 12, "from_tests": 0, "designed": 12, "synthetic": 0, "reflects": "pl31.dc09.key_error, parse_key"}
+{"fn": "dc09_timestamp_format", "file": "dc09_timestamp_format.jsonl", "ids": "dc09-02", "count": 8, "from_tests": 0, "designed": 8, "synthetic": 0, "reflects": "pl31.dc09.format_timestamp"}
+{"fn": "dc09_timestamp_parse", "file": "dc09_timestamp_parse.jsonl", "ids": "dc09-03", "count": 19, "from_tests": 0, "designed": 19, "synthetic": 0, "reflects": "pl31.dc09.parse_timestamp"}
+{"fn": "dc09_skew", "file": "dc09_skew.jsonl", "ids": "dc09-04", "count": 11, "from_tests": 0, "designed": 11, "synthetic": 0, "reflects": "pl31.dc09.skew_ok"}
+{"fn": "dc09_pad", "file": "dc09_pad.jsonl", "ids": "dc09-05", "count": 59, "from_tests": 0, "designed": 59, "synthetic": 0, "reflects": "pl31.dc09.pad_length, make_pad"}
+{"fn": "dc09_aes", "file": "dc09_aes.jsonl", "ids": "dc09-06", "count": 19, "from_tests": 0, "designed": 19, "synthetic": 0, "reflects": "pl31.dc09.AesCbc.encrypt, decrypt"}
+{"fn": "dc09_seal", "file": "dc09_seal.jsonl", "ids": "dc09-07", "count": 54, "from_tests": 0, "designed": 54, "synthetic": 0, "reflects": "pl31.dc09.seal"}
+{"fn": "dc09_unseal", "file": "dc09_unseal.jsonl", "ids": "dc09-08", "count": 119, "from_tests": 0, "designed": 119, "synthetic": 0, "reflects": "pl31.dc09.unseal"}
+{"fn": "arb_classify", "file": "arb_classify.jsonl", "ids": "arb-01", "count": 132, "from_tests": 17, "designed": 115, "synthetic": 25, "reflects": "pl31.arbiter.classify_cloud_payload"}
+{"fn": "arb_single", "file": "arb_single.jsonl", "ids": "arb-02", "count": 125, "from_tests": 16, "designed": 109, "synthetic": 25, "reflects": "pl31.arbiter.is_single_frame"}
+{"fn": "arb_request_items", "file": "arb_request_items.jsonl", "ids": "arb-03", "count": 25, "from_tests": 8, "designed": 17, "synthetic": 0, "reflects": "pl31.arbiter.b0_request_items"}
+{"fn": "arb_reply_records", "file": "arb_reply_records.jsonl", "ids": "arb-04", "count": 40, "from_tests": 12, "designed": 28, "synthetic": 20, "reflects": "pl31.arbiter.b0_reply_records"}
+{"fn": "arb_is_reply", "file": "arb_is_reply.jsonl", "ids": "arb-05", "count": 425, "from_tests": 18, "designed": 407, "synthetic": 227, "reflects": "pl31.arbiter.is_reply"}
+{"fn": "arb_image_acks", "file": "arb_image_acks.jsonl", "ids": "arb-06", "count": 5, "from_tests": 0, "designed": 5, "synthetic": 0, "reflects": "pl31.arbiter.f4_image_acks"}
+{"fn": "arb_canonical_ack", "file": "arb_canonical_ack.jsonl", "ids": "arb-07", "count": 7, "from_tests": 0, "designed": 7, "synthetic": 0, "reflects": "pl31.arbiter.Uplink.on_panel_frame"}
+{"fn": "arb_class_sets", "file": "arb_class_sets.jsonl", "ids": "arb-08", "count": 256, "from_tests": 0, "designed": 256, "synthetic": 0, "reflects": "pl31.arbiter.DEFAULT_NEVER_FORWARD, DOWNLOAD_TYPES, NO_HOST_ACK, DOWNLOAD_REQUESTS, NO_REPLY_REQUESTS"}
+{"fn": "arb_sensitive_index", "file": "arb_sensitive_index.jsonl", "ids": "arb-09", "count": 320, "from_tests": 0, "designed": 320, "synthetic": 0, "reflects": "pl31.arbiter.SENSITIVE_B0_INDEXES, panel_config.engine.PanelConfigEngine._check_index"}
+{"fn": "sess_payload", "file": "sess_payload.jsonl", "ids": "sess-01", "count": 179, "from_tests": 18, "designed": 161, "synthetic": 18, "reflects": "pl31.session.synth_ack, is_disconnect"}
+{"fn": "sess_update_reply", "file": "sess_update_reply.jsonl", "ids": "sess-02", "count": 11, "from_tests": 1, "designed": 10, "synthetic": 0, "reflects": "pl31.session.parse_update_reply"}
+{"fn": "sess_log_raw", "file": "sess_log_raw.jsonl", "ids": "sess-03", "count": 24, "from_tests": 0, "designed": 24, "synthetic": 8, "reflects": "pl31.session._mask_raw, _raw_for_log"}
+{"fn": "sess_delays", "file": "sess_delays.jsonl", "ids": "sess-04", "count": 36, "from_tests": 0, "designed": 36, "synthetic": 0, "reflects": "pl31.session.CloudSession._backoff_base, _next_backoff"}
+{"fn": "frm_checksum", "file": "frm_checksum.jsonl", "ids": "frm-01", "count": 66, "from_tests": 8, "designed": 58, "synthetic": 0, "reflects": "panel_config.frames.checksum"}
+{"fn": "frm_build", "file": "frm_build.jsonl", "ids": "frm-02", "count": 129, "from_tests": 6, "designed": 123, "synthetic": 10, "reflects": "panel_config.frames.build"}
+{"fn": "frm_build_b0", "file": "frm_build_b0.jsonl", "ids": "frm-03", "count": 11, "from_tests": 2, "designed": 9, "synthetic": 1, "reflects": "panel_config.frames.build_b0"}
+{"fn": "frm_read_req", "file": "frm_read_req.jsonl", "ids": "frm-04", "count": 11, "from_tests": 6, "designed": 5, "synthetic": 5, "reflects": "panel_config.frames.read_req"}
+{"fn": "frm_write_req", "file": "frm_write_req.jsonl", "ids": "frm-05", "count": 10, "from_tests": 0, "designed": 10, "synthetic": 5, "reflects": "panel_config.frames.write_req"}
+{"fn": "frm_index_read", "file": "frm_index_read.jsonl", "ids": "frm-06", "count": 8, "from_tests": 4, "designed": 4, "synthetic": 0, "reflects": "panel_config.frames.b0_read_index, index_read_req"}
+{"fn": "frm_table_read", "file": "frm_table_read.jsonl", "ids": "frm-07", "count": 12, "from_tests": 4, "designed": 8, "synthetic": 0, "reflects": "panel_config.frames.table_read_req"}
+{"fn": "frm_enrol", "file": "frm_enrol.jsonl", "ids": "frm-08", "count": 15, "from_tests": 0, "designed": 15, "synthetic": 4, "reflects": "panel_config.frames.enrol_req"}
+{"fn": "frm_delete", "file": "frm_delete.jsonl", "ids": "frm-09", "count": 11, "from_tests": 0, "designed": 11, "synthetic": 4, "reflects": "panel_config.frames.delete_req"}
+{"fn": "frm_partition", "file": "frm_partition.jsonl", "ids": "frm-10", "count": 10, "from_tests": 0, "designed": 10, "synthetic": 4, "reflects": "panel_config.frames.partition_req"}
+{"fn": "frm_index_write", "file": "frm_index_write.jsonl", "ids": "frm-11", "count": 10, "from_tests": 0, "designed": 10, "synthetic": 4, "reflects": "panel_config.frames.index_write_req"}
+{"fn": "frm_table_write", "file": "frm_table_write.jsonl", "ids": "frm-12", "count": 10, "from_tests": 0, "designed": 10, "synthetic": 4, "reflects": "panel_config.frames.table_write_req"}
+{"fn": "frm_is_valid", "file": "frm_is_valid.jsonl", "ids": "frm-13", "count": 184, "from_tests": 27, "designed": 157, "synthetic": 18, "reflects": "panel_config.frames.is_valid"}
+{"fn": "frm_reader", "file": "frm_reader.jsonl", "ids": "frm-14", "count": 1319, "from_tests": 608, "designed": 711, "synthetic": 158, "reflects": "panel_config.frames.FrameReader.feed, reset"}
+{"fn": "frm_predicates", "file": "frm_predicates.jsonl", "ids": "frm-15", "count": 169, "from_tests": 8, "designed": 161, "synthetic": 18, "reflects": "panel_config.frames.frame_type, is_ack, is_session_ack, is_normal_ack, is_busy"}
+{"fn": "frm_parse_3f", "file": "frm_parse_3f.jsonl", "ids": "frm-16", "count": 78, "from_tests": 2, "designed": 76, "synthetic": 33, "reflects": "panel_config.frames.parse_3f"}
+{"fn": "frm_parse_3c", "file": "frm_parse_3c.jsonl", "ids": "frm-17", "count": 78, "from_tests": 1, "designed": 77, "synthetic": 33, "reflects": "panel_config.frames.parse_3c"}
+{"fn": "frm_parse_b0", "file": "frm_parse_b0.jsonl", "ids": "frm-18", "count": 80, "from_tests": 5, "designed": 75, "synthetic": 33, "reflects": "panel_config.frames.parse_b0, b0_records"}
+{"fn": "frm_index_reply", "file": "frm_index_reply.jsonl", "ids": "frm-19", "count": 83, "from_tests": 8, "designed": 75, "synthetic": 33, "reflects": "panel_config.frames.parse_b0_index, parse_index_reply"}
+{"fn": "frm_table_reply", "file": "frm_table_reply.jsonl", "ids": "frm-20", "count": 83, "from_tests": 7, "designed": 76, "synthetic": 33, "reflects": "panel_config.frames.parse_table_reply"}
+{"fn": "frm_redact", "file": "frm_redact.jsonl", "ids": "frm-21", "count": 1339, "from_tests": 32, "designed": 1307, "synthetic": 160, "reflects": "panel_config.frames.redact"}
+{"fn": "xport_auto_ack", "file": "xport_auto_ack.jsonl", "ids": "frm-22", "count": 256, "from_tests": 0, "designed": 256, "synthetic": 0, "reflects": "panel_config.transport.NO_ACK"}
+{"fn": "film_crc", "file": "film_crc.jsonl", "ids": "film-01", "count": 10, "from_tests": 0, "designed": 10, "synthetic": 0, "reflects": "pl31.film.f4_crc16"}
+{"fn": "film_camera", "file": "film_camera.jsonl", "ids": "film-02", "count": 256, "from_tests": 3, "designed": 253, "synthetic": 0, "reflects": "pl31.film.camera_number"}
+{"fn": "film_body", "file": "film_body.jsonl", "ids": "film-03", "count": 5, "from_tests": 0, "designed": 5, "synthetic": 0, "reflects": "pl31.film.film_body"}
+{"fn": "film_assembler", "file": "film_assembler.jsonl", "ids": "film-04", "count": 12, "from_tests": 0, "designed": 12, "synthetic": 12, "reflects": "pl31.film.F4Assembler.feed, FilmFile.file_type"}
+{"fn": "film_post", "file": "film_post.jsonl", "ids": "film-05", "count": 15, "from_tests": 0, "designed": 15, "synthetic": 0, "reflects": "pl31.film.FilmUploader._post, film_body"}
+{"fn": "film_upload", "file": "film_upload.jsonl", "ids": "film-06", "count": 11, "from_tests": 0, "designed": 11, "synthetic": 0, "reflects": "pl31.film.FilmUploader.upload"}
+{"fn": "ka_body", "file": "ka_body.jsonl", "ids": "ka-01", "count": 3, "from_tests": 0, "designed": 3, "synthetic": 0, "reflects": "pl31.keepalive.build_body"}
+{"fn": "ka_poll", "file": "ka_poll.jsonl", "ids": "ka-02", "count": 17, "from_tests": 0, "designed": 17, "synthetic": 0, "reflects": "pl31.keepalive.UpdateKeepAlive.poll_once, _post, next_interval, wants_connect"}
+{"fn": "ka_interval", "file": "ka_interval.jsonl", "ids": "ka-03", "count": 25, "from_tests": 0, "designed": 25, "synthetic": 0, "reflects": "pl31.keepalive.next_interval, wants_connect"}
+{"fn": "http_reply", "file": "http_reply.jsonl", "ids": "ka-04", "count": 20, "from_tests": 0, "designed": 20, "synthetic": 0, "reflects": "pl31.keepalive._read_reply"}
+{"fn": "smap_filename", "file": "smap_filename.jsonl", "ids": "smap-01", "count": 4, "from_tests": 1, "designed": 3, "synthetic": 0, "reflects": "panel_config.settings_map.map_filename"}
+{"fn": "smap_setting", "file": "smap_setting.jsonl", "ids": "smap-02", "count": 120, "from_tests": 0, "designed": 120, "synthetic": 0, "reflects": "panel_config.settings_map.SettingsMap.get, Setting.nbytes, end, mask, partial, writable"}
+{"fn": "smap_sensitive", "file": "smap_sensitive.jsonl", "ids": "smap-03", "count": 83, "from_tests": 0, "designed": 83, "synthetic": 0, "reflects": "panel_config.settings_map.SettingsMap.is_sensitive"}
+{"fn": "smap_decode", "file": "smap_decode.jsonl", "ids": "smap-04", "count": 388, "from_tests": 299, "designed": 89, "synthetic": 0, "reflects": "panel_config.settings_map.SettingsMap.decode"}
+{"fn": "smap_encode", "file": "smap_encode.jsonl", "ids": "smap-05", "count": 789, "from_tests": 682, "designed": 107, "synthetic": 0, "reflects": "panel_config.settings_map.SettingsMap.encode"}
+{"fn": "eng_route", "file": "eng_route.jsonl", "ids": "eng-01", "count": 119, "from_tests": 0, "designed": 119, "synthetic": 0, "reflects": "panel_config.engine.PanelConfigEngine._route, needs_session"}
+{"fn": "eng_plan", "file": "eng_plan.jsonl", "ids": "eng-02", "count": 17, "from_tests": 0, "designed": 17, "synthetic": 0, "reflects": "panel_config.engine.PanelConfigEngine._plan"}
+{"fn": "eng_describe", "file": "eng_describe.jsonl", "ids": "eng-03", "count": 62, "from_tests": 0, "designed": 62, "synthetic": 0, "reflects": "panel_config.engine.PanelConfigEngine._describe"}
+{"fn": "eng_frames", "file": "eng_frames.jsonl", "ids": "eng-04", "count": 166, "from_tests": 0, "designed": 166, "synthetic": 18, "reflects": "panel_config.engine._login_answer, _session_over, _session_over_shared, _why"}

@@ -1,0 +1,9 @@
+# EXPECT: CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH must stay off
+# RULE: R21
+# A core dump in flash would hold the alarm codes and the camera pictures that were in RAM.
+packages:
+  base: !include base.yaml
+esp32:
+  framework:
+    sdkconfig_options:
+      CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH: y

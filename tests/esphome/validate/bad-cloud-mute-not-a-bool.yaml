@@ -1,0 +1,20 @@
+# EXPECT: cloud. allow_mute.|allow_mute.*boolean|Expected boolean value
+# RULE: SCHEMA
+# cloud.allow_mute is a flag: true or false and nothing else.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: sometimes
