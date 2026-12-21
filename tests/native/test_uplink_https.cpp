@@ -43,7 +43,8 @@ class FakeWorker final : public vcore::HttpsJobs {
     const ByteView parts[2] = {request.head.bytes(), request.body.bytes()};
     for (const ByteView &b : parts) {
       const size_t n = b.size < kKeep - len ? b.size : kKeep - len;
-      std::memcpy(last + len, b.data, n);
+      if (n > 0)  // an empty view may carry a null pointer, which memcpy may not be given
+        std::memcpy(last + len, b.data, n);
       len += n;
     }
     is_film = len > 20 && std::memcmp(last, "POST /scripts/pir_film", 22) == 0;
