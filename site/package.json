@@ -11,7 +11,7 @@
   "dependencies": {
     "@chrisns/design": "github:chrisns/design",
     "@mermaid-js/mermaid-cli": "12.2.0",
-    "marked": "^15.0.0",
+    "marked": "^18.0.0",
     "puppeteer": "25.19.0"
   }
 }
