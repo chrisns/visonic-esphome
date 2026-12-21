@@ -774,9 +774,17 @@ class ProbedTls(support.MockCase):
             return next((ln.split(mark, 1)[1].strip() for ln in text.splitlines() if mark in ln), "")
 
         certs = [ssl.PEM_cert_to_DER_cert(c) for c in __import__("re").findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", text, 16)]
-        # OpenSSL 3.0 (Ubuntu's) labels the key line "Server Temp Key", 3.2 and later "Peer Temp Key".
+        # OpenSSL 3.0 (Ubuntu's) labels the key line "Server Temp Key", 3.2 and later "Peer Temp Key";
+        # and 3.0 names the signature RSA-PSS or RSA with the digest on its own line, where 3.2
+        # gives the TLS name (rsa_pss_rsae_sha256). Both are read as the TLS name.
+        signature = after("Peer signature type: ")
+        digest = after("Peer signing digest: ").lower()
+        if signature == "RSA-PSS":
+            signature = f"rsa_pss_rsae_{digest}"
+        elif signature == "RSA":
+            signature = f"rsa_pkcs1_{digest}"
         return {"suite": after("Cipher is "), "version": after("New, ").split(",")[0], "key": after("Peer Temp Key: ") or after("Server Temp Key: "),
-                "signature": after("Peer signature type: "), "server_key": after("Server public key is "), "certs": [len(c) for c in certs],
+                "signature": signature, "server_key": after("Server public key is "), "certs": [len(c) for c in certs],
                 "alert": "alert handshake failure" in text, "text": text}
 
     async def test_the_firmware_offer_gets_the_suite_the_curve_the_key_and_the_chain_the_probe_recorded(self) -> None:
