@@ -194,6 +194,8 @@ stops it by process id:
    record survives a restart;
 2. `VCORE_SELFTEST=stall`: the stall test on real threads. The verdict is the log line
    `stall self-test RESULT: PASS ...`;
+   `VCORE_STALL_MAX_GAP_MS` raises its 50 ms tick-gap limit on a shared CI machine, up to
+   250 ms; dropped bytes and late acks still fail it;
 3. `VCORE_SELFTEST=stall-inline`: the negative control, which must log `RESULT: FAIL`
    with a tick gap of about 5000 ms;
 4. `VCORE_SELFTEST=link` with `loopback_peer.py`: the TCP panel link (record framing,

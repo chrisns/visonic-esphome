@@ -43,6 +43,14 @@ bool StallSelfTest::configure(TcpSerial *serial, HttpsWorker *https, uint16_t jo
     if (value >= 100 && value <= 60000)
       this->stall_ms_ = static_cast<uint32_t>(value);
   }
+  // A shared CI machine can hold the whole program up for longer than 50 ms. The limit can
+  // be raised there, never above 250 ms: a 2048 byte ring at 38400 baud fills in 533 ms, and
+  // dropped bytes and late acks are judged on their own whatever this limit is.
+  if (const char *ms = std::getenv("VCORE_STALL_MAX_GAP_MS")) {
+    const unsigned long value = std::strtoul(ms, nullptr, 10);
+    if (value >= MAX_TICK_GAP_MS && value <= 250)
+      this->max_gap_limit_ms_ = static_cast<uint32_t>(value);
+  }
   this->phase_ = Phase::WAITING;
   this->serial_->divert_to(this);  // the acks come here. The socket is never opened
   ESP_LOGI(TAG, "stall self-test armed: the HTTPS job will block for %u ms %s", (unsigned) this->stall_ms_,
@@ -134,7 +142,7 @@ void StallSelfTest::report_(vcore::Core &core) {
   const vcore::Core::Stats stats = core.stats();
   core.self_test().end_stream();
   const uint32_t max_pass_ms = this->max_pass_us_ / 1000;
-  const bool pass = this->max_gap_ms_ < MAX_TICK_GAP_MS && this->dropped_ == 0 && stream.bytes == this->taken_ &&
+  const bool pass = this->max_gap_ms_ < this->max_gap_limit_ms_ && this->dropped_ == 0 && stream.bytes == this->taken_ &&
                     this->acks_ == stream.chunks && this->late_acks_ == 0 && this->acks_out_of_order_ == 0 &&
                     job.finished == 1 && job.last == vcore::Status::kOk && !job.lent && stats.over_budget == 0 &&
                     stats.reentered == 0 && max_pass_ms < MAX_PASS_MS;

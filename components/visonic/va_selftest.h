@@ -66,6 +66,7 @@ class StallSelfTest final : public TxSink {
   bool inline_{false};
   bool boot_done_{false};
   uint32_t stall_ms_{5000};
+  uint32_t max_gap_limit_ms_{MAX_TICK_GAP_MS};
 
   uint64_t stream_start_us_{0};
   uint64_t now_us_{0};

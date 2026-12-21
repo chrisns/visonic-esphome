@@ -180,8 +180,9 @@ run build/host-stall.log 30 "stall self-test RESULT" VCORE_SELFTEST=stall
 grep -h "stall self-test RESULT" build/host-stall.log | sed 's/^.*RESULT:/  RESULT:/'
 verdict=$(sed -n 's/.*stall self-test RESULT: \([A-Z]*\) .*/\1/p' build/host-stall.log | head -1)
 gap=$(field max_tick_gap_ms build/host-stall.log)
-if [ "$verdict" != "PASS" ] || [ -z "$gap" ] || [ "$gap" -ge 50 ]; then
-  echo "FAIL: the stall test did not pass (verdict '$verdict', largest tick gap '$gap' ms, limit 50)" >&2
+gap_limit=${VCORE_STALL_MAX_GAP_MS:-50}
+if [ "$verdict" != "PASS" ] || [ -z "$gap" ] || [ "$gap" -ge "$gap_limit" ]; then
+  echo "FAIL: the stall test did not pass (verdict '$verdict', largest tick gap '$gap' ms, limit $gap_limit)" >&2
   fail=1
 fi
 

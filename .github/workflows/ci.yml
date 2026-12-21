@@ -208,5 +208,9 @@ jobs:
         env:
           ESPHOME_ESP_IDF_PREFIX: /Users/runner/.cache/esphome-idf
           VCORE_ALLOW_FETCH: "1"
+          # A shared runner held the loop for 84 ms on the first public run. 250 ms is still
+          # under half the time a 2048 byte ring takes to fill at 38400 baud, and the test
+          # still fails on any dropped byte or late ack.
+          VCORE_STALL_MAX_GAP_MS: "250"
       - if: always()
         run: make clean-esphome
