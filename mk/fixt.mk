@@ -85,6 +85,7 @@ INVENTORY += tests/gaps:gap-coverage tests/cloud_rig:phase4-e2e tests/emu:emu-he
   tests/esphome/loopback_peer.py:stall-host tests/esphome/net_fence.c:stall-host tests/esphome/net_fence_check.c:stall-host \
   tests/esphome/layout_proof.sh:layout-proof tests/esphome/maps_proof.sh:maps-proof tests/esphome/observer_builds.sh:observer-builds \
   tests/esphome/panel_link.sh:panel-link tests/esphome/validate.sh:validate tests/esphome/secrets_hidden.sh:validate \
+  tests/esphome/subdevices_proof.py:validate tests/esphome/zone_aliases_match.py:validate \
   tests/esphome/secrets_proof.py:secrets-proof tests/esphome/validate/stub_components/stream_server:validate \
   tests/esphome/tls_proof.sh:fixc-tls
 

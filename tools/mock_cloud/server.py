@@ -167,6 +167,12 @@ class MockCloud:
         """True when nothing is in flight: no HTTPS request being served and no request to the panel open."""
         return self._https_busy == 0 and not any(link.open for link in self.links if not link.gone.is_set())
 
+    async def await_redial(self, seconds: float) -> None:
+        """Until the client has dialled again after the last hang-up, for at most `seconds`. At once when none is owed."""
+        end = time.monotonic() + seconds
+        while self._redial_due and time.monotonic() < end:
+            await asyncio.sleep(0.02)
+
     async def stop(self) -> dict[str, Any]:
         if not self._started:
             self.transcript.needs = self.requirement_lines()

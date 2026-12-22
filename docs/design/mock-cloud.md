@@ -823,7 +823,8 @@ run that was never judged.
    `capture`) on the live session. `SIGUSR2` makes the service hang up now.
 4. Stop it with `SIGTERM` or `SIGINT`, or start it with `--until-met SECONDS` and it stops by
    itself once every requirement is met and nothing is in flight, or after SECONDS with the
-   verdict as it stands. At the stop it ends open captures, writes the verdict, prints the
+   verdict as it stands. Started that way and signalled just after a hang-up, it waits up to 5 s
+   for the redial it is owed. At the stop it ends open captures, writes the verdict, prints the
    summary as the last line of standard output, deletes its folder and exits.
 5. Read the verdict. Exit status 0 means `ok: true`. Status 1 means a requirement not met: a
    finding, a failed step, a failed capture, a redial still awaited, or too little seen. Status 2
@@ -852,7 +853,7 @@ that tree: bytecode writing is switched off before the import.
 | `test_acceptance.py` | 18, 1 of them opt-in | ACCEPTANCE: the real `CloudSession`, `Uplink`, `UpdateKeepAlive` and `FilmUploader`, unchanged, against the strict mock, through a tiny stand-in panel. It includes both hang-up regimes, a panel that sends the other checksum form, the fourteen-setting read in spaced frames, the table reads and the ask-list, the read of a code-bearing setting and the `full` profile |
 | `test_rejection.py` | 62 | REJECTION: each wrong client fails in the way the table says. Each test names its tag |
 | `test_modes.py` | 59 | Film switches, each with both values; faults; the reference client under faults; the sealed variant; TLS offers; the probed TLS profile row by row; transcript; command line; this document |
-| `test_verdict.py` | 24 | The verdict: vacuous runs fail, every profile says what it demands and fails with no client, requirements on the command line, `--until-met`, the forwarder's port, and a start that fails leaves nothing behind |
+| `test_verdict.py` | 25 | The verdict: vacuous runs fail, every profile says what it demands and fails with no client, requirements on the command line, `--until-met`, the forwarder's port, and a start that fails leaves nothing behind |
 
 185 tests are collected. One is skipped unless `MOCK_CLOUD_REALTIME=1` is set.
 

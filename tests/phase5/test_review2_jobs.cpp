@@ -209,7 +209,7 @@ VT_TEST(r2h_remove_whose_outcome_is_unknown_is_reported_as_such) {
   alignas(Rig) static uint8_t storage[sizeof(Rig)];
   Rig &rig = *new (storage) Rig(false);
   const uint16_t at = rig.cfg.panel.record_addr(vcore::MapKind::kZone, 6);
-  const uint8_t rec[10] = {0x41, 0x18, 0x2D, 0, 0, 0, 0, 0, 0, 0};
+  const uint8_t rec[10] = {0x41, 0x18, 0x2D, 0, 0, 0, 0x97, 0x2B, 0x02, 0xEA};
   for (uint16_t i = 0; i < 10; i++)
     rig.cfg.panel.poke(static_cast<uint16_t>(at + i), rec[i]);
   JobRequest remove{};

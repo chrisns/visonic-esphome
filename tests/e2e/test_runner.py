@@ -245,6 +245,27 @@ class Verdicts(unittest.TestCase):
         self.assertIn("make host-build", done.stderr)
 
 
+class CloudStopsFirst(unittest.TestCase):
+    """A run that ends between a hang-up and the redial it is owed: the mock cloud is stopped before the host program."""
+
+    def stopped(self, args: list[str]) -> bool:
+        with tempfile.TemporaryDirectory() as tmp:
+            run = runner.Run(Path(tmp))
+            run.procs = {name: subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"]) for name in ("cloud", "firmware")}
+            try:
+                runner.stop_cloud_first(run, args)
+                self.assertIsNone(run.procs["firmware"].poll())  # still there to dial again
+                return run.procs["cloud"].poll() is not None
+            finally:
+                for proc in run.procs.values():
+                    proc.kill()
+                    proc.wait()
+
+    def test_only_a_cloud_that_waits_for_its_needs_is_stopped_early(self) -> None:
+        self.assertTrue(self.stopped(["--until-met", "400"]))
+        self.assertFalse(self.stopped([]))
+
+
 class LoopGate(unittest.TestCase):
     """fixt (test review F6): the loop gate of the integrated firmware can fail, each way."""
 

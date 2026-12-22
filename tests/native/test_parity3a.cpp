@@ -346,6 +346,22 @@ VT_TEST(decode_mo08_disarm_in_the_entry_delay_never_triggers) {
   }
 }
 
+// Entry delay straight to an exit delay: the panel was disarmed and armed again and the status
+// between was lost (or never sent). Someone is at the keypad: not an alarm. D21 is for the
+// entry delay that ran out, which reads armed.
+VT_TEST(decode_mo08_entry_delay_to_arming_never_triggers) {
+  for (const uint8_t arming : {uint8_t{0x01}, uint8_t{0x02}, uint8_t{0x11}, uint8_t{0x12}}) {
+    DecodeRig &r = fresh_decode();
+    r.status(0x05);
+    r.status(0x03);
+    r.event(0x00, 0x01);  // an interior zone passed on the way to the keypad
+    r.status(arming);
+    VT_CHECK(!r.state.partition().siren && r.state.ha_state() == vcore::HaState::kArming);
+    r.status(0x05);
+    VT_CHECK(!r.state.partition().siren && r.state.ha_state() == vcore::HaState::kArmedAway);
+  }
+}
+
 // Only an alarm event that came during the entry delay is tested again at the status. A stale
 // intruder flag from the exit delay does not trigger when the status returns to armed without
 // one; the alarm event, when it comes, does (the existing siren test).

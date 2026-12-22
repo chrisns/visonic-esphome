@@ -9,6 +9,8 @@ A scenario is a dict:
   expect_violations rules of the mock that this scenario is meant to break
   no_oracle         stretches where the oracle is no reference for a correct master, and what
                     replaces the comparison there (not_copied.py, mark_regions)
+  amend             state lines that hold the firmware's deliberate difference instead of
+                    pyvisonic's values, each under its parity.md rule (not_copied.py, amend_states)
   script            steps, run in order:
       ("start",)                      create the master and connect
       ("stop",)                       stop the master, as a host shutdown does
@@ -206,6 +208,11 @@ scenario(
     ),
     leans_on=BOOT_LEANS + ["S02", "S03", "S06", "S07", "S09", "S10", "S16", "R06"],
     panel={**AT_38400, **SHORT, "announce_order": "event_first"}, master_baud=38400,
+    amend=[{
+        "rule": "D21", "lines": 2,
+        "match": {"p0_state": "ARMED_AWAY", "ha_state": "armed_away", "p0_intruder": True, "p0_siren": False},
+        "set": {"ha_state": "triggered", "p0_siren": True, "p0_siren_zone": 1},
+    }],
     expect_violations=starts(1),
     script=BOOT + [
         ("host", "arm_away"), ("until", "p0_state=ARMED_AWAY", 40), ("wait", 6.6),

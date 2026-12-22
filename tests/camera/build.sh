@@ -4,11 +4,15 @@ set -eu
 cd "$(dirname "$0")"
 here=$(pwd)
 mkdir -p build
-# ArduinoJson from ESPHome's own component cache, as tests/ha6b/build_host.sh takes it.
-if [ ! -d build/deps/ArduinoJson ]; then
-  zip=$(ls "$("$(dirname "$0")"/../../tools/idf_dir.sh)"/component_mirror/components/bblanchon/arduinojson/7.4.3/*.zip | head -1)
-  mkdir -p build/deps/ArduinoJson
-  unzip -q -o "$zip" -d build/deps/ArduinoJson
+# ArduinoJson from ESPHome's own component cache, as tests/ha6b/build_host.sh takes it: moved
+# into place only when whole, so that a failed run leaves no half folder to break the next.
+if [ ! -f build/deps/ArduinoJson/ArduinoJson.h ]; then
+  rm -rf build/deps/ArduinoJson build/deps/.ArduinoJson.new
+  zip=$(ls "$("$here"/../../tools/idf_dir.sh)"/component_mirror/components/bblanchon/arduinojson/7.4.3/*.zip | head -1)
+  [ -n "$zip" ] || { echo "build.sh: ArduinoJson 7.4.3 is not in ESPHome's component cache" >&2; exit 1; }
+  mkdir -p build/deps/.ArduinoJson.new
+  unzip -q -o "$zip" -d build/deps/.ArduinoJson.new
+  mv build/deps/.ArduinoJson.new build/deps/ArduinoJson
 fi
 /usr/bin/clang -dynamiclib -O1 -Wall -Werror -o build/loopback_only.dylib ../ha6b/loopback_only.c
 mkdir -p ../esphome/build

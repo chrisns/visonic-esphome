@@ -101,8 +101,11 @@ void DownloadCache::real_answer(ByteView request, ByteView reply) {
     if (std::memcmp(record_.reads[i].key, key, 4) == 0)
       return;  // the first answer stands
   }
-  if (record_.read_count >= kDownloadCacheReads)
+  if (record_.read_count >= kDownloadCacheReads) {
+    // More than fits: a cycle committed without the rest would be dropped half way next time.
+    recording_ = false;
     return;
+  }
   Answer &a = record_.reads[record_.read_count++];
   put(a, reply);
   std::memcpy(a.key, key, 4);

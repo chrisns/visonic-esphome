@@ -134,6 +134,8 @@ void FakePanel::set_zone_flag(unsigned zone, const char *flag, bool value) {
     z.battery_low = value;
   if (std::strcmp(flag, "missing") == 0)
     z.missing = value;
+  if (std::strcmp(flag, "inactive") == 0)
+    z.inactive = value;
   if (std::strcmp(flag, "trouble") == 0)
     z.trouble = value;
   if (std::strcmp(flag, "bypassed") == 0)
