@@ -13,7 +13,7 @@ sync_restored_state does. It records every message and request, so a test can pr
 sent no update and no POST.
 
 Websocket: auth, config/entity_registry/list, config/entity_registry/update,
-config/device_registry/list, config_entries/get, lovelace/dashboards/list, lovelace/config,
+config/device_registry/list, config/device_registry/update, config_entries/get, lovelace/dashboards/list, lovelace/config,
 lovelace/config/save. REST: GET /api/states, GET /api/states/<id>, GET and POST
 /api/config/automation/config/<id> and /api/config/script/config/<id>.
 
@@ -144,6 +144,12 @@ class World:
                 return True, {"automation": found} if found else {}
             if kind == "config/device_registry/list":
                 return True, copy.deepcopy(self.devices)
+            if kind == "config/device_registry/update":
+                device = next((d for d in self.devices if d["id"] == msg["device_id"]), None)
+                if device is None:
+                    return False, ("not_found", "Device not found")
+                device.update({k: msg[k] for k in ("area_id", "name_by_user") if k in msg})
+                return True, copy.deepcopy(device)
             if kind == "config_entries/get":
                 if msg.get("domain") == "visonic":
                     return True, [{"entry_id": VISONIC_ENTRY, "domain": "visonic", "title": "Visonic",
