@@ -11,7 +11,7 @@ use. Nothing in the Makefile uploads, flashes or talks to a device: tests use mo
 | ESPHome 2026.10.2 | every firmware build | `brew install esphome` or `pip install esphome==2026.10.2` | `pip install esphome==2026.10.2` |
 | LLVM 22 (clang, clang-tidy, llvm-nm, sanitizer runtimes) | the native suites | `brew install llvm@22` | `sudo bash llvm.sh 22 all` from apt.llvm.org |
 | riscv32-esp-elf GCC 14.2 | the bare-metal suite under QEMU | installed by ESPHome for riscv targets, or Espressif's crosstool-NG release | Espressif's crosstool-NG release |
-| qemu-system-riscv32 | the bare-metal suite | `brew install qemu` | `apt install qemu-system-misc` |
+| qemu-system-riscv32 | the bare-metal suite | `brew install qemu` | `apt install qemu-system-riscv` (`qemu-system-misc` on 24.04) |
 | Espressif QEMU (qemu-system-xtensa) | `make emu`, `make emu-full` | Espressif's QEMU release | Espressif's QEMU release |
 | Python 3.14 | the instruments and tools | `brew install python@3.14` | setup-python or deadsnakes |
 

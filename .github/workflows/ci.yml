@@ -76,7 +76,7 @@ jobs:
           sudo bash llvm.sh "$LLVM_MAJOR" all
           echo "LLVM=/usr/lib/llvm-$LLVM_MAJOR/bin" >> "$GITHUB_ENV"
       - name: QEMU for the riscv32 bare-metal suite
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-misc
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-riscv
       - name: Cache the riscv32 toolchain
         id: riscv
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
