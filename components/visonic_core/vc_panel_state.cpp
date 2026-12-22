@@ -553,7 +553,9 @@ int PanelState::update_partition(uint8_t status, uint8_t flags, ms_t now) {
   // MO-08, a deliberate divergence (parity.md D21): the entry delay ran out and the alarm event
   // left before this status, so the siren test at the event still read entry delay. Test it
   // again now the status reads armed, or the state never shows triggered.
-  if (was_entry && !entry && armed == Tri::kTrue && part_.entry_alarm_zone >= 0)
+  // Not into an exit delay: somebody disarmed and armed again, and the status between was lost.
+  const bool arming = part_.status == PartitionStatus::kArmingHome || part_.status == PartitionStatus::kArmingAway;
+  if (was_entry && !entry && !arming && armed == Tri::kTrue && part_.entry_alarm_zone >= 0)
     siren_test(static_cast<uint8_t>(part_.entry_alarm_zone), now);
   if (!entry)
     part_.entry_alarm_zone = -1;

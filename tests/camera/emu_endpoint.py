@@ -9,6 +9,9 @@ tests/esphome/dummy_secrets.sh) with a second port forward to the endpoint, and 
   silent     a client that connects and says nothing does not keep the next one out for long
   keepalive  a client that was answered and keeps its connection open, idle, does not keep the
              next one out
+  dump       /visonic/dump: 401 with no token, else the whole text, and the server task keeps
+             the stack the emulator's gate asks for while it sends it (the handler has a buffer
+             on the stack, and no host build runs that task)
 
 A capture is not streamed here. The guest's clock runs on QEMU's instruction count and jumps
 ahead while the guest idles, the mock panel runs on the wall clock, and the panel line's
@@ -24,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import signal
 import socket
 import subprocess
@@ -107,6 +111,16 @@ def timed(port: int, path: str, token: str | None = TOKEN) -> tuple[int, float]:
     return status, time.monotonic() - started
 
 
+def log_reports(log: Path) -> int:
+    return log.read_text(errors="replace").count("EMU tasks count=")
+
+
+def httpd_stack_free(log: Path) -> int | None:
+    """The least stack the web server's task ever had left, from the probe's last report."""
+    found = re.findall(r"EMU task name=httpd stack_free_min=(\d+)", log.read_text(errors="replace"))
+    return int(found[-1]) if found else None
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", type=Path, default=HERE / "build" / "emu")
@@ -183,6 +197,20 @@ def main(argv: list[str]) -> int:
                         held.close()
                 results["keepalive"] = {"pass": status1 == 404 and status == 404 and took < NEXT_CLIENT_S,
                                         "first": status1, "status": status, "took_s": round(took, 2)}
+            if want("dump"):
+                refused = request(http_port, "/visonic/dump", None)[0]
+                before = log_reports(args.out / "uart0.log")
+                status, body, _ = request(http_port, "/visonic/dump", timeout=60)
+                # The probe reports on its own clock: wait for one that began after the dump.
+                limit = time.monotonic() + 120
+                while log_reports(args.out / "uart0.log") < before + 2 and time.monotonic() < limit:
+                    time.sleep(1)
+                free = httpd_stack_free(args.out / "uart0.log")
+                (args.out / "dump.txt").write_bytes(body)
+                results["dump"] = {"pass": refused == 401 and status == 200 and len(body) > 1000 and TOKEN.encode() not in body
+                                   and free is not None and free >= emu.MIN_STACK_FREE_IDF,
+                                   "no_token": refused, "status": status, "bytes": len(body), "httpd_stack_free": free,
+                                   "gate": emu.MIN_STACK_FREE_IDF}
     except (SystemExit, KeyboardInterrupt):
         pass
     finally:

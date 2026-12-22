@@ -262,7 +262,56 @@ void Surface::publish_panel_(ms_t now) {
     publish_text_(Ent::kCloudState, cloud_stage_text(view.cloud));
   }
   if (options_.trouble_detail)
-    publish_text_(Ent::kTroubleDetail, link && view.trouble_known ? trouble_kind_text(view.trouble_kind) : "none");
+    publish_trouble_detail_(link && view.trouble_known);
+}
+
+// "none", or the kind and the zones behind it: "communication (missing: 12; low battery: 4, 12)".
+// The zones are listed only while the panel itself reports trouble. A list too long for the
+// buffer ends in "..." after a whole number.
+void Surface::publish_trouble_detail_(bool known) {
+  char out[sizeof(trouble_detail_)];
+  const vcore::TroubleKind kind = known ? model_.view().trouble_kind : vcore::TroubleKind::kNone;
+  size_t n = static_cast<size_t>(std::snprintf(out, sizeof(out), "%s", trouble_kind_text(kind)));
+  if (kind != vcore::TroubleKind::kNone) {
+    static const char *const kLabel[] = {"missing", "inactive", "tamper", "low battery"};
+    uint64_t in[4] = {};
+    for (uint8_t slot = 1; slot <= options_.slots; slot++) {
+      if (shapes_.shape(slot) == ZoneShape::kNotEnrolled)
+        continue;
+      const vcore::ZoneView zone = model_.zone(slot);
+      const bool set[4] = {zone.missing, zone.inactive, zone.tamper, zone.battery_low};
+      for (size_t i = 0; i < 4; i++)
+        in[i] |= static_cast<uint64_t>(set[i]) << (slot - 1);
+    }
+    bool open = false;
+    bool full = false;
+    for (size_t i = 0; i < 4 && !full; i++) {
+      bool first = true;
+      for (uint8_t slot = 1; slot <= options_.slots && !full; slot++) {
+        if (((in[i] >> (slot - 1)) & 1u) == 0)
+          continue;
+        char item[24];
+        if (first) {
+          std::snprintf(item, sizeof(item), "%s%s: %u", open ? "; " : " (", kLabel[i], static_cast<unsigned>(slot));
+        } else {
+          std::snprintf(item, sizeof(item), ", %u", static_cast<unsigned>(slot));
+        }
+        const size_t len = std::strlen(item);
+        full = n + len + sizeof(", ...)") > sizeof(out);
+        n += static_cast<size_t>(std::snprintf(out + n, sizeof(out) - n, "%s", full ? ", ..." : item));
+        first = false;
+        open = true;
+      }
+    }
+    if (open)
+      std::snprintf(out + n, sizeof(out) - n, ")");
+  }
+  const auto ent = static_cast<size_t>(Ent::kTroubleDetail);
+  if (published_[ent] != kNever && std::strcmp(out, trouble_detail_) == 0)
+    return;
+  published_[ent] = kOn;
+  std::memcpy(trouble_detail_, out, sizeof(trouble_detail_));
+  entities_.text(Ent::kTroubleDetail, trouble_detail_);
 }
 
 bool Surface::built_(ZoneKey key) const {

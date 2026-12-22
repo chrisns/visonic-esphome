@@ -287,6 +287,14 @@ def wait_for_log(run: Run, pattern: str, seconds: float, stop=None) -> re.Match 
     return None
 
 
+def stop_cloud_first(run: Run, cloud_args: list[str]) -> None:
+    """The host program is done. A mock cloud started with --until-met is stopped while the program still runs: it waits
+    a few seconds for a redial it is owed (tools/mock_cloud/cli.py), and a request in flight ends by its own stop, not as
+    a link the program lost. A redial that never comes stays unmet in its verdict."""
+    if "--until-met" in cloud_args:
+        run.stop("cloud", grace=10.0)
+
+
 def foreign_sockets(pid: int) -> list[str]:
     """Sockets of a process that are not loopback. There must be none."""
     done = subprocess.run(["lsof", "-nP", "-a", "-p", str(pid), "-i"], capture_output=True, text=True, check=False)
@@ -808,6 +816,8 @@ def run_scenario(scenario: dict, out: Path, program: Path, status: Path | None, 
                             "its gap (loop_gate.end_when_caught)")
         elif found is None:
             problems.append(f"the host program did not log '{wanted}' within {scenario.get('timeout_s', 60)} s")
+        else:
+            stop_cloud_first(run, cloud_args)
         foreign = foreign_sockets(run.procs["firmware"].pid) if run.procs["firmware"].poll() is None else []
         if foreign:
             problems.append(f"the host program holds a socket that is not loopback: {foreign[0]}")

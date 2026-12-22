@@ -49,6 +49,9 @@ with my cloud uplink and panel config, chrisns/visonic) at a pinned commit (`thi
 Without that checkout `make test` skips one check and says so, and `make check` refuses to run.
 Point `VISONIC_ORACLE_TREE` at a checkout of that commit.
 
+Or let `tools/with_oracle.sh make check` make the checkout and remove it afterwards. It needs a clone of that repo with the
+`esphome-port-oracle-1` tag, beside this one or named in `VISONIC_ORACLE_REPO`.
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs five jobs, each a make target above:

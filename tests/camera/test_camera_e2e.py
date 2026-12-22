@@ -276,6 +276,7 @@ class Hammer:
         self.good: list[tuple[str, int, bytes]] = []
         self.bad: list[tuple[str, str, int]] = []
         self.idle = 0
+        self.times: list[tuple[float, int]] = []  # when each good fetch ended, and its status
         self.lock = threading.Lock()
         # At full strength (three token clients with no pause, a silent hold every second) the
         # host listener's backlog of 4 fills between loop passes and the kernel refuses Home
@@ -304,6 +305,7 @@ class Hammer:
                 status, body = try_fetch(path)
                 with self.lock:
                     self.good.append((path, status, body))
+                    self.times.append((time.time(), status))
                 time.sleep(0.1)
             time.sleep(0.3)
 
@@ -375,6 +377,12 @@ async def test_concurrent_fetches_while_ha_asks_for_a_capture(hass: HomeAssistan
             # A diagnostic only: the fetch automation's traces carry curl's return code per file.
             # It never raises: the assertions below still name the failure.
             print("MISSING", missing, "FILES", [e.data for e in files])
+            # Was the endpoint stuck, or was Home Assistant crowded out? Others served while it
+            # was turned away means crowded out.
+            told = {e.data["index"]: e.time_fired_timestamp for e in files}
+            for index in missing:
+                after = [(round(t - told[index], 1), status) for t, status in hammer.times if 0 <= t - told[index] <= 10]
+                print("HAMMER in the 10 s after file", index, "was told:", sum(st == 200 for _, st in after), "served;", after)
             try:
                 from homeassistant.components.trace.const import DATA_TRACE
                 for k, v in hass.data.get(DATA_TRACE, {}).items():
@@ -427,7 +435,10 @@ async def test_a_slow_cloud_upload_does_not_starve_home_assistant(hass: HomeAssi
         clips = listen(hass, "visonic_camera_clip")
         await asyncio.sleep(5)  # the cloud's first session settles
         await hass.async_add_executor_job(rig.cloud_capture)
-        await wait_for(lambda: len(clips) == 1, 200, "the clip event")
+        # 32 files, each held about 5 s by the slow cloud: the panel streams for about 162 s after
+        # the cloud's request, which itself comes some 30 s after the signal. 200 s left under a
+        # second to spare (measured 22 Dec 2026: 162.1 s passed, 162.5 s did not).
+        await wait_for(lambda: len(clips) == 1, 280, "the clip event")
         # haent: the cloud entities tell the truth through the API. Before haent nothing fed
         # them: `Cloud link` read off and `Cloud state` `off` while the cloud worked.
         await wait_for(lambda: state(hass, f"binary_sensor.{FN}_cloud_link") == "on", 60, "the cloud link on")

@@ -75,6 +75,29 @@ VT_TEST(cl04_a_miss_falls_back_on_the_next_cycle) {
   VT_CHECK(c.decide(V(kReadB), 600100, &reply) == CacheAnswer::kReal);
 }
 
+// More reads than the cache holds: the cycle was committed without the rest, so the next one was
+// answered from memory up to the missing read and then dropped, every second time. Such a cycle
+// always goes to the panel.
+VT_TEST(cl04_a_cycle_with_more_reads_than_fit_is_never_served) {
+  static DownloadCache c;
+  c = DownloadCache();
+  ByteView reply;
+  for (vcore::ms_t now = 1000; now < 1000000; now += 300000) {
+    VT_CHECK(c.decide(V(kEnter), now, &reply) == CacheAnswer::kReal);
+    c.real_login_written(now);
+    c.real_answer(V(kEnter), V(k3C));
+    for (uint8_t i = 0; i <= vcore::kDownloadCacheReads; i++) {
+      uint8_t read[sizeof(kReadA)];
+      std::memcpy(read, kReadA, sizeof(read));
+      read[3] = static_cast<uint8_t>(0x10 + i);
+      VT_CHECK(c.decide(V(read), now + 100, &reply) == CacheAnswer::kReal);
+      c.real_answer(V(read), V(k3FA));
+    }
+    VT_CHECK(c.decide(V(kExit), now + 200, &reply) == CacheAnswer::kReal);
+    c.real_exit_written(now + 200);
+  }
+}
+
 VT_TEST(cl04_any_panel_change_expires_it_and_the_lifetime_ends_it) {
   static DownloadCache c;
   c = DownloadCache();

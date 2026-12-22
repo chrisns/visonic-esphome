@@ -90,7 +90,7 @@ VISONIC_BLOCK = """\
     allow_mute: false
   captures:
     endpoint:
-      enabled: true
+      enabled: {endpoint}
 {token}
 """
 # Where the device build finds the secrets of the set in use (rule R23: through !secret).
@@ -121,7 +121,7 @@ def visonic_block(platform: str, which: str) -> str:
         for part, names in FRAGMENTS.items():
             (CURRENT / f"{part}.yaml").write_text("".join(f"{name}: {tag} proof_{name}\n" for name in names))
             parts[part] = f"{INDENT[part]}<<: !include build/secrets-proof/current/{part}.yaml"
-    return VISONIC_BLOCK.format(cloud_host=CLOUD_HOST[platform], **parts)
+    return VISONIC_BLOCK.format(cloud_host=CLOUD_HOST[platform], endpoint=ENDPOINT[platform], **parts)
 
 
 YAML = {
@@ -165,6 +165,10 @@ visonic:
   build_layout_probe: false
 """,
 }
+# The endpoint needs `api:`, and a host build with `api:` is the contract test (it needs
+# libraries this proof does not fetch). So the host keeps the token with the endpoint off,
+# and the device build proves the endpoint that uses it.
+ENDPOINT = {"host": "false", "esp32": "true"}
 CLOUD_HOST = {"host": "127.0.0.1", "esp32": "cloud.invalid"}
 # What a build directory holds besides sources: compiler output and downloaded parts.
 SKIP_DIRS = {".pioenvs", ".piolibdeps", "build", "managed_components", ".pio", "__pycache__"}

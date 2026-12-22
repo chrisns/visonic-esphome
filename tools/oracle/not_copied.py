@@ -147,6 +147,25 @@ def _find(rows: list[dict[str, Any]], selector: str, start: int) -> int:
     return -1
 
 
+def amend_states(scenario_id: str, scenario: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    """Write the firmware's deliberate state differences (`amend`) over pyvisonic's state lines.
+
+    Each entry names its rule in parity.md, the values a master state line must have (`match`),
+    the values it gets (`set`) and how many lines that is (`lines`). Any other number stops the
+    run: the reference changed, and the rule has to be looked at again.
+    """
+    for spec in scenario.get("amend", []):
+        hit = [r for r in rows if r.get("ch") == "state" and r.get("k") == "master"
+               and all(key in r and r[key] == value for key, value in spec["match"].items())]
+        if len(hit) != spec["lines"]:
+            raise SystemExit(f"{scenario_id}: amendment {spec['rule']} matches {len(hit)} state lines, not {spec['lines']}")
+        for row in hit:
+            for key, value in spec["set"].items():
+                if key not in row:
+                    raise SystemExit(f"{scenario_id}: amendment {spec['rule']} sets `{key}`, which the line has not")
+                row[key] = value
+
+
 def mark_regions(scenario_id: str, scenario: dict[str, Any], rows: list[dict[str, Any]]) -> None:
     """Put the `no_oracle` regions of a scenario into its trace as `note` lines, `k: region`.
 

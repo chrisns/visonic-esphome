@@ -254,7 +254,7 @@ More in [sensor settings](https://github.com/chrisns/visonic-esphome/blob/main/d
 | `boot.hold_zone_list` | `90s` (30 to 300 s) | How long to wait for the zone list before showing every slot. Not below `hold`. |
 | `actions.response_size` | `4096` | Largest action answer in bytes (2048 to 16380). Larger answers are paged. |
 | `actions.inline_wait` | `20s` (1 to 25 s) | How long an action waits before it returns a job id instead. |
-| `diagnostics.extra_entities` | none | Add `trouble_detail` (a text sensor) and `panel_event` (an event entity). |
+| `diagnostics.extra_entities` | none | Add `trouble_detail` (a text sensor: why `Panel trouble` is on and which zones are behind it, for example `communication (missing: 12; low battery: 4, 12)`) and `panel_event` (an event entity). |
 | `entities` | none | Per hub entity, such as `last_event`: `icon`, `disabled_by_default`, `internal`. |
 | `timing.panel_quiet` | `60s` (45 to 240 s) | Silence before `Panel link` goes off. |
 

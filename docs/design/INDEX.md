@@ -1382,7 +1382,7 @@ No name above was changed. `camera-e2e.md` has the detail.
 | `DecodedPanelModel::set_cloud` | the cloud side writes its verdict into the view | `vc_decoded_model.h` |
 | `cloud_state` words | `off`, `waiting_for_panel`, `paused`, `dry_run`, `connecting`, `in_session`, `keepalive_ok`, `idle`, `error_keepalive_failed`, `error_connect_failed`, `error_no_ack`, `error_nak`, `error_rx_watchdog`, `error_closed_by_cloud`. Retired: `connected`, `backing_off` | `ha-surface.md` section 2.1 |
 | `TroubleKind`, `kTroubleFromEvent`, `kTroubleFromStatusFlag`, `kTroubleFromPanelBattery`, `kTroubleFromPanelComm`, `PanelView::trouble_kind`, `trouble_sources` | the panel trouble's kind and the inputs that set it | `vc_panel_model.h` |
-| `trouble_detail` words | `none`, `general`, `communication`, `battery`, `power`, `jamming`, `telephone`. Retired: `panel` | `ha-surface.md` section 2 |
+| `trouble_detail` words | `none`, `general`, `communication`, `battery`, `power`, `jamming`, `telephone`, then the zones behind it in brackets. Retired: `panel` | `ha-surface.md` section 2 |
 | `status` action fields `trouble` and `cloud` | `{"known","kind","sources"}` and `{"link","state"}` | `vh_surface.cpp` `act_status` |
 | `haent_*` | native test names of this pass | `tests/native/test_fixt.cpp`, `test_cloud_side.cpp`, `tests/ha6/test_actions.cpp` |
 

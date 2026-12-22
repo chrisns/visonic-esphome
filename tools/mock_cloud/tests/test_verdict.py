@@ -211,6 +211,21 @@ class Requirements(support.MockCase):
         self.assertEqual((cloud.transcript.steps[0]["outcome"], cloud.transcript.steps[0]["pass"]), ("link_lost", False))
         self.assertFalse((await cloud.stop())["ok"])
 
+    async def test_a_run_stopped_just_after_a_hang_up_waits_for_the_redial_and_only_so_long(self) -> None:
+        for redials in (True, False):
+            cloud = await self.start(cfg("strict", script_first=("status",), hangup_after=0.5, require={**NO_POLLS, "hellos_min": 1, "scripts_min": 1, "redials_min": 0}))
+            await one_good_session(cloud)
+            await wait_until(lambda c=cloud: c.transcript.counters.get("hangups") == 1, 3)
+            self.assertFalse(cloud.met())
+            waiting = asyncio.create_task(cloud.await_redial(0.5 if not redials else 10))
+            if redials:
+                s = await RawSession(cloud.tcp_port).open()
+                self.addAsyncCleanup(s.close)
+                await s.hello()
+            await asyncio.wait_for(waiting, 5)
+            self.assertEqual((await cloud.stop())["ok"], redials)
+            self.assertEqual(self.unmet(cloud), [] if redials else ["redial_pending_max"])
+
     async def test_a_redial_still_awaited_at_the_stop_fails_the_run_even_when_enough_were_seen(self) -> None:
         cloud = await self.start(cfg("strict", script_first=("status",), hangup_after=0.5, require={**NO_POLLS, "hellos_min": 2, "scripts_min": 2}))
         await one_good_session(cloud)

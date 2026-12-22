@@ -250,6 +250,7 @@ class Surface final : public vcore::CommandListener, public JobListener {
   void publish_panel_(vcore::ms_t now);
   void publish_zones_(vcore::ms_t now);
   void publish_text_(Ent ent, const char *value);
+  void publish_trouble_detail_(bool known);
   void publish_binary_(Ent ent, bool value);
   void publish_binary_unknown_(Ent ent);
   void publish_number_(Ent ent, float value);
@@ -314,6 +315,7 @@ class Surface final : public vcore::CommandListener, public JobListener {
   char last_event_[64] = {};
   char last_command_[64] = {};
   char last_capture_[48] = {};
+  char trouble_detail_[160] = {};
   uint8_t zone_published_[vcore::kZoneSlots][kZoneKeys] = {};
   vcore::ms_t pulse_until_[vcore::kZoneSlots] = {};
   bool bypass_known_[vcore::kZoneSlots] = {};

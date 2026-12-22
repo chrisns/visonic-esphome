@@ -307,6 +307,7 @@ def _normal(path: str) -> list[str]:
 
 def selftest() -> int:
     """Checks on the harness itself. Each line of output is one claim and whether it held."""
+    import shutil
     import subprocess
 
     names = ["cold_start_9600_to_38400", "entry_delay_expiry_alarm", "image_requested", "standard_mode_arm_and_disarm"]

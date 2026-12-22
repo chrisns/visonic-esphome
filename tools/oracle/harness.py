@@ -579,6 +579,8 @@ class OracleRun:
                 row["by"] = cause.get(row["t_us"], "timer")
         # 4. The stretches where the oracle is no reference for a correct master.
         not_copied.mark_regions(self.tr.header["id"], self.sc, rows)
+        # 5. The firmware's deliberate state differences, each under its rule of parity.md.
+        not_copied.amend_states(self.tr.header["id"], self.sc, rows)
 
     # ------------------------------------------------------------------ callbacks from pyvisonic
     def _callbacks(self) -> VisonicClientCallbacks:

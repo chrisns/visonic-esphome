@@ -16,7 +16,7 @@ set -u
 cd "$(dirname "$0")"
 root=$(cd ../.. && pwd)
 llvm_nm="${LLVM:-$(dirname "$(command -v clang++)")}/llvm-nm"
-xtensa_nm=${XTENSA_BIN:-$(ls -d "$("$(dirname "$0")"/../../tools/idf_dir.sh)"/tools/xtensa-esp-elf/*/xtensa-esp-elf/bin 2>/dev/null | tail -1)}/xtensa-esp32-elf-nm
+xtensa_nm=${XTENSA_BIN:-$(ls -d "$(../../tools/idf_dir.sh)"/tools/xtensa-esp-elf/*/xtensa-esp-elf/bin 2>/dev/null | tail -1)}/xtensa-esp32-elf-nm
 mkdir -p build
 fail=0
 say() { printf '  %-58s %s\n' "$1" "$2"; }

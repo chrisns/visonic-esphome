@@ -516,6 +516,56 @@ VT_TEST(haent_cloud_entities_show_the_cloud_sides_verdict) {
   VT_CHECK(answer->json.find("\"cloud\":{\"link\":true,\"state\":\"error_keepalive_failed\"}") != std::string::npos);
 }
 
+// The kind alone sends the owner to the keypad: "communication" can be one contact with a flat
+// battery that the panel no longer hears. The zones behind it are listed.
+VT_TEST(night_trouble_detail_lists_the_zones) {
+  Rig rig;
+  rig.options.trouble_detail = true;
+  // All 36 slots enrolled, in the stored table and in the panel's own list.
+  vcore::ZoneTableRecord table{};
+  for (unsigned z = 1; z <= rig.options.slots; z++) {
+    table.set(z, vcore::ZoneShape::kContact);
+    rig.panel.set_zone(z, vcore::SensorKind::kMagnet, true);
+  }
+  VT_CHECK(vcore::save(rig.store, table) == vcore::Status::kOk);
+  rig.start();
+  rig.panel.come_up(vcore::PanelWord::kDisarmed, true);
+  rig.run(50);
+  const auto &text = rig.rec.texts[static_cast<size_t>(Ent::kTroubleDetail)];
+  // A flat battery with no panel trouble stays on the zone's own sensor.
+  rig.panel.set_zone_flag(2, "battery_low", true);
+  rig.run(50);
+  VT_CHECK(text == "none");
+  rig.panel.set_zone_flag(3, "missing", true);
+  rig.panel.set_zone_flag(3, "battery_low", true);
+  rig.panel.edit().trouble = true;
+  rig.panel.edit().trouble_kind = vcore::TroubleKind::kCommunication;
+  rig.run(50);
+  VT_CHECK(text == "communication (missing: 3; low battery: 2, 3)");
+  // One zone heals: the text follows with the kind unchanged.
+  rig.panel.set_zone_flag(3, "missing", false);
+  rig.run(50);
+  VT_CHECK(text == "communication (low battery: 2, 3)");
+  rig.panel.set_zone_flag(1, "inactive", true);
+  rig.panel.set_zone_flag(4, "tamper", true);
+  rig.run(50);
+  VT_CHECK(text == "communication (inactive: 1; tamper: 4; low battery: 2, 3)");
+  // Every zone in every list: cut at a whole number, inside Home Assistant's 255 characters.
+  for (unsigned z = 1; z <= rig.options.slots; z++) {
+    for (const char *flag : {"missing", "inactive", "tamper", "battery_low"})
+      rig.panel.set_zone_flag(z, flag, true);
+  }
+  rig.run(50);
+  VT_CHECK(text.size() < 160);
+  VT_CHECK(text.substr(0, 27) == "communication (missing: 1, ");
+  VT_CHECK(rig.options.slots == 36);
+  VT_CHECK(text.size() > 100 && text.substr(text.size() - 6) == ", ...)");
+  rig.panel.edit().trouble = false;
+  rig.panel.edit().trouble_kind = vcore::TroubleKind::kNone;
+  rig.run(50);
+  VT_CHECK(text == "none");
+}
+
 // haent: `Trouble detail` names the kind as pyvisonic does (it read `panel` for every kind),
 // and the `status` action names the inputs that set it: the bit behind `Panel trouble`.
 VT_TEST(haent_trouble_detail_and_status_name_the_kind_and_the_bit) {

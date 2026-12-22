@@ -145,6 +145,11 @@ def profiles_markdown() -> str:
     return "\n".join(lines)
 
 
+# Asked to stop with a redial still owed, a mock started with --until-met waits this long for it. The client dials about
+# 1 s after a hang-up. One that does not come stays unmet in the verdict.
+REDIAL_GRACE_S = 5.0
+
+
 async def _run(cfg, usr1_steps: tuple[str, ...], until_met: float | None = None) -> int:  # noqa: ANN001
     cloud = MockCloud(cfg)
     stop = asyncio.Event()
@@ -163,6 +168,8 @@ async def _run(cfg, usr1_steps: tuple[str, ...], until_met: float | None = None)
             end = loop.time() + until_met
             while not stop.is_set() and loop.time() < end and not (cloud.met() and cloud.idle()):
                 await asyncio.sleep(0.02)
+            if stop.is_set():
+                await cloud.await_redial(REDIAL_GRACE_S)  # the caller stopped the run just after a hang-up
     finally:
         summary = await cloud.stop()
     print(json.dumps(summary, separators=(",", ":")), flush=True)
