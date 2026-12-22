@@ -279,9 +279,9 @@ void CfgPanel::table_reply(uint16_t table, uint16_t first, uint16_t count, uint1
   data[at++] = static_cast<uint8_t>(first >> 8);
   data[at++] = static_cast<uint8_t>(count & 0xFF);
   data[at++] = static_cast<uint8_t>(count >> 8);
-  for (uint16_t e = first; e < first + count; e++) {
+  for (uint16_t i = 0; i < count; i++) {
     uint16_t addr = 0;
-    data[at++] = foreign ? kNoiseByte : table_addr(table, e, &addr) ? mem[addr] : 0;
+    data[at++] = foreign ? kNoiseByte : table_addr(table, static_cast<uint16_t>(first + i), &addr) ? mem[addr] : 0;
   }
   data[at++] = counter_++;
   uint8_t buf[240];

@@ -36,7 +36,8 @@ for (const p of pages) {
 }
 
 function decode(s) {
-  return s.replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+  // &amp; last, or "&amp;quot;" would be decoded twice.
+  return s.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 }
 
 for (const p of pages) {
