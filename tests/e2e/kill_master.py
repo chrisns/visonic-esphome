@@ -37,7 +37,7 @@ CASES = {
     # name: (log line to kill at, extra wait after it in s, env for the first run, what the restart must reach)
     "at_login": (r"master mode: DOWNLOAD", 0.0, {}, r"master test: PowerLink reached|master mode: POWERLINK"),
     "mid_enrol": (r"master mode: STANDARD_PLUS", 2.2, {}, r"master mode: POWERLINK"),
-    "mid_command": (r"master test: arm away answered SUCCESS", 0.3, {"VCORE_MASTER_TEST": "arm_cycle"}, r"master limited mode reason|master mode: POWERLINK"),
+    "mid_command": (r"master test: arm away answered SUCCESS", 0.0, {"VCORE_MASTER_TEST": "arm_cycle"}, r"master limited mode reason|master mode: POWERLINK"),
     "mid_image": (r"master mode: POWERLINK", 0.0, {}, r"master mode: POWERLINK"),
 }
 
@@ -50,6 +50,23 @@ def wait_log(path: Path, pattern: str, seconds: float, after: int = 0) -> bool:
             return True
         time.sleep(0.1)
     return False
+
+
+def wait_sent(control_port: int, seconds: float) -> bool:
+    """True once the mock panel has received an arm or disarm command (A1)."""
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if int(runner.control(control_port, "counts").get("rx_a1", 0)) > 0:
+            return True
+        time.sleep(0.02)
+    return False
+
+
+def arms_written(record: Path) -> int:
+    """The arms among the A1 commands the panel received. A1 is the disarm too, with 00 as its fifth byte."""
+    rows = [json.loads(line) for line in record.read_text().splitlines() if line.strip()]
+    frames = [bytes.fromhex(row["hex"]) for row in rows if row.get("dir") == "tx" and row.get("hex", "").startswith("0da1")]
+    return sum(len(frame) > 4 and frame[4] != 0 for frame in frames)
 
 
 def run_case(name: str, program: Path, out: Path) -> list[str]:
@@ -85,10 +102,13 @@ def run_case(name: str, program: Path, out: Path) -> list[str]:
         if name == "mid_image":
             runner.control(ports["control_port"], "capture 4 3")
             time.sleep(4.0)  # inside the capture: the panel is sending its first file
+        if name == "mid_command" and not wait_sent(ports["control_port"], 5):
+            return ["the arm never reached the mock panel"]
         time.sleep(extra)
         run.procs["firmware"].send_signal(signal.SIGKILL)
         run.procs["firmware"].wait(timeout=5)
         before = runner.control(ports["control_port"], "state")
+        sent = int(runner.control(ports["control_port"], "counts").get("rx_a1", 0))
         # Restart over the same preferences, with no test cycle: nothing may be replayed.
         log2 = out / "second.raw"
         run.start("firmware", [str(program)], out, env=env, stdout_file="second.raw")
@@ -106,8 +126,9 @@ def run_case(name: str, program: Path, out: Path) -> list[str]:
         for rule in FORBIDDEN:
             if rule in rules:
                 problems.append(f"the mock panel recorded '{rule}' ({violations.get('first', '')})")
-        if name == "mid_command" and int(counts.get("rx_a1", 0)) != 1:
-            problems.append(f"the arm was written {counts.get('rx_a1', 0)} times, not once")
+        # The test cycle disarms about 0.3 s after its arm, so on a slow machine the kill can come after both.
+        if name == "mid_command" and int(counts.get("rx_a1", 0)) != sent:
+            problems.append(f"the restart wrote {int(counts.get('rx_a1', 0)) - sent} arm or disarm commands of its own")
         runner.control(ports["control_port"], "quit")
     except (runner.SetupError, OSError, ValueError) as err:
         problems.append(f"setup: {err}")
@@ -117,6 +138,8 @@ def run_case(name: str, program: Path, out: Path) -> list[str]:
             if (out / raw).exists():
                 (out / raw.replace(".raw", ".log")).write_text(re.sub(r"\x1b\[[0-9;]*m", "", (out / raw).read_text(errors="replace")))
                 (out / raw).unlink()
+    if name == "mid_command" and not problems and (arms := arms_written(out / "panel.jsonl")) != 1:
+        problems.append(f"the arm was written {arms} times, not once")
     return problems
 
 
