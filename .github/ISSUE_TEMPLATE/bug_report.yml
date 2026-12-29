@@ -25,7 +25,7 @@ body:
     id: esphome
     attributes:
       label: ESPHome version
-      placeholder: "2026.10.2"
+      placeholder: "2026.12.3"
     validations:
       required: true
   - type: input

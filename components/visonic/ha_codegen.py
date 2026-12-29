@@ -477,11 +477,16 @@ def _zone_devices(config) -> list:
     written before this, or one that sets an area) is left to the YAML: same id, same hash."""
     if not config["zones"]["sub_devices"]:
         return []
-    from esphome.core.config import DEVICE_SCHEMA
+    from esphome.core import config as core_config
+
+    DEVICE_SCHEMA = core_config.DEVICE_SCHEMA
+    # ESPHome 2026.12 asks how a sub-device relates to the board. "via" is what every release
+    # before it did, so nothing moves in Home Assistant.
+    relation = {"relation": "via"} if hasattr(core_config, "CONF_RELATION") else {}
 
     listed = _user_device_ids()
     return [
-        DEVICE_SCHEMA({CONF_ID: zone_device_id(slot), CONF_NAME: f"Zone {slot:02d}"})
+        DEVICE_SCHEMA({CONF_ID: zone_device_id(slot), CONF_NAME: f"Zone {slot:02d}", **relation})
         for slot in range(1, config["zones"]["slots"] + 1)
         if zone_device_id(slot) not in listed
     ]

@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ESPHOME_VERSION: "2026.10.2"
+  ESPHOME_VERSION: "2026.12.3"
   PYTHON_VERSION: "3.14"
   LLVM_MAJOR: "22"
   # ESPHome 2026.10 builds esp32 with its own ESP-IDF backend, not PlatformIO: this is the
@@ -152,7 +152,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      # ESPHome pins its own aioesphomeapi (46.12.0 for 2026.10.2), which is all the full
+      # ESPHome pins its own aioesphomeapi (46.34.0 for 2026.12.3), which is all the full
       # scenario needs. Naming another version here makes pip refuse the install.
       - run: pip install "esphome==$ESPHOME_VERSION"
       # What Espressif's Linux build of qemu-system-xtensa links against (its NEEDED entries),

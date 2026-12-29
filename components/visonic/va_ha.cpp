@@ -426,13 +426,15 @@ void HaSurface::fire(const char *event, const EventField *fields, size_t count) 
   if (api::global_api_server == nullptr || !api::global_api_server->is_connected())
     return;  // nobody to tell: an event is not queued (spike B2, E3)
   api::HomeassistantActionRequest request;
-  request.service = StringRef(event);
+  // ESPHome 2026.12 made these fields a ProgmemStringRef, built from a StringRef. The cast
+  // is right for both.
+  request.service = decltype(request.service)(StringRef(event));
   request.is_event = true;
   request.data.init(count);
   for (size_t n = 0; n < count; n++) {
     auto &entry = request.data.emplace_back();
-    entry.key = StringRef(fields[n].key);
-    entry.value = StringRef(fields[n].value);
+    entry.key = decltype(entry.key)(StringRef(fields[n].key));
+    entry.value = decltype(entry.value)(StringRef(fields[n].value));
   }
   api::global_api_server->send_homeassistant_action(request);
 #else
