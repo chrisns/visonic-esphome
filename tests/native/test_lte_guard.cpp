@@ -113,7 +113,7 @@ VT_TEST(lte_in_only_answers_from_the_control_centre) {
   Packet ping = make(kIcmp, kOther, 0x0800, kUs, 0);
   VT_CHECK(!in(ping));
   Packet too_big = make(kIcmp, kOther, 0x0304, kUs, 0);
-  VT_CHECK(in(too_big) && !out(too_big));
+  VT_CHECK(!in(too_big) && !out(too_big));
 }
 
 VT_TEST(lte_fragments_ipv6_and_short_packets_are_dropped) {

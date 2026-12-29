@@ -5,8 +5,8 @@
 //
 //   out   TCP to a control centre address on one of its two ports, and the one DNS query
 //         that found the address (our own resolver's port, to the carrier's servers).
-//   in    TCP from those same addresses and ports that is not a new connection, the answer to
-//         that query, and the ICMP that says a packet was too big.
+//   in    TCP from those same addresses and ports that is not a new connection, and the
+//         answer to that query.
 //
 // Everything else is dropped: IPv6, fragments, ping, broadcast, any other host. The rules
 // start empty, so before the address is known only the query passes, and before that nothing.

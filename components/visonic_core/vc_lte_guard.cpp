@@ -6,7 +6,7 @@ namespace vcore {
 
 namespace {
 
-constexpr uint8_t kIcmp = 1, kTcp = 6, kUdp = 17;
+constexpr uint8_t kTcp = 6, kUdp = 17;
 constexpr uint8_t kSyn = 0x02, kAck = 0x10, kRst = 0x04;
 
 uint16_t be16(const uint8_t *p) { return static_cast<uint16_t>((p[0] << 8) | p[1]); }
@@ -79,9 +79,7 @@ bool lte_may_receive(const LteRules &rules, ByteView packet) {
   if (p.protocol == kUdp)
     return p.inner_len >= 8 && is_dns(rules, p.from) && be16(p.inner) == 53 && rules.dns_local_port != 0 &&
            be16(p.inner + 2) == rules.dns_local_port;
-  // "Fragmentation needed": without it a connection over a narrow path stalls. lwIP answers it
-  // with nothing.
-  return p.protocol == kIcmp && p.inner_len >= 8 && p.inner[0] == 3 && p.inner[1] == 4;
+  return false;  // ICMP too: lwIP makes no use of "fragmentation needed"
 }
 
 // ---------------------------------------------------------------------------- DNS

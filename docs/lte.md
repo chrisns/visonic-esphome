@@ -56,3 +56,6 @@ visonic:
 ```
 
 Starting another update ends the trial and keeps the firmware that is running.
+
+"Has the panel" means full PowerLink. Do not use this with a panel that only ever reaches
+Standard or Standard Plus mode: every update would be taken back.

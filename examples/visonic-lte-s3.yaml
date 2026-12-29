@@ -7,8 +7,8 @@ substitutions:
   name: visonic
   friendly_name: Visonic
   visonic_source: github://chrisns/visonic-esphome@main
-  panel_rx_pin: GPIO16
-  panel_tx_pin: GPIO17
+  panel_rx_pin: GPIO17  # from the panel's TX
+  panel_tx_pin: GPIO16  # to the panel's RX
 
 packages:
   visonic: !include common/visonic-base.yaml
