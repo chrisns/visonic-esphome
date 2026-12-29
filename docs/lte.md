@@ -17,6 +17,11 @@ when Wi-Fi cannot reach it.
 
 See [examples/visonic-lte-s3.yaml](../examples/visonic-lte-s3.yaml).
 
+[examples/common/lte-modem.yaml](../examples/common/lte-modem.yaml) gives the modem a device of its
+own in Home Assistant: connected, signal, 4G power, quality and signal to noise, network, band, SIM
+number, data used since the last restart, when LTE was last used, and a button that restarts the
+modem. Judge the reception by RSRP and signal to noise: the plain signal can look good when they are not.
+
 ## What may use LTE
 
 The control centre's traffic, and nothing else. This is enforced on every packet, both ways:

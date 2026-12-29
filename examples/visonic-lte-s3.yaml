@@ -12,6 +12,7 @@ substitutions:
 
 packages:
   visonic: !include common/visonic-base.yaml
+  lte_modem: !include common/lte-modem.yaml   # the modem's own device in Home Assistant
 
 # An S3 with 16 MB of flash and 8 MB of octal PSRAM. That PSRAM uses GPIO26 and GPIO33 to 37:
 # leave them free, and the strapping pins 0, 3, 45 and 46.
@@ -27,6 +28,7 @@ psram:
   speed: 80MHz
 
 modem:
+  id: lte_modem
   model: SIM7670        # also for an A7670
   tx_pin: GPIO4         # to the modem's R
   rx_pin: GPIO5         # from the modem's T
@@ -55,20 +57,3 @@ visonic:
       link_grace: 15s
       fail_after: 75s
       return_after: 5min
-
-sensor:
-  - platform: modem
-    rssi:
-      name: LTE signal
-  - platform: template
-    name: LTE packets blocked
-    entity_category: diagnostic
-    lambda: 'auto s = id(alarm_hub).lte().stats(); return s.dropped_in + s.dropped_out;'
-binary_sensor:
-  - platform: template
-    name: LTE connected
-    lambda: 'return id(alarm_hub).lte().lte_up();'
-text_sensor:
-  - platform: template
-    name: Control centre path
-    lambda: 'return {id(alarm_hub).lte().on_lte() ? "LTE" : "Wi-Fi"};'

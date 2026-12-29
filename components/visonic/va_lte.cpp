@@ -35,6 +35,7 @@ vcore::LteRules g_rules;                      // NOLINT(cppcoreguidelines-avoid-
 netif *g_ppp = nullptr;                       // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 netif_output_fn g_ppp_output = nullptr;       // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 std::atomic<uint32_t> g_dropped_out{0}, g_dropped_in{0}, g_passed_out{0}, g_passed_in{0};  // NOLINT
+std::atomic<uint32_t> g_bytes_out{0}, g_bytes_in{0};                                       // NOLINT
 
 struct CoreLock {
   CoreLock() { LOCK_TCPIP_CORE(); }
@@ -52,6 +53,7 @@ err_t guarded_output(netif *n, pbuf *p, const ip4_addr_t *to) {
     return ERR_RTE;
   }
   g_passed_out++;
+  g_bytes_out += p->tot_len;
   return g_ppp_output(n, p, to);
 }
 #if LWIP_IPV6
@@ -68,6 +70,7 @@ err_t __real_ip4_input(struct pbuf *p, struct netif *inp);  // NOLINT(bugprone-r
 err_t __wrap_ip4_input(struct pbuf *p, struct netif *inp);  // NOLINT(bugprone-reserved-identifier)
 err_t __wrap_ip4_input(struct pbuf *p, struct netif *inp) {  // NOLINT(bugprone-reserved-identifier)
   if (is_ppp(inp)) {
+    g_bytes_in += p->tot_len;
     uint8_t head[vcore::kLteGuardBytes];
     const uint16_t have = pbuf_copy_partial(p, head, sizeof(head), 0);
     if (!vcore::lte_may_receive(g_rules, vcore::ByteView(head, have))) {
@@ -84,6 +87,7 @@ err_t __real_ip6_input(struct pbuf *p, struct netif *inp);  // NOLINT(bugprone-r
 err_t __wrap_ip6_input(struct pbuf *p, struct netif *inp);  // NOLINT(bugprone-reserved-identifier)
 err_t __wrap_ip6_input(struct pbuf *p, struct netif *inp) {  // NOLINT(bugprone-reserved-identifier)
   if (is_ppp(inp)) {
+    g_bytes_in += p->tot_len;
     g_dropped_in++;
     pbuf_free(p);
     return ERR_OK;
@@ -106,6 +110,8 @@ LteLink::Stats LteLink::stats() const {
   s.dropped_in = g_dropped_in.load();
   s.passed_out = g_passed_out.load();
   s.passed_in = g_passed_in.load();
+  s.bytes_out = g_bytes_out.load();
+  s.bytes_in = g_bytes_in.load();
   return s;
 }
 

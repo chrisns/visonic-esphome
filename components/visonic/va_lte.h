@@ -38,6 +38,7 @@ class LteLink final : public vcore::BearerPort {
     uint32_t lookups = 0, lookups_failed = 0;
     uint32_t dropped_out = 0, dropped_in = 0;  // packets the guard stopped
     uint32_t passed_out = 0, passed_in = 0;
+    uint32_t bytes_out = 0, bytes_in = 0;  // IP bytes since boot; in: the stopped packets too, they are paid for
   };
 
   void configure(const char *host, uint16_t port, uint16_t https_port) {
