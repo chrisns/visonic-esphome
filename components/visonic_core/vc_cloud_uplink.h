@@ -54,6 +54,7 @@ class CloudUplink {
   Status start(const CloudUplinkConfig &config, ms_t now);
 
   void set_paused(bool paused, ms_t now) { role_.set_paused(paused, now); }
+  void moved(ms_t now) { link_.moved(now); }
   void set_reachable(bool reachable, ms_t now) { jobs_.set_panel_reachable(reachable, now); }
   void set_wall(WallTime wall, ms_t now) { link_.set_wall(wall, now); }
   void set_panel_map(const PanelMap *map) { role_.set_panel_map(map); }

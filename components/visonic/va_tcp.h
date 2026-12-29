@@ -25,6 +25,10 @@
 #include "esphome/components/visonic_core/vc_ports.h"
 #include "esphome/core/defines.h"
 
+#ifdef USE_VISONIC_LTE
+#include "va_lte.h"
+#endif
+
 #if defined(USE_HOST) || defined(USE_ESP32)
 
 #ifdef USE_ESP32
@@ -81,6 +85,10 @@ class TcpLink final : public vcore::TcpClient {
   bool connected() const { return this->state_ == State::UP; }
   bool idle() const { return this->state_ == State::DOWN && !this->closed_event_; }
   const Stats &stats() const { return this->stats_; }
+#ifdef USE_VISONIC_LTE
+  // Every connection is then made on the network the LteLink names, and on no other.
+  void set_lte(LteLink *lte) { this->lte_ = lte; }
+#endif
   End last_end() const { return this->last_end_; }
   int last_errno() const { return this->last_errno_; }
 
@@ -111,6 +119,10 @@ class TcpLink final : public vcore::TcpClient {
   vcore::ms_t connect_deadline_{0};
   vcore::ms_t last_now_{0};  // the time of the last poll(): connect() is not given one
   Stats stats_;
+#ifdef USE_VISONIC_LTE
+  LteLink *lte_{nullptr};
+  Route route_;  // of the connection being made or open
+#endif
   End last_end_{End::kNone};
   int last_errno_{0};
 

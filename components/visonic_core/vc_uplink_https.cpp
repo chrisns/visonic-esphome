@@ -247,6 +247,7 @@ void UplinkJobs::on_done(Status status, ByteView reply) {
       interval = static_cast<ms_t>(r.interval_ms);
     } else {
       stats_.poll_failures_in_a_row++;
+      stats_.poll_failures++;
       // Why, at WARN (the board logs at INFO, which hides esp-tls): the first few in a row,
       // then one in 6 (about a minute), so a dead cloud does not flood the log.
       if (stats_.poll_failures_in_a_row <= kKeepAliveWarnAfter || stats_.poll_failures_in_a_row % 6 == 0) {

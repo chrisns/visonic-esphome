@@ -117,13 +117,16 @@ tagged with its rule, and `make validate` fails when a rule has no case on eithe
 | R21 | `CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH` is turned on. The component also writes it off, and `make layout-proof` checks the built sdkconfig |
 | R22 | `cloud.enabled` with `CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED` turned off. The component turns it on, and `make layout-proof` checks the built sdkconfig and the ELF |
 | R23 | on a device build: a build secret (either code, the panel id, the key, the token) is not written as `!secret <name>`. A literal, a substitution or `!env_var` is refused. New here, not yet in `docs/design/yaml-schema.md` |
+| R24 | `modem:` without `cloud: lte:` (only that builds the guard which keeps LTE to the control centre), `cloud: lte:` without `modem:`, `wifi:` or `cloud.enabled`, or a modem `reboot_timeout` other than `0s` |
+| R25 | `update_needs_panel` where something would keep the new firmware before it has the panel: `safe_mode` off, its `boot_is_good_after` not longer, its `boot_is_good_on_shutdown` not `false`, or the bootloader's rollback off |
 
 Also refused: a missing code, panel id, cloud address, `tls_verify` or endpoint token
 where one is required; a secret of the wrong shape; `advanced:` on a device build without
 `bench: true`; `self_test` and the host options on esp32.
 
-R14 knows the default pins of the classic ESP32 only (UART0 on GPIO1 and 3, UART1 on 10
-and 9, UART2 on 17 and 16). A logger moved to other pins by hand is not seen.
+R14 knows the default pins of the classic ESP32 (UART0 on GPIO1 and 3, UART1 on 10 and 9,
+UART2 on 17 and 16) and of the ESP32-S3 (UART0 on 43 and 44, UART1 on 17 and 18). There the
+boot ROM prints on GPIO43. Any other chip is taken as the classic one. A logger moved to other pins by hand is not seen.
 
 ### Build secrets
 
@@ -177,7 +180,7 @@ route and turns ccache off.
 |---|---|
 | `make test` | the native suites (`tests/native/README.md`) |
 | `make host` | builds `tests/esphome/vcore-host.yaml` and `vcore-host-guard.yaml`, then runs `tests/esphome/run_host.sh` |
-| `make validate` | `esphome config` on every file in `tests/esphome/validate/`: each `bad-*.yaml` must be refused for its stated reason, and every rule R1 to R23 must have a case on each side. Then `secrets_hidden.sh` |
+| `make validate` | `esphome config` on every file in `tests/esphome/validate/`: each `bad-*.yaml` must be refused for its stated reason, and every rule R1 to R25 must have a case on each side. Then `secrets_hidden.sh` |
 | `make secrets-proof` | code generation for host and esp32dev with two sets of secrets (only `visonic_secrets.cpp` differs), then a compile of each and a search of everything it left |
 | `make tcp-link` | the TCP client adapter against `tests/native/tcp/echo_server.py`, under the sanitizers, and a control without its connect timeout |
 | `make e2e` | the live host runner: its own tests and the stall gate against both mocks (`tests/e2e/README.md`) |

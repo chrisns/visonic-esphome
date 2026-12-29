@@ -77,6 +77,7 @@ enum class CloudClose : uint8_t {
   kWatchdog,     // nothing received for kCloudRxWatchdogMs
   kPaused,       // the role paused the link
   kStopped,
+  kMoved,        // the bearer changed (Wi-Fi to LTE or back): dialled again at once on the other
 };
 const char *cloud_close_name(CloudClose why);
 
@@ -140,6 +141,9 @@ class CloudLink {
   // the link waits kCloudResumeDelayMs before it dials.
   void set_paused(bool paused, ms_t now);
   bool paused() const { return paused_; }
+  // The network underneath changed (vc_bearer.h): the session, or the dial being made, belongs
+  // to the old one. It ends here and the next dial goes at once, with the backoff started again.
+  void moved(ms_t now);
 
   // The wall clock, for DC-09 stamps. The core never reads the clock itself: the adapter
   // tells the link the time once it is known, and again whenever it likes.

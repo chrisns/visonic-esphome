@@ -1,0 +1,10 @@
+# EXPECT: boot_is_good_after must be longer than update_needs_panel
+# RULE: R25
+# safe_mode would keep the image after a minute, panel or not.
+packages:
+  base: !include base.yaml
+visonic:
+  update_needs_panel: 5min
+safe_mode:
+  boot_is_good_after: 1min
+  boot_is_good_on_shutdown: false

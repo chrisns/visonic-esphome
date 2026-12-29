@@ -35,6 +35,10 @@
 #include "esphome/components/visonic_core/vc_ports.h"
 #include "esphome/core/defines.h"
 
+#ifdef USE_VISONIC_LTE
+#include "va_lte.h"
+#endif
+
 #ifdef USE_HOST
 #include <condition_variable>
 #include <mutex>
@@ -72,6 +76,10 @@ class HttpsWorker final : public vcore::HttpsJobs {
   // verify against it and name the host. Null (cloud.tls_verify: none): not checked. Loop
   // thread, before setup().
   void set_ca_certificate(const char *pem) { this->ca_pem_ = pem; }
+#ifdef USE_VISONIC_LTE
+  // Every job then runs on the network the LteLink names when the job is submitted.
+  void set_lte(LteLink *lte) { this->lte_ = lte; }
+#endif
 #endif
 #ifdef USE_VISONIC_SELF_TEST
   // Self-test hooks. Instead of the transport, the job sleeps for `ms`. With `inline_job`
@@ -115,6 +123,10 @@ class HttpsWorker final : public vcore::HttpsJobs {
 #ifdef USE_ESP32
   static void task_entry_(void *self);
   const char *ca_pem_{nullptr};
+#ifdef USE_VISONIC_LTE
+  LteLink *lte_{nullptr};  // loop thread only
+  Route route_;            // as job_: written while idle, read by the worker while it runs
+#endif
   QueueHandle_t start_queue_{nullptr};
   QueueHandle_t done_queue_{nullptr};
 #endif

@@ -62,6 +62,10 @@ vcore::Status HttpsWorker::submit(vcore::HttpsRequest &&request, vcore::JobId id
   this->wake_.notify_one();
 #endif
 #ifdef USE_ESP32
+#ifdef USE_VISONIC_LTE
+  if (this->lte_ != nullptr)
+    this->route_ = this->lte_->route();
+#endif
   xQueueSend(this->start_queue_, &id, 0);  // depth 1 and we were idle: it cannot be full
 #endif
   return vcore::Status::kOk;
@@ -467,9 +471,33 @@ void HttpsWorker::transport_() {
   // The name the certificate must carry, and the SNI, whatever address is dialled.
   config.common_name = this->job_.host;
   const char *dial = this->job_.host;
+#ifdef USE_VISONIC_LTE
+  ifreq interface{};
+  if (this->lte_ != nullptr) {
+    if (this->route_.interface[0] == '\0' || (this->route_.lte && this->route_.address == 0)) {
+      this->fail_(vcore::Status::kLinkDown);
+      return;
+    }
+    std::strncpy(interface.ifr_name, this->route_.interface, sizeof(interface.ifr_name) - 1);
+    config.if_name = &interface;
+  }
+  const bool over_lte = this->lte_ != nullptr && this->route_.lte;
+#else
+  constexpr bool over_lte = false;
+#endif
 #if LWIP_TCPIP_CORE_LOCKING
   char address[48];
-  {
+#ifdef USE_VISONIC_LTE
+  if (over_lte) {
+    // The name was looked up over LTE by the LteLink. The certificate is still checked
+    // against the name.
+    const uint32_t a = this->route_.address;
+    std::snprintf(address, sizeof(address), "%u.%u.%u.%u", (unsigned) (a >> 24), (unsigned) ((a >> 16) & 0xFF),
+                  (unsigned) ((a >> 8) & 0xFF), (unsigned) (a & 0xFF));
+    dial = address;
+  }
+#endif
+  if (!over_lte) {
     const uint32_t wait = next_wait_ms();
     if (wait == 0 || !look_up(this->job_.host, wait, address, sizeof(address))) {
       this->fail_(next_wait_ms() == 0 ? vcore::Status::kTimeout : vcore::Status::kLinkDown);

@@ -11,7 +11,7 @@ accepts only the value the firmware has (ha_codegen.not_built, ha_codegen.built_
 line that validates and then does nothing is never accepted in silence. Names are those of
 docs/design/INDEX.md section 8.
 
-THE BUILD RULES are R1 to R23 of docs/design/yaml-schema.md section 2 and the checks a to m
+THE BUILD RULES are R1 to R25 of docs/design/yaml-schema.md section 2 and the checks a to m
 of docs/design/safety-gates.md section 5. R23 is new here (a build secret on a device build
 comes through !secret) and is not in that document yet. Each is enforced in final validation, or in the
 schema where one block is enough to decide. `make validate` holds an accepted and a refused
@@ -109,6 +109,11 @@ CONF_HTTPS_PORT = "https_port"
 CONF_TLS_VERIFY = "tls_verify"
 CONF_CA_CERTIFICATE = "ca_certificate"
 CONF_ENCRYPTION_KEY = "encryption_key"
+CONF_LTE = "lte"
+CONF_UPDATE_NEEDS_PANEL = "update_needs_panel"
+CONF_LINK_GRACE = "link_grace"
+CONF_FAIL_AFTER = "fail_after"
+CONF_RETURN_AFTER = "return_after"
 CONF_CONFIG = "config"
 CONF_ADVANCED = "advanced"
 CONF_BENCH = "bench"
@@ -512,6 +517,11 @@ def _block_rules(config):
                     "(-----BEGIN CERTIFICATE-----)",
                     path=[CONF_CLOUD],
                 )
+    elif CONF_LTE in cloud:
+        raise cv.Invalid(
+            "cloud.lte needs cloud.enabled: LTE carries the control centre's traffic and nothing else.",
+            path=[CONF_CLOUD],
+        )
     elif cloud[CONF_DRY_RUN]:
         raise cv.Invalid("cloud.dry_run needs cloud.enabled", path=[CONF_CLOUD])
     if cloud["allow_images"] and captures[CONF_SLOTS] == 0:
@@ -605,7 +615,8 @@ def _platform_rules(config):
     # up before code generation.
     from esphome.components import socket
 
-    socket.consume_sockets(2, "visonic")(config)
+    # cloud.lte adds two: the name lookup over LTE, and the probe that finds Wi-Fi well again.
+    socket.consume_sockets(4 if CONF_LTE in config[CONF_CLOUD] else 2, "visonic")(config)
     return config
 
 
@@ -710,6 +721,9 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_HOME_ASSISTANT, default={}): cv.Schema(
                 _flags(HA_ALLOW_FLAGS + HA_OPTIONS)
             ),
+            # After an update over the network: reach the panel in this time, or go back to the
+            # firmware before it. Off when it is not set.
+            cv.Optional(CONF_UPDATE_NEEDS_PANEL): _duration("3m", "30m"),
             cv.Optional(CONF_CLOUD, default={}): cv.Schema(
                 {
                     cv.Optional(CONF_ENABLED, default=False): cv.boolean,
@@ -724,6 +738,19 @@ CONFIG_SCHEMA = cv.All(
                         SECRET_ENCRYPTION_KEY, r"([0-9A-Fa-f]{32}|[0-9A-Fa-f]{48}|[0-9A-Fa-f]{64})",
                         "32, 48 or 64 hex digits", str.lower,
                     ),  # fmt: skip
+                    # A second way out for the control centre's traffic, over the `modem:`
+                    # component. Nothing else in the build can use it (va_lte.h).
+                    cv.Optional(CONF_LTE): cv.Schema(
+                        {
+                            # Wi-Fi gone for this long: LTE takes over.
+                            cv.Optional(CONF_LINK_GRACE, default="15s"): _duration("5s", "10m"),
+                            # Wi-Fi up, and the control centre out of reach for this long. It
+                            # marks a panel offline after about 4 minutes.
+                            cv.Optional(CONF_FAIL_AFTER, default="75s"): _duration("30s", "10m"),
+                            # The least time on LTE before Wi-Fi, once proven, is used again.
+                            cv.Optional(CONF_RETURN_AFTER, default="5min"): _duration("1m", "60m"),
+                        }
+                    ),
                     **_flags(CLOUD_ALLOW_FLAGS),
                 }
             ),
@@ -808,6 +835,61 @@ def _check_wifi(full):
         )
 
 
+def _check_modem(config, full):
+    # R24: LTE is for the control centre alone. The guard that keeps it so (va_lte.h) is built
+    # by cloud.lte, so a modem without it would be an open second network.
+    modem = full.get("modem")
+    lte = CONF_LTE in config[CONF_CLOUD]
+    if modem is None:
+        if lte:
+            raise cv.Invalid("visonic: cloud.lte needs the `modem:` component. There is no LTE without it.")
+        return
+    if not lte:
+        raise cv.Invalid(
+            "visonic: `modem:` needs `cloud: lte:`. Only that builds the guard which keeps "
+            "everything but the control centre's traffic off LTE. Without it the API, updates "
+            "and the capture endpoint would be reachable over the mobile network."
+        )
+    if "wifi" not in full:
+        raise cv.Invalid("visonic: cloud.lte is a backup for Wi-Fi and needs `wifi:`.")
+    if not config[CONF_RUN_MASTER]:
+        raise cv.Invalid("visonic: cloud.lte needs the master (run_master: true, mode: master).")
+    # The default is 10 minutes, and a missing SIM or a network fault would reach it.
+    if _milliseconds(modem.get(CONF_REBOOT_TIMEOUT, 1)) != 0:
+        raise cv.Invalid(
+            "visonic: modem reboot_timeout must be 0s. No mobile network must never reboot the "
+            "alarm master. Set `modem: reboot_timeout: 0s`."
+        )
+
+
+def _check_update_trial(config, full):
+    # R25: safe_mode keeps a new image when it has run for boot_is_good_after, or at an
+    # orderly restart. Either would end the trial before the panel had its say.
+    limit = config.get(CONF_UPDATE_NEEDS_PANEL)
+    if limit is None:
+        return
+    if CORE.is_host or not config[CONF_RUN_MASTER]:
+        raise cv.Invalid("visonic: update_needs_panel needs an esp32 build with the master.")
+    safe_mode = full.get("safe_mode")
+    if not isinstance(safe_mode, dict) or safe_mode.get("disabled"):
+        raise cv.Invalid(
+            "visonic: update_needs_panel needs `safe_mode:`, which turns the bootloader's rollback on."
+        )
+    if _milliseconds(safe_mode.get("boot_is_good_after", 0)) <= _milliseconds(limit):
+        raise cv.Invalid(
+            "visonic: safe_mode boot_is_good_after must be longer than update_needs_panel. "
+            "Otherwise a new firmware is kept before it has had to reach the panel."
+        )
+    if safe_mode.get("boot_is_good_on_shutdown", False):
+        raise cv.Invalid(
+            "visonic: update_needs_panel needs `safe_mode: boot_is_good_on_shutdown: false`. "
+            "Otherwise a restart during the trial keeps the new firmware."
+        )
+    advanced = ((full.get("esp32") or {}).get("framework") or {}).get("advanced") or {}
+    if not advanced.get("enable_ota_rollback", True):
+        raise cv.Invalid("visonic: update_needs_panel needs esp32 enable_ota_rollback, which is off.")
+
+
 def _check_no_portal(full):
     # R10
     for name in ("captive_portal", "web_server"):
@@ -866,9 +948,18 @@ def _check_no_mqtt_surface(full):
 
 _TOO_CHATTY = ("VERBOSE", "VERY_VERBOSE")
 
-# Where each hardware UART of the classic ESP32 puts its pins when nobody moves them.
-_ESP32_UART_PINS = {"UART0": (1, 3), "UART1": (10, 9), "UART2": (17, 16)}
-_BOOT_TX_PIN = 1
+# Where each hardware UART puts its pins when nobody moves them (TX, RX), per chip. UART0's
+# TX is also where the boot ROM prints at every reset. A chip that is not here is taken as
+# the classic ESP32.
+_UART_PINS = {
+    "ESP32": {"UART0": (1, 3), "UART1": (10, 9), "UART2": (17, 16)},
+    "ESP32S3": {"UART0": (43, 44), "UART1": (17, 18)},
+}
+
+
+def _uart_pins(full):
+    variant = str((full.get("esp32") or {}).get("variant", "ESP32")).upper()
+    return _UART_PINS.get(variant, _UART_PINS["ESP32"])
 
 
 def _pin_number(pin):
@@ -893,21 +984,22 @@ def _check_logger(config, full):
     # default pins of its hardware UART unless `baud_rate: 0` turns it off.
     if CONF_UART_ID not in config:
         return
-    # GPIO1 is where the ROM and the bootloader of a classic ESP32 print at every reset,
+    # UART0's TX is where the ROM and the bootloader print at every reset (GPIO1 on a classic ESP32),
     # whatever the logger is told. The panel must never be on it.
+    boot_tx_pin = _uart_pins(full)["UART0"][0]
     for bus in full.get("uart") or []:
         if bus.get(CONF_ID) != config[CONF_UART_ID]:
             continue
-        if _BOOT_TX_PIN in (_pin_number(bus.get("tx_pin")), _pin_number(bus.get("rx_pin"))):
+        if boot_tx_pin in (_pin_number(bus.get("tx_pin")), _pin_number(bus.get("rx_pin"))):
             raise cv.Invalid(
-                f"visonic: the panel UART uses GPIO{_BOOT_TX_PIN}. The boot ROM and the bootloader "
+                f"visonic: the panel UART uses GPIO{boot_tx_pin}. The boot ROM and the bootloader "
                 "print there at every reset, with the logger off as well, and the panel would "
                 "be sent that text. Use other pins."
             )
     if not logger.get("baud_rate"):
         return
     hardware = str(logger.get("hardware_uart", "UART0")).upper()
-    logger_pins = _ESP32_UART_PINS.get(hardware)
+    logger_pins = _uart_pins(full).get(hardware)
     if logger_pins is None:
         return
     for bus in full.get("uart") or []:
@@ -1248,6 +1340,8 @@ def _final_validate(config):
     _check_identity(full)
     _check_api(full)
     _check_wifi(full)
+    _check_modem(config, full)
+    _check_update_trial(config, full)
     _check_no_portal(full)
     _check_no_other_reboot(full)
     _check_no_mqtt_surface(full)
@@ -1475,6 +1569,7 @@ def _write_generated(config):
         f"captures={captures[CONF_SLOTS]}x{captures[CONF_SLOT_SIZE]} "
         f"endpoint={'on' if captures[CONF_ENDPOINT][CONF_ENABLED] else 'off'} "
         f"cloud={'dry_run' if cloud[CONF_DRY_RUN] else 'on' if cloud[CONF_ENABLED] else 'off'} "
+        f"lte={'on' if CONF_LTE in cloud else 'off'} "
         f"config={'on' if config[CONF_CONFIG][CONF_ENABLED] else 'off'} "
         f"secrets={'+'.join(name for name, there in held.items() if there) or 'none'} "
         f"allow={'+'.join(allow) if allow else 'none'}"
@@ -1552,6 +1647,20 @@ async def to_code(config):
             else:
                 esp32.add_idf_sdkconfig_option(SDK_CERT_BUNDLE, True)
                 cg.add(var.set_cloud_tls(cg.RawExpression("nullptr")))
+            if (lte := cloud.get(CONF_LTE)) is not None:
+                cg.add_define("USE_VISONIC_LTE")
+                # The guard's inbound half (va_lte.cpp): lwIP's PPP calls these two itself.
+                cg.add_build_flag("-Wl,--wrap=ip4_input")
+                cg.add_build_flag("-Wl,--wrap=ip6_input")
+                # Each network keeps its own name servers: the carrier's must not replace
+                # the LAN's while LTE only stands by.
+                esp32.add_idf_sdkconfig_option("CONFIG_ESP_NETIF_SET_DNS_PER_DEFAULT_NETIF", True)
+                cg.add(
+                    var.set_lte(
+                        cloud[CONF_HOST], cloud[CONF_PORT], cloud[CONF_HTTPS_PORT],
+                        lte[CONF_LINK_GRACE], lte[CONF_FAIL_AFTER], lte[CONF_RETURN_AFTER],
+                    )
+                )  # fmt: skip
     else:
         serial = config.get(CONF_HOST_SERIAL)
         if serial is not None:
@@ -1563,6 +1672,9 @@ async def to_code(config):
 
     if config[CONF_RUN_MASTER]:
         cg.add_define("USE_VISONIC_MASTER")
+        if (limit := config.get(CONF_UPDATE_NEEDS_PANEL)) is not None:
+            cg.add_define("USE_VISONIC_UPDATE_CHECK")
+            cg.add(var.set_update_check(limit))
         cg.add_define("VISONIC_PANEL_TYPE", PANEL_TYPES[config[CONF_PANEL][CONF_TYPE]])
         if config[CONF_TIME_SYNC]:
             cg.add_define("USE_VISONIC_TIME_SYNC")
