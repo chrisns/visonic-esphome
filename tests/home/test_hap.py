@@ -126,6 +126,19 @@ async def main(binary):
     await home.saw("command stay 0")
     await home.do("mode stay")
     await v.event(*ALARM_NOW, 0)
+    # A home hub arms with a timed write. Its pid is any number of 64 bits.
+    for pid, target, word in ((1, 1, "away"), (2**63 - 1, 3, "disarm"), (2**63, 1, "away"), (2**64 - 1, 0, "stay")):
+        got = await p.connection.put_json("/prepare", {"ttl": 10000, "pid": pid})
+        assert got["status"] == 0, (pid, got)
+        one = {"aid": ALARM_WANT[0], "iid": ALARM_WANT[1], "value": target}
+        got = await p.connection.put_json("/characteristics", {"characteristics": [one], "pid": pid})
+        assert not got, (pid, got)
+        await home.saw(f"command {word} 0")
+    # Not the number that was prepared, though both are large: nothing is done.
+    await p.connection.put_json("/prepare", {"ttl": 10000, "pid": 2**64 - 1})
+    got = await p.connection.put_json("/characteristics", {"characteristics": [{**one, "value": 3}], "pid": 2**64 - 2})
+    assert got["characteristics"][0]["status"] == -70410, got
+    assert (await v.get(ALARM_WANT))[ALARM_WANT]["value"] == 0
     # Night does not exist, and a refusal is told.
     assert (await v.put(*ALARM_WANT, 2))[ALARM_WANT]["status"] == -70410
     await home.do("refuse 1")

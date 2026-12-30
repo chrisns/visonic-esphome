@@ -368,21 +368,26 @@ bool HapServer::read_chars_(Connection &c, const Request &request) {
 
 bool HapServer::prepare_(Connection &c, const Request &request, uint64_t now) {
   JsonReader json(reinterpret_cast<const char *>(request.body), request.body_len, text_, sizeof(text_));
-  int64_t ttl = -1, pid = 0;
+  int64_t ttl = -1;
+  uint64_t pid = 0;  // a home hub's is random, of 64 bits
   if (json.next() != JsonReader::Token::kObject)
     return this->reply_status_(c, 400, kBadValue);
   for (JsonReader::Token t = json.next(); t == JsonReader::Token::kKey; t = json.next()) {
-    int64_t *into = std::strcmp(text_, "ttl") == 0 ? &ttl : (std::strcmp(text_, "pid") == 0 ? &pid : nullptr);
-    if (into == nullptr) {
+    const bool is_ttl = std::strcmp(text_, "ttl") == 0;
+    if (!is_ttl && std::strcmp(text_, "pid") != 0) {
       if (!json.skip())
         return this->reply_status_(c, 400, kBadValue);
-    } else if (json.next() == JsonReader::Token::kNumber) {
-      *into = json.number();
+    } else if (json.next() != JsonReader::Token::kNumber) {
+      return this->reply_status_(c, 400, kBadValue);
+    } else if (is_ttl) {
+      ttl = json.number();
+    } else {
+      pid = json.whole();
     }
   }
   if (ttl < 0 || pid == 0)
     return this->reply_status_(c, 400, kBadValue);
-  c.prepared_pid_ = static_cast<uint64_t>(pid);
+  c.prepared_pid_ = pid;
   c.prepared_until_ = now + static_cast<uint64_t>(ttl < 30000 ? ttl : 30000);
   return this->reply_status_(c, 200, kOk);
 }
@@ -392,7 +397,7 @@ bool HapServer::write_chars_(Connection &c, const Request &request, uint64_t now
   const auto *text = reinterpret_cast<const char *>(request.body);
   // The first pass only checks: a request that is not whole does nothing at all. It also
   // finds a pid, which may stand after the list.
-  int64_t pid = 0;
+  uint64_t pid = 0;
   {
     JsonReader json(text, request.body_len, text_, sizeof(text_));
     if (json.next() != Token::kObject)
@@ -402,7 +407,7 @@ bool HapServer::write_chars_(Connection &c, const Request &request, uint64_t now
       if (std::strcmp(text_, "pid") == 0) {
         if (json.next() != Token::kNumber)
           return this->reply_status_(c, 400, kBadValue);
-        pid = json.number();
+        pid = json.whole();
       } else if (!json.skip()) {
         return this->reply_status_(c, 400, kBadValue);
       }
@@ -410,7 +415,7 @@ bool HapServer::write_chars_(Connection &c, const Request &request, uint64_t now
     if (t != Token::kObjectEnd || json.next() != Token::kEnd)
       return this->reply_status_(c, 400, kBadValue);
   }
-  const bool stale = pid != 0 && (static_cast<uint64_t>(pid) != c.prepared_pid_ || now > c.prepared_until_);
+  const bool stale = pid != 0 && (pid != c.prepared_pid_ || now > c.prepared_until_);
   c.prepared_until_ = 0;
   host_.snapshot(&state_);
   JsonReader json(text, request.body_len, text_, sizeof(text_));

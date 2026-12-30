@@ -122,11 +122,12 @@ JsonReader::Token JsonReader::value_() {
     at_++;
   if (at_ >= length_ || text_[at_] < '0' || text_[at_] > '9')
     return Token::kError;
-  int64_t v = 0;
+  uint64_t v = 0;
   for (; at_ < length_ && text_[at_] >= '0' && text_[at_] <= '9'; at_++) {
-    if (v > INT64_MAX / 10 - 10)
+    const auto digit = static_cast<uint64_t>(text_[at_] - '0');
+    if (v > (UINT64_MAX - digit) / 10)
       return Token::kError;
-    v = v * 10 + (text_[at_] - '0');
+    v = v * 10 + digit;
   }
   if (at_ < length_ && text_[at_] == '.') {
     for (at_++; at_ < length_ && text_[at_] >= '0' && text_[at_] <= '9'; at_++) {
@@ -134,7 +135,9 @@ JsonReader::Token JsonReader::value_() {
   }
   if (at_ < length_ && (text_[at_] == 'e' || text_[at_] == 'E'))
     return Token::kError;
-  number_ = minus ? -v : v;
+  whole_ = v;
+  const int64_t most = v > INT64_MAX ? INT64_MAX : static_cast<int64_t>(v);
+  number_ = minus ? -most : most;
   return Token::kNumber;
 }
 

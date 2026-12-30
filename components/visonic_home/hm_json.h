@@ -25,8 +25,10 @@ class JsonReader {
   Token next();
   // After kKey and kString: the text, zero ended. A string that does not fit is an error.
   const char *text() const { return buffer_; }
-  // After kNumber. A fraction is cut off.
+  // After kNumber. A fraction is cut off, and a number past the end of the type is its last one.
   int64_t number() const { return number_; }
+  // The same without its sign, for a number that may need all 64 bits.
+  uint64_t whole() const { return whole_; }
   // Skip the value that comes next, whatever it is. False on an error.
   bool skip();
 
@@ -42,6 +44,7 @@ class JsonReader {
   char *buffer_;
   size_t cap_;
   int64_t number_ = 0;
+  uint64_t whole_ = 0;
   char stack_[kDepth] = {};
   uint8_t depth_ = 0;
   bool want_key_ = false;    // inside an object, before a key
