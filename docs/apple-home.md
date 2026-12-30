@@ -57,9 +57,13 @@ When the link with the panel is down, every read answers `-70402`, which Apple H
 A panel camera sends a few JPEG pictures and no video. HomeKit wants a live stream in H.264, and there is no encoder on this chip. So `hm_h264.cpp` sends the picture uncompressed inside H.264 (`I_PCM`): exact, legal for every decoder, and a few lines long.
 
 - The whole picture goes out at the start, when it changes, and every 4 s, for whoever lost a part. It costs about 116 KB. Five times a second in between, a frame of a few bytes says "as before".
+- A whole picture is one slice, and the short frame is 18 bytes. Apple's receiver refuses a frame of many slices, and one of less than 12 bytes. FFmpeg takes both, so the test phone checks these two rules itself.
 - It is cut into RTP packets and protected with SRTP, with the keys that the phone gave.
 - One phone watches at a time. Another is told that the camera is in use.
 - It stops when the phone closes its connection, or sends no report for 30 s.
+- The camera lists six sizes, up to 1280 by 720. An iPhone asked for 640 by 360. The stream is 320 by 240 whatever was asked, and Home shows it in its true shape.
+- A microphone is listed beside the camera, and no sound is ever sent. Without the microphone, with one size only, and with stream answers in the reply to the write, Home never asked the board for a picture. I changed the three together, so I do not know which one it was.
+- Only the phone that asked for a stream can read the answer, which has its keys.
 - The picture's age is drawn on it, so nobody takes it for live.
 
 The still tile gets the panel's own JPEG.
@@ -78,4 +82,6 @@ The decoder in the chip's ROM takes baseline JPEGs of three components, sampled 
 
 They need a Python with `tests/home/requirements.txt` (`HOME_PY`) and FFmpeg.
 
-**What no test here can show:** that an iPhone finds the board by itself, and that its Home app takes the camera. That needs a real board and a real phone.
+**Seen on a real board** (an ESP32-S3 with a pretend panel, December 2026): an iPhone paired, armed and disarmed, and showed the live view, also over 5G through a home hub. Home on a Mac showed the still picture.
+
+**Not seen yet:** Apple Home on a board that is wired to a real panel, and a real camera's picture in it.

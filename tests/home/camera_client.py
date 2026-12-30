@@ -69,7 +69,8 @@ class Stream:
     async def command(self, what):
         rtp = tlv((1, b"\x63"), (2, os.urandom(4)), (3, struct.pack("<H", 299)), (4, struct.pack("<f", 0.5)))
         video = tlv((1, b"\0"), (2, tlv((1, b"\1"), (2, b"\0"), (3, b"\0"))),
-                    (3, tlv((1, struct.pack("<H", 320)), (2, struct.pack("<H", 240)), (3, b"\x0f"))), (4, rtp))
+                    (3, tlv((1, struct.pack("<H", 640)), (2, struct.pack("<H", 360)), (3, b"\x1e"))),  # as an iPhone asks
+                    (4, rtp))
         control = tlv((1, self.session), (2, bytes([what])))
         await self.put(self.SELECT, base64.b64encode(tlv((1, control), (2, video)) if what == 1 else tlv((1, control))).decode(), False)
 

@@ -10,6 +10,7 @@ import asyncio
 import base64
 import os
 import platform
+import struct
 import subprocess
 import sys
 import tempfile
@@ -52,8 +53,10 @@ async def main(binary):
         return untlv(base64.b64decode(got[(CAMERA, Stream.STATUS)]["value"]))[1][0]
 
     video = await p.get_characteristics([(CAMERA, 41), (CAMERA, 42), (CAMERA, 43)])
-    config = untlv(untlv(base64.b64decode(video[(CAMERA, 41)]["value"]))[1])
-    assert config[1] == b"\0" and config[3] == bytes.fromhex("0102400102 02f000 03010f".replace(" ", "")), config
+    config = untlv(base64.b64decode(video[(CAMERA, 41)]["value"]))[1]
+    sizes = b"\0\0".join(b"\3\x0b" + struct.pack("<BBHBBHBBB", 1, 2, w, 2, 2, h, 3, 1, fps) for w, h, fps in (
+        (1280, 720, 30), (640, 480, 30), (640, 360, 30), (320, 240, 30), (320, 240, 15), (320, 180, 30)))
+    assert config.startswith(b"\1\1\0\2") and config.endswith(sizes), config.hex()
     assert base64.b64decode(video[(CAMERA, 43)]["value"]) == b"\2\1\0"
 
     # An iPhone takes the formats from the accessory list alone.

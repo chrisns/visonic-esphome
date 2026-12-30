@@ -62,7 +62,7 @@ void Camera::end_() {
 }
 
 bool Camera::read(uint8_t zone, Field field, const void *owner, char *out, size_t cap) {
-  uint8_t room[256], inner[96], deep[48];
+  uint8_t room[256], inner[160], deep[48];
   TlvWriter all(room, sizeof(room));
   switch (field) {
     case Field::kStreaming:
@@ -84,11 +84,19 @@ bool Camera::read(uint8_t zone, Field field, const void *owner, char *out, size_
       }
       codec.u8(3, 0);
       config.tlv(2, codec);
-      TlvWriter size(deep, sizeof(deep));
-      size.u16(1, kVideoWidth);
-      size.u16(2, kVideoHeight);
-      size.u8(3, 15);
-      config.tlv(3, size);
+      // What Apple Home was proven to take. Whichever it picks, the stream says 320 by 240 itself,
+      // and Home shows that in its true shape.
+      static constexpr uint16_t SIZES[][3] = {{1280, 720, 30}, {640, 480, 30}, {640, 360, 30},
+                                              {320, 240, 30},  {320, 240, 15}, {320, 180, 30}};
+      for (const auto &one : SIZES) {
+        if (&one != &SIZES[0])
+          config.separator(0);
+        TlvWriter size(deep, sizeof(deep));
+        size.u16(1, one[0]);
+        size.u16(2, one[1]);
+        size.u8(3, static_cast<uint8_t>(one[2]));
+        config.tlv(3, size);
+      }
       all.tlv(1, config);
       break;
     }
