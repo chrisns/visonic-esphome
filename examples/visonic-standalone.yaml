@@ -65,5 +65,5 @@ visonic:
     allow_write: true
     allow_enrol: true
   captures:
-    slots: 6
+    slots: 2
     slot_size: 16384

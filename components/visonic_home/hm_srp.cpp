@@ -130,7 +130,8 @@ void Srp::mul_(Num out, const Num a, const Num b) {
     carry += t[kL];
     t[kL] = static_cast<uint32_t>(carry);
     t[kL + 1] = static_cast<uint32_t>(carry >> 32);
-    const uint64_t q = t[0] * m.inv;
+    const uint32_t low = t[0] * m.inv;  // mod 2^32 on purpose
+    const uint64_t q = low;
     carry = q * m.n[0] + t[0];
     carry >>= 32;
     for (size_t j = 1; j < kL; j++) {

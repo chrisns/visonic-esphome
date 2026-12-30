@@ -54,7 +54,8 @@ class Stream:
         self.key, self.salt = os.urandom(16), os.urandom(14)
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 1 << 20)
-        self.sock.bind(("0.0.0.0" if receiver != "127.0.0.1" else receiver, 0))
+        # 10.0.2.2 is what an emulated board calls this machine: it arrives on the loopback.
+        self.sock.bind(("127.0.0.1" if receiver == "10.0.2.2" else receiver, 0))
         self.address = receiver
         self.port = self.sock.getsockname()[1]
 
