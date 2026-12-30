@@ -12,8 +12,10 @@ esphome:
     - id: visonic_zone_01_device
       name: Zone 01
       area_id: hall
+      relation: via
     - id: user_own_device
       name: Own device
+      relation: via
 visonic:
   zones:
     sub_devices: true

@@ -1,0 +1,159 @@
+# The LTE modem as a device of its own in Home Assistant. Include it next to `modem:` and
+# `cloud: lte:`. The visonic hub must have the id alarm_hub, and the modem the id lte_modem. For a SIM7670 or an A7670.
+#
+# The modem component publishes the signal and the network type. The rest is read with AT
+# commands: `modem.send_at` only logs the reply, so `logger: on_message` picks it up there.
+
+esphome:
+  devices:
+    - {id: lte_modem_device, name: "LTE modem", relation: via}
+
+globals:
+  - {id: lte_reply, type: std::string}
+  - {id: lte_step, type: uint32_t, initial_value: '0'}
+  - {id: lte_sim_known, type: bool, initial_value: 'false'}
+  - {id: lte_was_on, type: bool, initial_value: 'false'}
+  - {id: lte_switched, type: uint32_t, restore_value: true, initial_value: '0'}
+
+logger:
+  on_message:
+    level: INFO
+    then:
+      - lambda: |-
+          // "AT '<command>' -> OK: <reply>". Kept for the interval below: nothing is published from here.
+          if (strcmp(tag, "modem") != 0) return;
+          const char *at = strstr(message, "' -> OK: ");
+          if (at != nullptr && id(lte_reply).empty()) id(lte_reply) = std::string(at + 9, strcspn(at + 9, "\x1b\r\n"));  // up to the colour code
+
+interval:
+  # Every 10 s: read the last reply, then ask the next question. A round is 5 minutes. The
+  # modem takes commands while the LTE link is up; the component sends them between its own.
+  - interval: 10s
+    then:
+      - lambda: |-
+          std::string reply;
+          reply.swap(id(lte_reply));
+          while (!reply.empty() && reply.back() == ' ') reply.pop_back();
+          if (reply.size() > 3 && reply.compare(reply.size() - 3, 3, " OK") == 0) reply.resize(reply.size() - 3);
+          // The comma separated fields after a prefix, without quotes and outer spaces.
+          auto fields = [&reply](const char *prefix) {
+            std::vector<std::string> out;
+            const size_t found = reply.find(prefix);
+            if (found == std::string::npos) return out;
+            std::string part;
+            for (size_t i = found + strlen(prefix); i <= reply.size(); i++) {
+              const char c = i < reply.size() ? reply[i] : ',';
+              if (c == ',') {
+                while (!part.empty() && part.back() == ' ') part.pop_back();
+                out.push_back(part);
+                part.clear();
+              } else if (c != '"' && !(c == ' ' && part.empty())) {
+                part += c;
+              }
+            }
+            return out;
+          };
+          // rxlev,ber,rscp,ecno,rsrq,rsrp as the 3GPP index. 255: not on 4G.
+          const auto quality = fields("+CESQ:");
+          if (quality.size() >= 6) {
+            const int rsrq = atoi(quality[4].c_str()), rsrp = atoi(quality[5].c_str());
+            id(lte_rsrq).publish_state(rsrq <= 34 ? rsrq / 2.0f - 20 : NAN);
+            id(lte_rsrp).publish_state(rsrp <= 97 ? rsrp - 141 : NAN);
+          }
+          // Mode,Operation,MCC-MNC,TAC,cell,PCI,band,EARFCN,dlbw,ulbw,RSRQ,RSRP,RSSI,SNR while on 4G.
+          const auto cell = fields("+CPSI:");
+          if (!cell.empty()) {
+            const bool lte = cell.size() >= 14 && cell[0] == "LTE";
+            const float snr = lte ? atof(cell[13].c_str()) : NAN;
+            id(lte_snr).publish_state(snr >= -30 && snr <= 40 ? snr : NAN);
+            std::string band = lte ? cell[6] : cell[0];  // 2G or no service: the mode
+            if (band.compare(0, 11, "EUTRAN-BAND") == 0) band = "B" + band.substr(11);
+            if (id(lte_band).state != band) id(lte_band).publish_state(band);
+          }
+          const auto network = fields("+COPS:");
+          if (network.size() >= 3 && id(lte_network).state != network[2]) id(lte_network).publish_state(network[2]);
+          const auto sim = fields("+ICCID:");
+          if (!sim.empty() && sim[0].size() >= 18) {
+            id(lte_sim).publish_state(sim[0]);
+            id(lte_sim_known) = true;
+          }
+          if (!id(alarm_hub).lte().lte_up()) { id(lte_step) = 0; return; }
+          switch (id(lte_step)++) {
+            case 0: id(lte_modem).send_at("AT+COPS=3,0"); break;  // names, not numbers
+            case 1: id(lte_modem).send_at("AT+COPS?"); break;
+            case 2: id(lte_modem).send_at("AT+CPSI?"); break;
+            case 3: id(lte_modem).send_at("AT+CESQ"); break;
+            case 4: if (!id(lte_sim_known)) id(lte_modem).send_at("AT+CICCID"); break;
+            case 30: id(lte_step) = 1; break;
+          }
+  # When the control centre last moved to LTE. Kept over a restart.
+  - interval: 2s
+    then:
+      - lambda: |-
+          const bool on = id(alarm_hub).lte().on_lte();
+          const auto now = ::time(nullptr);
+          if (on && !id(lte_was_on) && now > 1700000000) id(lte_switched) = now;
+          if (!on || now > 1700000000) id(lte_was_on) = on;
+          if (id(lte_switched) == 0) return;
+          const time_t at = id(lte_switched);
+          struct tm utc;
+          gmtime_r(&at, &utc);
+          char text[32];
+          strftime(text, sizeof(text), "%Y-%m-%dT%H:%M:%S+00:00", &utc);
+          if (id(lte_last_switch).state != text) id(lte_last_switch).publish_state(text);
+
+binary_sensor:
+  - platform: template
+    name: LTE connected
+    device_id: lte_modem_device
+    device_class: connectivity
+    entity_category: diagnostic
+    lambda: 'return id(alarm_hub).lte().lte_up();'
+
+sensor:
+  - platform: modem
+    rssi:
+      name: LTE signal
+      device_id: lte_modem_device
+  - {platform: template, id: lte_rsrp, name: LTE signal power (RSRP), device_id: lte_modem_device, device_class: signal_strength, unit_of_measurement: dBm, state_class: measurement, accuracy_decimals: 0, entity_category: diagnostic, update_interval: never}
+  - {platform: template, id: lte_rsrq, name: LTE signal quality (RSRQ), device_id: lte_modem_device, icon: "mdi:signal-cellular-3", unit_of_measurement: dB, state_class: measurement, accuracy_decimals: 1, entity_category: diagnostic, update_interval: never}
+  - {platform: template, id: lte_snr, name: LTE signal to noise, device_id: lte_modem_device, icon: "mdi:signal-cellular-3", unit_of_measurement: dB, state_class: measurement, accuracy_decimals: 0, entity_category: diagnostic, update_interval: never}
+  - platform: template
+    name: LTE data used
+    device_id: lte_modem_device
+    device_class: data_size
+    unit_of_measurement: kB
+    state_class: total_increasing
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: 60s
+    lambda: 'auto s = id(alarm_hub).lte().stats(); return (float(s.bytes_in) + float(s.bytes_out)) / 1000;'
+  - platform: template
+    name: LTE packets blocked
+    device_id: lte_modem_device
+    entity_category: diagnostic
+    lambda: 'auto s = id(alarm_hub).lte().stats(); return s.dropped_in + s.dropped_out;'
+
+text_sensor:
+  - platform: modem
+    network_type:
+      name: LTE network type
+      device_id: lte_modem_device
+  - {platform: template, id: lte_network, name: LTE network, device_id: lte_modem_device, icon: "mdi:radio-tower", entity_category: diagnostic, update_interval: never}
+  - {platform: template, id: lte_band, name: LTE band, device_id: lte_modem_device, icon: "mdi:radio-tower", entity_category: diagnostic, update_interval: never}
+  - {platform: template, id: lte_sim, name: LTE SIM number, device_id: lte_modem_device, icon: "mdi:sim", entity_category: diagnostic, update_interval: never}
+  - {platform: template, id: lte_last_switch, name: LTE last used, device_id: lte_modem_device, device_class: timestamp, entity_category: diagnostic, update_interval: never}
+  - platform: template
+    name: Control centre path
+    entity_category: diagnostic
+    lambda: 'return {id(alarm_hub).lte().on_lte() ? "LTE" : "Wi-Fi"};'
+
+button:
+  # The modem restarts and joins the network again. The alarm and Wi-Fi are not touched.
+  - platform: template
+    name: Restart LTE modem
+    device_id: lte_modem_device
+    device_class: restart
+    entity_category: config
+    on_press:
+      - modem.send_at: {id: lte_modem, command: "AT+CFUN=1,1"}

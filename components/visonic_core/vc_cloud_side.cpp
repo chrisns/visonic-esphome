@@ -36,6 +36,42 @@ Status CloudSide::start(const CloudUplinkConfig &config, bool cloud, ms_t now) {
   return Status::kOk;
 }
 
+void CloudSide::set_bearers(BearerPort *port, const BearerConfig &config, ms_t now) {
+  bearers_ = port;
+  bearer_.start(config, now);
+  if (port != nullptr)
+    port->select(bearer_.active());
+}
+
+void CloudSide::feed_bearer(ms_t now) {
+  bool reached = false;
+  if (bearers_->probe_take(&reached))
+    bearer_.probe_ended(reached);
+  BearerInputs in;
+  in.primary_up = bearers_->link_up(Bearer::kPrimary);
+  in.backup_up = bearers_->link_up(Bearer::kBackup);
+  // Proof is a frame of the cloud on the session, or a good keep-alive, whichever is later.
+  const UplinkJobs::Stats &js = uplink_.jobs().stats();
+  in.have_good = uplink_.link().last_good(&in.good_at);
+  if (js.have_poll_ok && (!in.have_good || js.last_poll_ok_ms > in.good_at)) {
+    in.have_good = true;
+    in.good_at = js.last_poll_ok_ms;
+  }
+  in.failures = uplink_.link().stats().connect_failures + js.poll_failures;
+  if (bearer_.step(in, now)) {
+    const bool backup = bearer_.active() == Bearer::kBackup;
+    core_.ports().log.text(LogLevel::kWarn, backup ? "cloud: moved to LTE" : "cloud: moved back to Wi-Fi");
+    // The adapter first: the dial that moved() allows goes out on the new network.
+    bearers_->select(bearer_.active());
+    uplink_.moved(now);
+  }
+  if (bearer_.probe_due(now)) {
+    bearer_.probe_started(now);
+    if (!bearers_->probe_start())
+      bearer_.probe_ended(false);
+  }
+}
+
 void CloudSide::feed(ms_t now) {
   now_ = now;
   shelf_.tick(now);
@@ -101,6 +137,8 @@ void CloudSide::feed(ms_t now) {
   in.now = now;
   const CloudHealth h = cloud_health(in);
   link.model.set_cloud(h.link, h.stage);
+  if (bearers_ != nullptr)
+    feed_bearer(now);
 }
 
 CloudHealth cloud_health(const CloudHealthIn &in) {
@@ -149,6 +187,7 @@ CloudHealth cloud_health(const CloudHealthIn &in) {
       case CloudClose::kHangup:
       case CloudClose::kPaused:
       case CloudClose::kStopped:
+      case CloudClose::kMoved:
         // Nothing has worked yet, or a hang-up long ago: the next dial is on its way.
         out.stage = CloudStage::kConnecting;
         break;

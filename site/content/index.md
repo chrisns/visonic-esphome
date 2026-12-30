@@ -21,6 +21,7 @@ flowchart LR
 
 - **Home Assistant**, through the built-in ESPHome integration. Nothing else to install. You get an alarm entity, a sensor per zone, bypass switches, events, actions and ready-made automations.
 - **The Visonic app**, if you want it. The ESP32 can stand in for the PL3.1 module towards Visonic's PowerManage cloud.
+- **An LTE backup** for that link, with an ESP32-S3 and a modem: see [LTE backup](lte.md).
 - **Panel settings**: read them and, if you allow it, change them and enrol devices.
 - **PIR camera pictures**, fetched from the ESP32 on your network.
 

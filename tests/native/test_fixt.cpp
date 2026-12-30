@@ -26,6 +26,7 @@
 #include <cstring>
 #include <new>
 
+#include "vc_bearer.h"
 #include "vc_cloud_side.h"
 #include "vc_core.h"
 #include "vc_master.h"
@@ -788,6 +789,104 @@ VT_TEST(haent_cloud_state_follows_the_session_when_no_keepalive_has_worked) {
   VT_CHECK(side->uplink().jobs().stats().polls_ok == 0);
   VT_CHECK(saw_session && saw_no_ack && saw_redial);
   VT_CHECK(!wrong);
+  side->~CloudSide();
+}
+
+// The whole of the failover through CloudSide, with a panel in PowerLink: the network in use
+// decides whether the session port and the keep-alive work. It fails if CloudSide stops feeding
+// the policy, stops telling the adapter, or stops the link's redial at the move.
+namespace {
+struct FakeBearers final : public vcore::BearerPort {
+  bool up[2] = {true, true};
+  bool cloud[2] = {true, true};  // the control centre is there behind this network
+  vcore::Bearer active = vcore::Bearer::kBackup;  // wrong on purpose: start must select
+  uint32_t selects = 0, probes = 0;
+  bool probing = false;
+  bool works() const {
+    const size_t i = active == vcore::Bearer::kBackup ? 1 : 0;
+    return up[i] && cloud[i];
+  }
+  bool link_up(vcore::Bearer b) override { return up[b == vcore::Bearer::kBackup ? 1 : 0]; }
+  void select(vcore::Bearer b) override {
+    active = b;
+    selects++;
+  }
+  bool probe_start() override {
+    probes++;
+    probing = up[0];
+    return probing;
+  }
+  bool probe_take(bool *reached) override {
+    if (!probing)
+      return false;
+    probing = false;
+    *reached = cloud[0];
+    return true;
+  }
+};
+}  // namespace
+
+VT_TEST(lte_cloud_side_moves_redials_and_returns) {
+  FixtRig &r = *fresh_fixt_rig();
+  r.boot();
+  alignas(vcore::CloudSide) static unsigned char side_mem[sizeof(vcore::CloudSide)];
+  vcore::CloudSide *side = new (side_mem) vcore::CloudSide(*r.core);
+  static FakeBearers net;
+  net = FakeBearers();
+  vcore::CloudUplinkConfig up;
+  up.host = "127.0.0.1";
+  up.port = 5001;
+  up.https_port = 8443;
+  up.panel_id = "1a2b3c";
+  VT_CHECK(side->start(up, true, r.clock.now) == vcore::Status::kOk);
+  vcore::BearerConfig cfg;
+  side->set_bearers(&net, cfg, r.clock.now);
+  VT_CHECK(net.active == vcore::Bearer::kPrimary && net.selects == 1);
+  static const char kKaOk[] = "HTTP/1.1 200 OK\r\nContent-Length: 14\r\nConnection: close\r\n\r\n{\"ka_time\":60}";
+  ms_t selected_at = 0, dialled_at = 0;
+  const auto drive = [&](int64_t ms) {
+    const int64_t end = r.sim.now() + ms;
+    while (r.sim.now() < end) {
+      r.tcp.connect_fails = !net.works();
+      if (net.works())
+        r.https.plan(50, vcore::Status::kOk, kKaOk);
+      else
+        r.https.plan(50, vcore::Status::kLinkDown, "");
+      (void) r.tcp.deliver_due(*r.core, static_cast<ms_t>(r.sim.now()));
+      (void) r.https.deliver_due(*r.core, static_cast<ms_t>(r.sim.now()));
+      const uint32_t selects = net.selects, dials = r.tcp.connects;
+      r.run_for(100);
+      if (net.selects != selects)
+        selected_at = r.clock.now;
+      if (r.tcp.connects != dials && selected_at != 0 && dialled_at < selected_at)
+        dialled_at = r.clock.now;
+    }
+  };
+  VT_CHECK(r.run_until([&] { return r.core->link().state.mode() == vcore::MasterMode::kPowerlink; }, 120000));
+  drive(120000);
+  VT_CHECK(side->uplink().jobs().stats().polls_ok >= 1);
+  VT_CHECK(net.selects == 1 && net.probes == 0);  // a healthy Wi-Fi is left alone
+
+  // Wi-Fi stays associated, the way out is gone.
+  net.cloud[0] = false;
+  const ms_t lost = r.clock.now;
+  const uint32_t polls = side->uplink().jobs().stats().polls_ok;
+  drive(150000);
+  VT_CHECK(net.active == vcore::Bearer::kBackup && net.selects == 2);
+  VT_CHECK(selected_at - lost < 140000);
+  VT_CHECK(dialled_at >= selected_at && dialled_at - selected_at <= 500);  // no backoff carried over
+  VT_CHECK(side->uplink().jobs().stats().polls_ok > polls);
+  VT_CHECK(r.core->link().model.view().cloud_link);  // the cloud never saw the panel go
+
+  // Not before Wi-Fi is proven, and then back.
+  drive(static_cast<int64_t>(cfg.stay_ms) + 60000);
+  VT_CHECK(net.active == vcore::Bearer::kBackup && net.probes > 3);
+  net.cloud[0] = true;
+  drive(static_cast<int64_t>(cfg.stay_ms));
+  VT_CHECK(net.active == vcore::Bearer::kPrimary && net.selects == 3);
+  VT_CHECK(r.core->link().model.view().cloud_link);
+
+  VT_CHECK(side->bearer().active() == vcore::Bearer::kPrimary);
   side->~CloudSide();
 }
 

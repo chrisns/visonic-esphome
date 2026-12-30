@@ -45,6 +45,8 @@ const char *cloud_close_name(CloudClose why) {
       return "paused";
     case CloudClose::kStopped:
       return "stopped";
+    case CloudClose::kMoved:
+      return "moved to the other network";
   }
   return "?";
 }
@@ -69,6 +71,8 @@ static const char *disconnect_line(CloudClose why) {
       return "cloud: disconnected (paused), reason";
     case CloudClose::kStopped:
       return "cloud: disconnected (stopped), reason";
+    case CloudClose::kMoved:
+      return "cloud: disconnected (moved to the other network), reason";
   }
   return "cloud: disconnected, reason";
 }
@@ -132,6 +136,18 @@ void CloudLink::stop(ms_t now) {
     end_session(CloudClose::kStopped, now);
   state_ = CloudLinkState::kOff;
   started_ = false;
+}
+
+void CloudLink::moved(ms_t now) {
+  if (!started_)
+    return;
+  if (state_ == CloudLinkState::kUp || state_ == CloudLinkState::kClosing || state_ == CloudLinkState::kConnecting)
+    end_session(CloudClose::kMoved, now);
+  // What the old network did says nothing about this one.
+  backoff_ = cfg_.backoff_initial_ms;
+  fast_redial_ = false;
+  dial_failed_ = false;
+  not_before_ = now;
 }
 
 void CloudLink::set_paused(bool paused, ms_t now) {

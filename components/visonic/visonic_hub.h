@@ -10,6 +10,7 @@
 #include "va_basics.h"
 #include "va_ha.h"
 #include "va_https.h"
+#include "va_lte.h"
 #include "va_master.h"
 #include "va_integ.h"  // integration
 #include "va_selftest.h"
@@ -46,6 +47,21 @@ class VisonicHub : public Component {
   // fixc (review 2, M4): cloud.tls_verify. The PEM of the one root for `ca`; null for `none`.
   void set_cloud_tls(const char *ca_pem) { this->https_.set_ca_certificate(ca_pem); }
 #endif
+#ifdef USE_VISONIC_UPDATE_CHECK
+  void set_update_check(uint32_t panel_within_ms) { this->update_limit_ms_ = panel_within_ms; }
+#endif
+#ifdef USE_VISONIC_LTE
+  // cloud.lte. The times are the policy's (vc_bearer.h).
+  void set_lte(const char *host, uint16_t port, uint16_t https_port, uint32_t link_grace_ms, uint32_t fail_after_ms,
+               uint32_t stay_ms) {
+    this->lte_.configure(host, port, https_port);
+    this->bearer_config_.link_grace_ms = link_grace_ms;
+    this->bearer_config_.fail_after_ms = fail_after_ms;
+    this->bearer_config_.stay_ms = stay_ms;
+  }
+  // For template sensors in the YAML.
+  const LteLink &lte() const { return this->lte_; }
+#endif
 #ifdef USE_HOST
   void set_host_serial(const char *address, uint16_t port) { this->serial_.configure(address, port); }
   void set_https_stub_port(uint16_t port) {
@@ -76,6 +92,13 @@ class VisonicHub : public Component {
 #endif
 
  protected:
+#ifdef USE_VISONIC_UPDATE_CHECK
+  // After an update: the new image is kept once it has the panel in PowerLink, and given up
+  // for the one before it when it does not get there in time.
+  void check_update_(vcore::ms_t now);
+  uint32_t update_limit_ms_{0};
+  bool update_on_trial_{false};
+#endif
   static void boot_test_done_(void *self, vcore::Ticket ticket, vcore::Status status);
   bool check_map_table_();
 
@@ -92,6 +115,10 @@ class VisonicHub : public Component {
 #endif
   HttpsWorker https_;
   TcpLink tcp_;
+#ifdef USE_VISONIC_LTE
+  LteLink lte_;
+  vcore::BearerConfig bearer_config_;
+#endif
   // The Core sits inside the component, and ESPHome constructs components in static
   // storage: it is static RAM and the size gate sees it.
   vcore::Core core_{vcore::Ports{clock_, random_, store_, log_, serial_, https_, tcp_}};

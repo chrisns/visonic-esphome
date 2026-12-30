@@ -29,6 +29,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "vc_bearer.h"
 #include "vc_capture_arena.h"
 #include "vc_capture_shelf.h"
 #include "vc_cloud_uplink.h"
@@ -85,6 +86,9 @@ class CloudSide final : public CaptureSink, public FilmSource, public ShelfSourc
   Status start(const CloudUplinkConfig &config, bool cloud, ms_t now);
   // Before the uplink's tick, from Core::tick: the feeds of the file comment.
   void feed(ms_t now);
+  // A second network for the cloud's traffic (cloud.lte). After start().
+  void set_bearers(BearerPort *port, const BearerConfig &config, ms_t now);
+  const BearerPolicy &bearer() const { return bearer_; }
 
   CloudUplink &uplink() { return uplink_; }
   const CloudUplink &uplink() const { return uplink_; }
@@ -150,6 +154,7 @@ class CloudSide final : public CaptureSink, public FilmSource, public ShelfSourc
     ms_t last_at = 0;         // the capture's last header or file (FS-13 idle)
   };
 
+  void feed_bearer(ms_t now);
   void post(uint8_t slot, ms_t now);
   bool post_one(uint8_t slot, uint16_t index, ms_t now);
   int fill_source(uint8_t not_slot) const;
@@ -159,6 +164,8 @@ class CloudSide final : public CaptureSink, public FilmSource, public ShelfSourc
   CaptureArena &arena_;
   CloudUplink uplink_;
   CaptureShelf shelf_;
+  BearerPort *bearers_ = nullptr;
+  BearerPolicy bearer_;
   Slot slots_[kCaptureSlots];
   Capture cap_;
   // The file the reassembler is filling: the header that started it.

@@ -87,7 +87,7 @@ These match the official module. I accept them, and you should know about them:
 
 ## If broadband fails
 
-The uplink runs over Wi-Fi only. A broadband failure cuts the app off, as it does with a PL3.1 module. An LTE board for failover is on the [roadmap](roadmap.md).
+On a classic ESP32 the uplink runs over Wi-Fi only, so a broadband failure cuts the app off, as it does with a PL3.1 module. With an ESP32-S3 and an LTE modem it moves to the mobile network by itself: see [LTE backup](lte.md).
 
 ## If it does not connect
 

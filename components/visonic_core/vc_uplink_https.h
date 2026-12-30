@@ -108,6 +108,7 @@ class UplinkJobs {
     uint32_t polls = 0;
     uint32_t polls_ok = 0;
     uint32_t poll_failures_in_a_row = 0;
+    uint32_t poll_failures = 0;  // every keep-alive that failed
     uint32_t posts = 0;
     uint32_t posts_ok = 0;
     uint32_t retries = 0;

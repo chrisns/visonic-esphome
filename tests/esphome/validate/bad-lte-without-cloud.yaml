@@ -1,0 +1,15 @@
+# EXPECT: cloud.lte needs cloud.enabled
+# RULE: R24
+# LTE carries the control centre and nothing else, so it needs the control centre.
+packages:
+  base: !include base.yaml
+visonic:
+  cloud:
+    enabled: false
+    lte: {}
+modem:
+  model: SIM7670
+  tx_pin: GPIO4
+  rx_pin: GPIO5
+  apn: "internet"
+  reboot_timeout: 0s

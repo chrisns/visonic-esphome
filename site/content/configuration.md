@@ -215,6 +215,16 @@ See [Cloud uplink](cloud.md). With `enabled: true`, `host`, `port`, `https_port`
 | `allow_images` | `false` | The cloud may receive camera pictures. |
 | `allow_code_reads` | `false` | The cloud may read settings that hold codes. |
 
+### LTE backup
+
+`cloud: lte:` turns on the [LTE backup](lte.md). It needs an ESP32-S3 with PSRAM, ESPHome 2026.12 or later, and a `modem:` block with `reboot_timeout: 0s`. Write `lte: {}` for the defaults.
+
+| Option | Default | What it does |
+|---|---|---|
+| `lte.link_grace` | `15s` | Wi-Fi itself gone for this long: LTE takes over. |
+| `lte.fail_after` | `75s` | Wi-Fi up, but the cloud failing for this long: LTE takes over. |
+| `lte.return_after` | `5min` | The least time on LTE. Then the cloud must answer over Wi-Fi three times in a row. |
+
 ## `config:`
 
 | Option | Default | What it does |
@@ -245,6 +255,18 @@ More in [sensor settings](https://github.com/chrisns/visonic-esphome/blob/main/d
 | `endpoint.enabled` | `false` | Serve pictures and the debug dump over HTTP. |
 | `endpoint.port` | `8080` | The endpoint's port. |
 | `endpoint.token` | *secret* | 16 to 64 printable characters, no spaces. Sent as the `X-Capture-Token` header. |
+
+## Updates on trial
+
+`update_needs_panel: 5min`, at the top level of `visonic:`, puts a firmware installed over the network on trial. It is kept once it has full PowerLink. If that does not happen in time, or it crashes first, the previous firmware comes back by itself. It needs:
+
+```yaml
+safe_mode:
+  boot_is_good_after: 10min        # longer than update_needs_panel
+  boot_is_good_on_shutdown: false
+```
+
+Starting another update ends the trial and keeps the firmware that is running. Do not use it with a panel that only ever reaches `standard` or `standard_plus`: every update would be undone.
 
 ## Smaller blocks
 

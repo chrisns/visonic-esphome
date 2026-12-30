@@ -321,7 +321,7 @@ async def test_the_four_packages_merge_as_home_assistant_merges_them(hass: HomeA
 
     folder = PACKAGE.parent
     packages = {path.stem: parse_yaml(path.read_text()) for path in sorted(folder.glob("visonic_*.yaml"))}
-    assert "visonic_notify" in packages and len(packages) == 4
+    assert "visonic_notify" in packages and len(packages) == 5
     errors: list[str] = []
 
     def log_error(_hass, package, component, _config, message) -> None:

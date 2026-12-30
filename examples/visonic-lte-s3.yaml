@@ -1,0 +1,60 @@
+# The PowerLink module on an ESP32-S3, with LTE as the backup for the control centre.
+# Parts, wiring, power and tests: https://chrisns.github.io/visonic-esphome/lte.html
+# Needs ESPHome 2026.12 or later.
+#
+# Start from visonic-powermaster.yaml for the panel type, the maps and the secrets.
+
+substitutions:
+  name: visonic
+  friendly_name: Visonic
+  visonic_source: github://chrisns/visonic-esphome@main
+  panel_rx_pin: GPIO17  # from the panel's TX
+  panel_tx_pin: GPIO16  # to the panel's RX
+
+packages:
+  visonic: !include common/visonic-base.yaml
+  lte_modem: !include common/lte-modem.yaml   # the modem's own device in Home Assistant
+
+# An S3 with 16 MB of flash and 8 MB of octal PSRAM. That PSRAM uses GPIO26 and GPIO33 to 37:
+# leave them free, and the strapping pins 0, 3, 45 and 46.
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    version: 5.5.6
+psram:
+  mode: octal
+  speed: 80MHz
+
+modem:
+  id: lte_modem
+  model: SIM7670        # also for an A7670
+  tx_pin: GPIO4         # to the modem's R
+  rx_pin: GPIO5         # from the modem's T
+  baud_rate: 115200
+  apn: "internet"       # your SIM's
+  reboot_timeout: 0s    # no mobile network must never restart the alarm
+
+safe_mode:
+  boot_is_good_after: 10min
+  boot_is_good_on_shutdown: false
+
+visonic:
+  id: alarm_hub
+  update_needs_panel: 5min
+  panel:
+    type: powermaster_30
+    maps: [pmax_8_63]
+    panel_id: !secret visonic_panel_id
+  cloud:
+    enabled: true
+    host: control-centre.example.com
+    port: 5001
+    https_port: 8443
+    tls_verify: none      # or `ca`, with the certificate: see common/visonic-base.yaml
+    lte:
+      link_grace: 15s
+      fail_after: 75s
+      return_after: 5min

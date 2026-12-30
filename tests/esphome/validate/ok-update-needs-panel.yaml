@@ -1,0 +1,10 @@
+# EXPECT-OK
+# RULE: R25
+# A new firmware is on trial until it has the panel, and nothing keeps it earlier.
+packages:
+  base: !include base.yaml
+visonic:
+  update_needs_panel: 5min
+safe_mode:
+  boot_is_good_after: 10min
+  boot_is_good_on_shutdown: false

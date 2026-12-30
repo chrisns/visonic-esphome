@@ -7,6 +7,9 @@
 #include "esphome/components/visonic_core/vc_map.h"
 #include "esphome/components/visonic_core/vc_records.h"
 #include "esphome/core/hal.h"
+#ifdef USE_VISONIC_UPDATE_CHECK
+#include <esp_ota_ops.h>
+#endif
 #include "esphome/core/log.h"
 
 #ifdef USE_HOST
@@ -228,9 +231,26 @@ void VisonicHub::setup() {
       this->set_https_stub_port(static_cast<uint16_t>(value));
   }
 #endif
+#ifdef USE_VISONIC_UPDATE_CHECK
+  {
+    esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
+    this->update_on_trial_ = esp_ota_get_state_partition(esp_ota_get_running_partition(), &state) == ESP_OK &&
+                             state == ESP_OTA_IMG_PENDING_VERIFY && esp_ota_check_rollback_is_possible();
+    if (this->update_on_trial_)
+      ESP_LOGW(TAG, "this firmware is on trial: it has %u s to reach the panel, or the previous one comes back",
+               (unsigned) (this->update_limit_ms_ / 1000));
+  }
+#endif
   // Phase 3b: the master takes the line, and the surface reads its model.
   this->master_.start(this->core_, this->clock_.now_ms());
+#ifdef USE_VISONIC_LTE
+  this->tcp_.set_lte(&this->lte_);
+  this->https_.set_lte(&this->lte_);
+#endif
   this->integ_.setup(this->clock_.now_ms());  // integration
+#ifdef USE_VISONIC_LTE
+  this->integ_.side().set_bearers(&this->lte_, this->bearer_config_, this->clock_.now_ms());
+#endif
 #ifdef USE_VISONIC_HA
   if (this->ha_ != nullptr)
     this->ha_->set_panel_model(&this->core_.link().model);
@@ -246,6 +266,26 @@ void VisonicHub::setup() {
 }
 
 #ifdef USE_VISONIC_MASTER
+#ifdef USE_VISONIC_UPDATE_CHECK
+void VisonicHub::check_update_(vcore::ms_t now) {
+  if (!this->update_on_trial_)
+    return;
+  if (this->core_.link().state.mode() == vcore::MasterMode::kPowerlink) {
+    this->update_on_trial_ = false;
+    const esp_err_t err = esp_ota_mark_app_valid_cancel_rollback();
+    ESP_LOGI(TAG, "the new firmware has the panel: kept (%s)", esp_err_to_name(err));
+    return;
+  }
+  // The clock starts with the board, so `now` is the time since this start.
+  if (now < this->update_limit_ms_)
+    return;
+  this->update_on_trial_ = false;
+  ESP_LOGE(TAG, "the new firmware did not reach the panel in %u s: going back to the previous one",
+           (unsigned) (this->update_limit_ms_ / 1000));
+  this->master_.park(this->core_, now);
+  esp_ota_mark_app_invalid_rollback_and_reboot();
+}
+#endif
 void VisonicHub::on_shutdown() { this->master_.park(this->core_, this->clock_.now_ms()); }
 void VisonicHub::on_safe_shutdown() { this->master_.park(this->core_, this->clock_.now_ms()); }
 #endif
@@ -286,6 +326,9 @@ void VisonicHub::loop() {
 #ifdef USE_VISONIC_SELF_TEST
   this->stall_test_.before_tick(this->core_, now);
 #endif
+#ifdef USE_VISONIC_LTE
+  this->lte_.poll(now, this->random_.next_u32());
+#endif
   this->tcp_.poll(this->core_, now);
   this->https_.poll(this->core_, now);
   // ... then timers and whatever became ready.
@@ -293,6 +336,9 @@ void VisonicHub::loop() {
 #ifdef USE_VISONIC_MASTER
   this->master_.after_tick(this->core_, now);
   this->integ_.after_tick(now);  // integration
+#ifdef USE_VISONIC_UPDATE_CHECK
+  this->check_update_(now);
+#endif
 #endif
 #ifdef USE_HOST
   this->serial_.flush(now);
@@ -383,6 +429,14 @@ void VisonicHub::dump_config() {
   } else {
     ESP_LOGCONFIG(TAG, "  Panel link: tcp %s:%u, %s", this->serial_.address(), (unsigned) this->serial_.port(),
                   this->serial_.connected() ? "up" : "down");
+  }
+#endif
+#ifdef USE_VISONIC_LTE
+  {
+    const LteLink::Stats s = this->lte_.stats();
+    ESP_LOGCONFIG(TAG, "  LTE: %s, control centre over %s, guard passed %u out and %u in, dropped %u out and %u in",
+                  this->lte_.lte_up() ? "up" : "down", this->lte_.on_lte() ? "LTE" : "Wi-Fi", (unsigned) s.passed_out,
+                  (unsigned) s.passed_in, (unsigned) s.dropped_out, (unsigned) s.dropped_in);
   }
 #endif
   ESP_LOGCONFIG(TAG, "  HTTPS worker: %s", this->https_.started() ? "started" : "NOT started");

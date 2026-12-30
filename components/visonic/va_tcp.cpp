@@ -80,6 +80,11 @@ const char *TcpLink::end_name(End end) {
 // robust: one line for every end that was not our own close. A reason that repeats (a cloud
 // that stays away, redialled with backoff) goes to DEBUG, so the log is not filled with it.
 void TcpLink::ended_(End why, int error) {
+#ifdef USE_VISONIC_LTE
+  if (this->lte_ != nullptr && this->route_.lte &&
+      (why == End::kRefused || why == End::kConnectFailed || why == End::kConnectTimeout))
+    this->lte_->address_failed(this->route_.address);
+#endif
   if (why != this->last_end_) {
     ESP_LOGW(TAG, "link ended: %s (errno %d)", end_name(why), error);
   } else {
@@ -128,6 +133,23 @@ vcore::Status TcpLink::connect(const char *host, uint16_t port) {
   return this->open_(address.s_addr);
 #endif
 #ifdef USE_ESP32
+#ifdef USE_VISONIC_LTE
+  if (this->lte_ != nullptr) {
+    this->route_ = this->lte_->route();
+    if (this->route_.interface[0] == '\0') {
+      this->ended_(End::kNoRoute, 0);
+      return vcore::Status::kLinkDown;
+    }
+    if (this->route_.lte) {
+      if (this->route_.address == 0) {
+        this->stats_.name_failures++;
+        this->ended_(End::kNameUnavailable, 0);
+        return vcore::Status::kLinkDown;
+      }
+      return this->open_(htonl(this->route_.address));
+    }
+  }
+#endif
   // A name lookup that was given up is still out until lwIP calls back, and its answer
   // carries nothing that says which lookup it belongs to. So no new lookup starts before
   // the old one has come home: its late answer cannot be taken for the new one's.
@@ -214,6 +236,16 @@ vcore::Status TcpLink::open_(uint32_t ipv4_network_order) {
     this->ended_(End::kSocketSetup, error);
     return vcore::Status::kLinkDown;
   }
+#ifdef USE_VISONIC_LTE
+  if (this->lte_ != nullptr && !LteLink::bind_to(this->fd_, this->route_.interface)) {
+    // The network went away since. Never dialled on whatever else is there.
+    const int error = errno;
+    ::close(this->fd_);
+    this->fd_ = -1;
+    this->ended_(End::kNoRoute, error);
+    return vcore::Status::kLinkDown;
+  }
+#endif
   int on = 1;
   ::setsockopt(this->fd_, IPPROTO_TCP, TCP_NODELAY, &on, sizeof(on));
 #ifdef SO_NOSIGPIPE

@@ -1423,3 +1423,19 @@ No name above was changed. `emu-full.md` has the detail.
 | D1, D2, D3, D4 | its findings (local to `emu-full.md`, cited with the file name) | `emu-full.md` section 3 |
 | `CAPTURE_AFTER_S` | 15 s: how long after the disarm the run starts its capture (D4) | `tests/emu/run_emu_full.py` |
 | `PIN_CEILING_US` | 40 ms: the most the pinned store-write pass (D1) may take | `tests/emu/run_emu_full.py` |
+
+## 26. Names added by the LTE work (29 Dec 2026)
+
+No name above was changed. `docs/lte.md` has the detail.
+
+| Name | What | Defined in |
+|---|---|---|
+| `Bearer`, `BearerConfig`, `BearerInputs`, `BearerPort`, `BearerPolicy` | which network carries the control centre's traffic, and the adapter's side of it | `vc_bearer.h` |
+| `LteRules`, `lte_may_send`, `lte_may_receive`, `kLteGuardBytes` | what may cross LTE | `vc_lte_guard.h` |
+| `dns_build_query`, `dns_parse_answer`, `parse_ipv4`, `kDnsMessageMax` | the resolver's messages | `vc_lte_guard.h` |
+| `LteLink`, `LteLink::Stats` | the adapter: guard, lookup, probe, counters | `va_lte.h` |
+| `cloud.lte`, `link_grace`, `fail_after`, `return_after`, `update_needs_panel` | options | `yaml-schema.md` sections 3.1 and 3.5 |
+| R24, R25 | build rules | `yaml-schema.md` section 2 |
+| G-N25 | the LTE guard | `safety-gates.md`, last section |
+| `lte_modem_device`, the `LTE ...` entities, `Control centre path` | the modem in Home Assistant. Made in YAML, not by the component | `examples/common/lte-modem.yaml` |
+| `bearer_*`, `lte_*` | native test names | `tests/native/test_bearer.cpp`, `test_lte_guard.cpp`, `test_fixt.cpp` |

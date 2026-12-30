@@ -1,0 +1,121 @@
+# Visonic firmware: alerts for the two ways to the control centre. For a build with an LTE
+# backup (site page "LTE backup"). Copy to the packages folder. Every alert goes to
+# `notify.visonic_phone`, the same placeholder as visonic_alerts.yaml.
+#
+# Before you use it:
+#   1. Add the Ping integration twice, for 1.1.1.1 and 8.8.8.8, and check that the two
+#      entity ids below are what Home Assistant called them. Two hosts, so that one of them
+#      being down is not taken for a broadband fault.
+#   2. Check the entity id of `LTE connected`.
+#
+# A push about broadband needs a way out for Home Assistant itself. A phone on the same
+# Wi-Fi, with the companion app's local push on, gets it at once. Others get it when
+# broadband is back, so the second message says how long it was off.
+
+template:
+  - binary_sensor:
+      - name: Broadband
+        unique_id: visonic_broadband
+        device_class: connectivity
+        # Unknown while neither ping has a result, so that a restart is not an outage.
+        availability: >-
+          {{ is_state('binary_sensor.1_1_1_1', ['on', 'off']) or is_state('binary_sensor.8_8_8_8', ['on', 'off']) }}
+        state: "{{ is_state('binary_sensor.1_1_1_1', 'on') or is_state('binary_sensor.8_8_8_8', 'on') }}"
+
+# These remember that an alert went out, over a restart too. So "back" is only sent after "down".
+input_boolean:
+  visonic_broadband_outage:
+    name: Broadband outage reported
+  visonic_lte_outage:
+    name: LTE outage reported
+
+input_datetime:
+  visonic_broadband_lost:
+    name: Broadband lost at
+    has_date: true
+    has_time: true
+
+automation:
+  - id: visonic_broadband_down
+    alias: "Visonic: broadband is down"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.broadband
+        to: "off"
+        for: "00:02:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.visonic_broadband_outage
+        state: "off"
+    actions:
+      - action: input_datetime.set_datetime
+        target: {entity_id: input_datetime.visonic_broadband_lost}
+        data:
+          datetime: "{{ states.binary_sensor.broadband.last_changed | as_local }}"
+      - action: input_boolean.turn_on
+        target: {entity_id: input_boolean.visonic_broadband_outage}
+      - action: notify.visonic_phone
+        data:
+          title: Broadband
+          message: >-
+            Broadband is down. The alarm is
+            {{ 'reporting over LTE' if is_state('binary_sensor.lte_modem_lte_connected', 'on') else 'cut off: LTE is down too' }}.
+
+  - id: visonic_broadband_back
+    alias: "Visonic: broadband is back"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.broadband
+        to: "on"
+        for: "00:01:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.visonic_broadband_outage
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target: {entity_id: input_boolean.visonic_broadband_outage}
+      - action: notify.visonic_phone
+        data:
+          title: Broadband
+          message: "Broadband is back. It was lost at {{ states('input_datetime.visonic_broadband_lost')[11:16] }}."
+
+  # A definite "off" only. The board being away altogether has an alert of its own
+  # (visonic_alert_panel_link).
+  - id: visonic_lte_down
+    alias: "Visonic: the LTE backup is down"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.lte_modem_lte_connected
+        to: "off"
+        for: "00:15:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.visonic_lte_outage
+        state: "off"
+    actions:
+      - action: input_boolean.turn_on
+        target: {entity_id: input_boolean.visonic_lte_outage}
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "The alarm's LTE backup has been down for 15 minutes. If broadband fails now, the alarm cannot report."
+
+  - id: visonic_lte_back
+    alias: "Visonic: the LTE backup is back"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.lte_modem_lte_connected
+        to: "on"
+        for: "00:01:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.visonic_lte_outage
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target: {entity_id: input_boolean.visonic_lte_outage}
+      - action: notify.visonic_phone
+        data:
+          title: Alarm
+          message: "The alarm's LTE backup is back."

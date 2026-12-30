@@ -12,7 +12,7 @@ The image threshold and its reason are in spike A, section 6. The
 static RAM figure is worked out from the heap measured on the real board
 (the heap measurement of 18 Dec 2026), ruling of 19 Dec 2026: see MAX_STATIC_BYTES. The method is lifted
 from spike A (its measure and summarise scripts). The plan checks this gate at the end
-of every phase.
+of every phase. An ESP32-S3 build has limits of its own: see S3_MAX_STATIC_BYTES.
 
     python3 tools/size_gate.py tests/esphome/.esphome/build/vcore-esp32
     python3 tools/size_gate.py <dir> --json            # the numbers as one JSON object
@@ -61,6 +61,14 @@ STATIC_CEILING_BYTES = HEAP_TOTAL_BYTES - PLATFORM_WORST_BYTES - TLS_SESSION_BYT
 MAX_STATIC_BYTES = 170_000
 assert MAX_STATIC_BYTES < STATIC_CEILING_BYTES, "the gate must sit under what the measurement allows"
 
+# The ESP32-S3 has one RAM for data and code (DIRAM), so there "static RAM" is all of it that
+# the link has taken, code included. The LTE example took 232,455 bytes on 30 Dec 2026, and the
+# board of the same build kept at least 58,000 bytes of internal heap free, LTE and TLS
+# included. The gate lets it grow by about 12,000 more, which keeps 45,000 free at the worst.
+# Its slot comes from the build's own partitions.csv: a 16 MB board has far larger ones.
+S3_SEGMENT = 341_760
+S3_MAX_STATIC_BYTES = 245_000
+
 
 class Unreadable(Exception):
     """The directory does not hold a finished esp32 build."""
@@ -68,6 +76,15 @@ class Unreadable(Exception):
 
 def _part(layout: dict, region: str, name: str) -> int:
     return layout.get(region, {}).get("parts", {}).get(name, {}).get("size", 0)
+
+
+def _slot_bytes(build_dir: Path) -> int:
+    """The app slot of the build's partition table."""
+    for line in (build_dir / "partitions.csv").read_text().splitlines():
+        fields = [field.strip() for field in line.split(",")]
+        if fields[0] == "app0":
+            return int(fields[4], 0)
+    raise KeyError("app0 in partitions.csv")
 
 
 def measure(build_dir: Path) -> dict:
@@ -83,8 +100,10 @@ def measure(build_dir: Path) -> dict:
     try:
         data = json.loads(size_file.read_text())
         layout = {entry["name"]: entry for entry in data["layout"]}
-        dram = layout["DRAM"]
-    except (ValueError, KeyError, TypeError) as err:
+        s3 = "DIRAM" in layout and "DRAM" not in layout
+        dram = layout["DIRAM" if s3 else "DRAM"]
+        slot_bytes = _slot_bytes(build_dir) if s3 else SLOT_BYTES
+    except (OSError, IndexError, ValueError, KeyError, TypeError) as err:
         raise Unreadable(f"{size_file} is not in the expected format: {err!r}") from err
 
     ota = idf_dir / "firmware.ota.bin"
@@ -97,19 +116,23 @@ def measure(build_dir: Path) -> dict:
         image_bytes = int(data["total_size"])
         image_source = "esp_idf_size.json total_size (no firmware.ota.bin: over the slot?)"
 
-    data_bytes = _part(layout, "DRAM", ".data")
-    bss_bytes = _part(layout, "DRAM", ".bss") + _part(layout, "DRAM", ".noinit")
+    ram = "DIRAM" if s3 else "DRAM"
+    data_bytes = _part(layout, ram, ".data")
+    bss_bytes = _part(layout, ram, ".bss") + _part(layout, ram, ".noinit")
+    static_bytes = int(dram["used"]) if s3 else data_bytes + bss_bytes
+    segment = S3_SEGMENT if s3 else DRAM_SEGMENT
     return {
         "build_dir": str(build_dir),
         "image_bytes": image_bytes,
         "image_source": image_source,
-        "slot_bytes": SLOT_BYTES,
-        "slot_percent": round(100 * image_bytes / SLOT_BYTES, 2),
-        "static_ram_bytes": data_bytes + bss_bytes,
+        "chip": "esp32s3" if s3 else "esp32",
+        "slot_bytes": slot_bytes,
+        "slot_percent": round(100 * image_bytes / slot_bytes, 2),
+        "static_ram_bytes": static_bytes,
         "data_bytes": data_bytes,
         "bss_bytes": bss_bytes,
-        "dram_segment_bytes": DRAM_SEGMENT,
-        "dram_percent": round(100 * (data_bytes + bss_bytes) / DRAM_SEGMENT, 2),
+        "dram_segment_bytes": segment,
+        "dram_percent": round(100 * static_bytes / segment, 2),
         "dram_used_reported": dram.get("used", 0),
         "flash_code_bytes": _part(layout, "Flash Code", ".text"),
         "flash_data_bytes": _part(layout, "Flash Data", ".rodata")
@@ -149,7 +172,7 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("build_dir", type=Path, help="ESPHome build directory of an esp32 build")
     parser.add_argument("--max-slot-percent", type=float, default=MAX_SLOT_PERCENT)
-    parser.add_argument("--max-static", type=int, default=MAX_STATIC_BYTES)
+    parser.add_argument("--max-static", type=int, default=None, help="default: the chip's own limit")
     parser.add_argument("--json", action="store_true", help="print the numbers as JSON")
     parser.add_argument("--save", type=Path, help="also write the numbers to this file, for a later --against")
     parser.add_argument("--label", default="", help="a name for this measurement, kept with --save and printed")
@@ -168,6 +191,8 @@ def main(argv: list[str]) -> int:
         print(f"size gate: cannot read the build: {err}", file=sys.stderr)
         return 2
     sizes["label"] = args.label
+    if args.max_static is None:
+        args.max_static = S3_MAX_STATIC_BYTES if sizes["chip"] == "esp32s3" else MAX_STATIC_BYTES
     before = None
     if args.against is not None:
         try:
@@ -190,15 +215,15 @@ def main(argv: list[str]) -> int:
     if args.json:
         print(json.dumps(sizes, indent=2))
     else:
-        image_limit = int(SLOT_BYTES * args.max_slot_percent / 100)
+        image_limit = int(sizes["slot_bytes"] * args.max_slot_percent / 100)
         print(f"size gate: {sizes['build_dir']}")
         print(
             f"  app image   {sizes['image_bytes']:>9,} bytes  {sizes['slot_percent']:5.1f}% of the "
-            f"{SLOT_BYTES:,} byte slot   (limit {args.max_slot_percent:g}% = {image_limit:,})"
+            f"{sizes['slot_bytes']:,} byte slot   (limit {args.max_slot_percent:g}% = {image_limit:,})"
         )
         print(
             f"  static RAM  {sizes['static_ram_bytes']:>9,} bytes  {sizes['dram_percent']:5.1f}% of the "
-            f"{DRAM_SEGMENT:,} byte segment (limit {args.max_static:,})"
+            f"{sizes['dram_segment_bytes']:,} byte segment (limit {args.max_static:,})"
         )
         print(
             f"              .data {sizes['data_bytes']:,} + .bss {sizes['bss_bytes']:,}; "

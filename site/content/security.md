@@ -57,6 +57,10 @@ I accept these risks, as the official PowerLink module does:
 - The cloud link's encryption gives privacy, not proof of sender, so recorded messages could be replayed.
 - `cloud.allow_write` also lets the cloud send panic, siren and bypass.
 
+## The mobile link
+
+With an [LTE backup](lte.md), the board has a second way out of the house. Only the cloud's own connection may use it. The firmware checks every packet both ways, drops every new connection from outside, and drops IPv6. Home Assistant, updates and the capture endpoint are not reachable over it. A build with a modem and without this guard is refused.
+
 ## The capture endpoint
 
 Capture pictures show the inside of your home. The endpoint:

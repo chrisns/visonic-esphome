@@ -34,7 +34,7 @@ fixh-jobs: $(P5B)/fixh-full/suite $(P5B)/fixh-lean/suite
 
 # Home Assistant itself, from the 6b virtualenv, loopback only (run_contract.sh); no node.
 fixh-package:
-	HA6_PY="$(HA6_PY)" $(HA6B)/run_contract.sh test_package_review2.py test_package_notify.py test_blueprints.py
+	HA6_PY="$(HA6_PY)" $(HA6B)/run_contract.sh test_package_review2.py test_package_network.py test_package_notify.py test_blueprints.py
 
 fixh: fixh-jobs fixh-package
 

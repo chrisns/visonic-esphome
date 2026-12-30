@@ -1,0 +1,26 @@
+# EXPECT: `modem:` needs `cloud: lte:`
+# RULE: R24
+# A modem without cloud.lte: an open second network, with no guard on it.
+packages:
+  base: !include base.yaml
+visonic:
+  panel:
+    <<: !include ../build/secrets/vcore_panel_id.yaml
+  cloud:
+    enabled: true
+    host: cloud.invalid
+    port: 5001
+    https_port: 8443
+    tls_verify: none
+    allow_arm: false
+    allow_write: false
+    allow_download: false
+    allow_images: false
+    allow_code_reads: false
+    allow_mute: false
+modem:
+  model: SIM7670
+  tx_pin: GPIO4
+  rx_pin: GPIO5
+  apn: "internet"
+  reboot_timeout: 0s

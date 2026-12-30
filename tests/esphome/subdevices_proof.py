@@ -30,6 +30,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GOLDEN = HERE / "subdevices.golden"
 WORK = HERE / "build" / "subdevices"
+# ESPHome 2026.12 requires it in a list written by hand. "via" is what every release before did.
+RELATION = "      relation: via\n"
 SLOTS = 36
 NODE = "vcore-esp32-ha"
 
@@ -42,7 +44,7 @@ def fnv1a_32(text: str) -> int:
 
 
 def zone_seed(slots) -> str:
-    return "".join(f"    - id: visonic_zone_{n:02d}_device\n      name: Zone {n:02d}\n" for n in slots)
+    return "".join(f"    - id: visonic_zone_{n:02d}_device\n      name: Zone {n:02d}\n{RELATION}" for n in slots)
 
 
 def variant(seed: str) -> str:
@@ -74,7 +76,14 @@ def generate(name: str, seed: str) -> list[str]:
     defines = (build / "src" / "esphome" / "core" / "defines.h").read_text()
     lines = [ln.strip() for ln in main.splitlines() if not ln.lstrip().startswith("//") and re.search(r"_device\b|register_device|set_device_id", ln)]
     lines += [ln.strip() for ln in defines.splitlines() if re.search(r"\b(USE_DEVICES|ESPHOME_DEVICE_COUNT)\b", ln)]
-    return lines
+    return comparable(lines)
+
+
+def comparable(lines: list[str]) -> list[str]:
+    # ESPHome 2026.12 registers the devices in a generated table and no longer line by line.
+    # ESPHOME_DEVICE_COUNT, compared below, still says how many there are. The restart button's
+    # own call only looks like a device.
+    return [ln for ln in lines if not ln.startswith(("App.register_device(", "restart::"))]
 
 
 def check_hashes(lines: list[str]) -> None:
@@ -110,7 +119,7 @@ def main() -> int:
             )
             print(f"subdevices: wrote {GOLDEN.name} ({len(seeded)} lines)")
             return 0
-        golden = [ln for ln in GOLDEN.read_text().splitlines() if ln and not ln.startswith("# ")]
+        golden = comparable([ln for ln in GOLDEN.read_text().splitlines() if ln and not ln.startswith("# ")])
         fail = False
 
         def same(name: str, got: list[str], want: list[str]) -> None:
@@ -128,7 +137,7 @@ def main() -> int:
         partial = generate("partial", zone_seed(range(1, 4)))
         check_hashes(partial)
         same("partial", partial, golden)
-        unrelated = generate("unrelated", "    - id: user_shed_device\n      name: Shed\n")
+        unrelated = generate("unrelated", "    - id: user_shed_device\n      name: Shed\n" + RELATION)
         check_hashes(unrelated)
         count = f"#define ESPHOME_DEVICE_COUNT {SLOTS + 1}"
         expect = [ln for ln in golden if "ESPHOME_DEVICE_COUNT" not in ln] + [count]

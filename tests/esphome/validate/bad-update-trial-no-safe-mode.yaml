@@ -1,0 +1,9 @@
+# EXPECT: update_needs_panel needs `safe_mode:`
+# RULE: R25
+# Without safe_mode the bootloader has no rollback.
+packages:
+  base: !include base.yaml
+visonic:
+  update_needs_panel: 5min
+safe_mode:
+  disabled: true

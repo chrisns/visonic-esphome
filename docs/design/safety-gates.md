@@ -234,8 +234,8 @@ OTA must be encrypted) and R8 (check j: two values, not three).
 | Cloud side (G-C) | 25 | 2 |
 | Config side (G-K) | 27 | 3 |
 | Home Assistant side (G-H) | 6 | 6 |
-| New (G-N) | 24, of which 2 are retired (G-N08, G-N09) | 22, of which 20 are to be built: neither retired gate had a Python test |
-| Total | 82, of which 80 are to be built | 33, of which 31 are to be built |
+| New (G-N) | 25, of which 2 are retired (G-N08, G-N09) | 23, of which 21 are to be built: neither retired gate had a Python test |
+| Total | 83, of which 81 are to be built | 34, of which 32 are to be built |
 
 The counts are checked by `grep` over this file. The thirteen build checks of section 5 are one
 gate (G-N18). The three config gates with no Python test are G-K01b, G-K01f and G-K01h: the code is
@@ -355,3 +355,11 @@ No gate id was added: the rule is part of S3.
 | Where | Before | Now | Why |
 |---|---|---|---|
 | S3 | partition 1's state only, whatever the panel's partitions | also: a config write, enrol, remove or refresh is refused with `partitions` while the panel reports more than one partition in use. An unknown count does not refuse | S3 reads partition 1 only, so on a partitioned panel another partition could be armed or in a delay. A deliberate decision |
+
+### The LTE guard, 29 Dec 2026
+
+One gate is new. It has no row in the tables above because it is not about a command.
+
+| Gate | What it enforces | Default | Lives in | C++ test | Inv |
+|---|---|---|---|---|---|
+| G-N25 | Over LTE only the control centre's own connections pass, outbound only, and the lookup of its name. No new connection comes in, from anyone. The API, updates, the capture endpoint, ping and IPv6 are dropped both ways. The rules start empty and pass nothing but the query | Fixed wherever `modem:` is in the build (R24) | `vc_lte_guard.cpp`, on the PPP interface (`va_lte.cpp`) | `lte_out_only_to_the_control_centre`, `lte_in_only_answers_from_the_control_centre`, `lte_dns_only_for_our_own_query`, `lte_fragments_ipv6_and_short_packets_are_dropped`, `lte_empty_rules_pass_nothing` | S8 |
