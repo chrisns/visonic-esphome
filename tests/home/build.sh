@@ -28,7 +28,7 @@ case "${1:-}" in
     wait $asan
     ;;
   host)
-    [ -f ../ha6b/build/deps/ArduinoJson/ArduinoJson.h ] || ../ha6b/build_host.sh
+    ../ha6b/host_deps.sh
     mkdir -p ../esphome/build
     dummy() { sed -n "s/^$1|[a-z_]*|\"\([^\"]*\)\".*/\1/p" ../esphome/dummy_secrets.sh; }
     code=$(dummy vcore_setup_code) password=$(dummy vcore_web_password)
