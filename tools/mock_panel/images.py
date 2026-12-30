@@ -9,6 +9,9 @@ Nothing here comes from a real camera.
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 _JPEG = bytes.fromhex(
     "ffd8ffe000104a46494600010100000100010000ffdb004300281c1e231e19282321232d2b28303c64413c37373c7b585d"
     "4964918099968f808c8aa0b4e6c3a0aadaad8a8cc8ffcbdaeef5ffffff9bc1fffffffaffe6fdfff8ffc0000b0800080010"
@@ -19,6 +22,9 @@ _JPEG = bytes.fromhex(
     "d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffda0008010100003f00ad6b174ad09a4fb2da3483ef9f953e"
     "a7fce6bfffd9"
 )
+# A test that looks at the picture gives its own: this one is grey, and a real camera's is not.
+if os.environ.get("MOCK_PANEL_JPEG"):
+    _JPEG = Path(os.environ["MOCK_PANEL_JPEG"]).read_bytes()
 
 
 def _filler(n: int, seed: int) -> bytes:

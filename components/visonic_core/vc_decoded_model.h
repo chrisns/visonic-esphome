@@ -42,6 +42,11 @@ class CaptureNamer {
   ~CaptureNamer() = default;
 };
 
+// What a PowerMaster zone's device type byte is: pyvisonic's pmZoneMaster (py_sensor_metadata.py).
+// A type that is not in it is kUnknown. The reference guesses from the low four bits there, with
+// a table made for PowerMax: a door guessed to be a motion sensor would never be shown open.
+SensorKind sensor_kind_of(uint8_t device_type);
+
 class DecodedPanelModel final : public PanelModel {
  public:
   DecodedPanelModel(const PanelState &state, const PanelDecoder &decoder, bool observer)

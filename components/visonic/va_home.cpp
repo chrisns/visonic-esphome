@@ -207,7 +207,9 @@ void HomeLink::build_(vcore::ms_t now) {
     const bool seen = at != 0 && now - at < kMotionMs;
     z.camera = kind == static_cast<uint8_t>(SensorKind::kCamera) + 1;
     z.known = v.known;
-    z.on = z.sensor == HomeSensor::kMotion ? seen : (v.open || (z.sensor != HomeSensor::kContact && seen));
+    // Only a plain contact is known to report nothing but open and closed.
+    const bool plain = kind == static_cast<uint8_t>(SensorKind::kMagnet) + 1 || kind == static_cast<uint8_t>(SensorKind::kWired) + 1;
+    z.on = z.sensor == HomeSensor::kMotion ? seen : (v.open || (!plain && seen));
     z.active = !v.missing && !v.inactive;
     z.fault = v.trouble || v.missing || v.one_way;
     z.tamper = v.tamper;

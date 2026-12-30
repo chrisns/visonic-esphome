@@ -151,7 +151,7 @@ Columns: type, default, whether it could be a runtime entity, validation, build-
 |---|---|---|---|---|---|
 | `zones.slots` | int | 36 | no. Entity sets are compile time | 1 to 64 | the build prints the entity count and its estimated static RAM from the figures in `ha-surface.md` section 11 |
 | `zones.entities` | list of `state`, `trigger`, `battery_low`, `trouble`, `tamper` | `[state, trigger, battery_low, trouble]` | no | `state` must be present | `bypass` is not in this list. It is built when `home_assistant.allow_bypass` is true and never otherwise |
-| `zones.trigger_pulse` | bool | false | no | refused when written, any value | not built. It would show `Zone NN` as a pulse on trigger-only slots (`ha-surface.md` section 5.3), but every enrolled slot's shape is `unknown` until the sensor metadata table is ported (`vc_decoded_model.cpp`), so no slot would ever pulse |
+| `zones.trigger_pulse` | bool | false | no | refused when written, any value | not built. It would show `Zone NN` as a pulse on trigger-only slots (`ha-surface.md` section 5.3), but every enrolled slot's shape is `unknown` on purpose (`ha-surface.md` section 5.3, as built), so no slot would ever pulse |
 | `zones.trigger_hold` | duration | 120 s | could be a number entity later | refused when written, any value | not built: read only with `trigger_pulse`. 120 s was the default of the old `motion_off_delay` |
 | `zones.device_class` | a binary sensor device class, or `auto` | `window` | no | a class ESPHome knows | `auto` is a build error until the Phase 6 test of `ha-surface.md` section 3.3 passes |
 | `zones.overrides` | map of slot number to `{device_class, disabled_by_default}` | empty | no | slot within `zones.slots` | per-slot device class of `Zone NN` |

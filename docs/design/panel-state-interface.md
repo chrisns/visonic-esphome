@@ -170,8 +170,9 @@ Left at the stand-in's value until 3b or Phase 4: `hold`, `quiet_frozen`, `own_s
 2. `AlarmKind::kTamper` is never produced: pyvisonic keeps panel tamper as its own flag
    (`p0_tamper`), not as an alarm type. Either drop it or add `bool tamper` to `PanelView`.
 3. `SensorKind` and the zone shapes need the sensor metadata table (D2 SMD:144-236, the
-   device type byte to a model). 3a does not port it, so every zone reads `kUnknown` and every
-   enrolled slot `ZoneShape::kUnknown` (shown, never hidden). 3b should port the table.
+   device type byte to a model). Ported 30 Dec 2026 (`sensor_kind_of`): a type that is not in
+   the table reads `kUnknown`. Every enrolled slot is still `ZoneShape::kUnknown` (shown, never
+   hidden), so that no entity goes away in a Home Assistant that has it.
 4. `name_kind` beyond `S` and `Z` (user, keyfob, pendant) needs the panel's device ranges
    (py_visonic_message_handling.py:583-599); 3b.
 5. A capture id is the panel's 8-bit unique id plus a counter here; the 32-bit field is fine.

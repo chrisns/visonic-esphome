@@ -64,6 +64,8 @@ A panel camera sends a few JPEG pictures and no video. HomeKit wants a live stre
 
 The still tile gets the panel's own JPEG.
 
+The decoder in the chip's ROM takes baseline JPEGs of three components, sampled 4:4:4, 4:2:0 or 4:2:2 (2x1). Real cameras were seen to send 320 by 240 in the last two. It refuses a grey (one component) JPEG: the tile would still show that picture, and the stream a plain dark frame with no age.
+
 ## Tests
 
 | Command | What it shows | Time |

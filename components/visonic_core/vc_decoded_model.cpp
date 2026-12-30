@@ -97,6 +97,33 @@ PanelMode mode_of(MasterMode mode, bool up, bool observer) {
 
 }  // namespace
 
+SensorKind sensor_kind_of(uint8_t device_type) {
+  switch (device_type) {
+    case 0x01: case 0x03: case 0x06: case 0x07: case 0x08: case 0x0C: case 0x0F:
+      return SensorKind::kMotion;
+    case 0x04: case 0x0A:
+      return SensorKind::kCamera;
+    case 0x05:
+      return SensorKind::kSound;
+    case 0x0B:
+      return SensorKind::kGlassBreak;
+    case 0x15: case 0x16: case 0x18: case 0x1E:
+      return SensorKind::kSmoke;
+    case 0x19: case 0x1C:
+      return SensorKind::kFlood;
+    case 0x1A:
+      return SensorKind::kTemperature;
+    case 0x29: case 0x2A: case 0x2C: case 0x2D: case 0xFA:
+      return SensorKind::kMagnet;
+    case 0x35:
+      return SensorKind::kShockContact;
+    case 0xFE:
+      return SensorKind::kWired;
+    default:
+      return SensorKind::kUnknown;
+  }
+}
+
 void DecodedPanelModel::refresh(ms_t now) {
   const PartitionState &p = state_.partition();
   PanelView v = view_;
@@ -187,7 +214,9 @@ ZoneView DecodedPanelModel::zone(unsigned number) const {
   out.inactive = z->inactive == Tri::kTrue;
   out.one_way = z->one_way == Tri::kTrue;
   out.trouble = out.missing || out.inactive;
-  out.sensor = SensorKind::kUnknown;  // the sensor metadata table (D2 SMD:144-236) is not ported in 3a
+  // The zone list keeps kUnknown for every enrolled zone: a shape there would take entities away
+  // from a Home Assistant that has them.
+  out.sensor = sensor_kind_of(z->device_type);
   return out;
 }
 

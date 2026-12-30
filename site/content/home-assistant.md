@@ -59,7 +59,7 @@ One set per slot, up to `zones.slots`. Slots with no device enrolled are hidden 
 | `Zone NN tamper` | Only with `tamper` in `zones.entities`. |
 | `Zone NN bypass` | A switch. Only with `allow_bypass`. |
 
-`Zone NN` shows on every enrolled zone, motion sensors included, because the firmware cannot yet tell sensor kinds apart.
+`Zone NN` shows on every enrolled zone, motion sensors included. The kind of sensor is in `sensor_type` in the events and in `get_zones`.
 
 ### Diagnostics
 

@@ -187,7 +187,9 @@ class Run:
             return data if status == 200 else None
         data = await self.until("a picture", picture, 90)
         assert full.expected_file(1, "image", data) == data, "not what the panel sent"
-        assert await p.image(100 + CAMERA, 640, 480) == data
+        still = await p.image(100 + CAMERA, 640, 480)
+        assert still == data, ("Apple Home's still", None if still is None else (len(still), still[:16].hex()), len(data),
+                               [z for z in (await self.web("state"))["zones"] if z["zone"] == CAMERA])
         self.step(f"the camera's picture, {len(data)} bytes, on both")
         await self.watch(p, data)
         # Last, because it may be refused at first: a session needs three logins in the budget, which is empty at a
@@ -220,12 +222,15 @@ class Run:
         await s.command(0)
         assert wholes >= 1 and frames >= 5 and reports >= 3, (wholes, frames, reports)
         got = decode(h264)[-1]
-        want = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-vf", "scale=320:-1:flags=neighbor,pad=320:240:0:(oh-ih)/2", "-f", "rawvideo",
-                               "-pix_fmt", "gray", "-"], input=jpeg, capture_output=True, check=True).stdout
-        off = [abs(got[i] - (want[i] * 219 // 255 + 16)) for i in range(320 * 60, 320 * 180)]
-        assert sum(off) / len(off) < 12, f"the stream is not the picture: {sum(off) / len(off):.1f} off"
         (self.log_path.parent / "stream.h264").write_bytes(h264)
-        self.step(f"the camera's stream: {frames} frames, {wholes} whole, off by {sum(off) / len(off):.1f} of 219")
+        want = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-vf", "scale=out_range=tv:out_color_matrix=bt601", "-f", "rawvideo",
+                               "-pix_fmt", "yuv420p", "-"], input=jpeg, capture_output=True, check=True).stdout
+        assert len(got) == len(want) == 320 * 240 * 3 // 2, (len(got), len(want))
+        # Brightness above the caption, then the same rows of both colours.
+        off = [abs(got[i] - want[i]) for i in range(320 * 200)]
+        tint = [abs(got[i] - want[i]) for at in (320 * 240, 320 * 240 * 5 // 4) for i in range(at, at + 160 * 100)]
+        assert sum(off) / len(off) < 6 and sum(tint) / len(tint) < 6, f"the stream is not the picture: {sum(off) / len(off):.1f} and {sum(tint) / len(tint):.1f} off"
+        self.step(f"the camera's stream: {frames} frames, {wholes} whole, off by {sum(off) / len(off):.1f} in brightness, {sum(tint) / len(tint):.1f} in colour")
 
     async def shows(self, mode: str) -> bool:
         return (await self.web("state"))["mode"] == mode
@@ -233,6 +238,22 @@ class Run:
     def bypassed(self, zone: int) -> bool:
         bits = bytes.fromhex(self.panel("state")["bypass"])
         return bool(bits[(zone - 1) // 8] >> ((zone - 1) % 8) & 1)
+
+
+def pin_pairing_write(log: str, problems: list[str]) -> tuple[list[str], list[str]]:
+    """The hub names its first slow pass only. It is excused when a pairing record was written in
+    that very pass, within its own bound, and the rest of the pass was inside the 20 ms budget."""
+    lines = [line for line in log.splitlines() if "EMU " not in line]
+    for before, line in zip([""] + lines, lines):
+        slow = full.SLOW_PASS.search(line)
+        if not slow:
+            continue
+        wrote = re.search(r"pairing record written in (\d+) us", before)
+        if wrote and int(wrote.group(1)) <= PAIRING_WRITE_US and int(slow.group(1)) - int(wrote.group(1)) <= 20000:
+            return ([p for p in problems if not p.startswith("a loop pass of the hub went over its 20 ms budget")],
+                    [f"{line.strip()} after '{before.strip()}' [a pairing write on the loop thread, judged by its own bound]"])
+        break
+    return problems, []
 
 
 def main() -> int:
@@ -258,6 +279,12 @@ def main() -> int:
     run = bridge = None
     violations: dict = {}
     try:
+        # A test card in the format real cameras send: 320 by 240, baseline, three components, 4:2:2
+        # as 2x1, 1x1, 1x1 (ffmpeg writes 4:2:2 another way, which the chip's decoder refuses).
+        card = Path(__file__).resolve().parent / "camera_card.jpg"
+        os.environ["MOCK_PANEL_JPEG"] = str(card)
+        full.images._JPEG = card.read_bytes()
+        full.PANEL_SET["image_jpeg_bytes"] = len(full.images._JPEG) + 200
         cmd = [sys.executable, "-B", "-m", "mock_panel", "serve", "--uart-port", "0", "--control-port", "0", "--profile", "firmware",
                "--record", str(out / "panel.jsonl")]
         for k, v in full.PANEL_SET.items():
@@ -301,7 +328,9 @@ def main() -> int:
     log_path.write_text(log)
     found = run_emu.parse(log)
     problems += [p for p in run_emu.judge(found, True, bridge.from_panel) if not p.startswith("the main loop stood still")]
-    problems, pinned = full.pin_store_write(log, problems) if full.SLOW_PASS.search(log) else (problems, [])
+    problems, pinned = pin_pairing_write(log, problems)
+    if not pinned and full.SLOW_PASS.search(log):
+        problems, pinned = full.pin_store_write(log, problems)
     writes = [int(us) for us in re.findall(r"pairing record written in (\d+) us", log)]
     print(f"emu-home: pairing record writes, us: {writes}")
     if not writes or max(writes) > PAIRING_WRITE_US:
