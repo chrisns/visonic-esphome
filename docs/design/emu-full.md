@@ -68,6 +68,10 @@ cover it: the runner reads the panel's record and requires two keep-alives or mo
 by the master's ack (one in the record's last 2 s is not counted). Zone 2 then opens and closes
 every 7 s until 600 s of guest time.
 
+The run does not stop while a request of the mock cloud waits for its answer: stopping there would
+end it as `link_lost` and fail the run for nothing. It waits up to 30 s, and an answer that never
+comes still fails.
+
 The control: the wall pass's saved facts judged again against an impossible heap floor must
 fail. Then `tests/logscan/scan.py` reads both logs for the fixture codes.
 
