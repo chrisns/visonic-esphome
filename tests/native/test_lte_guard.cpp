@@ -168,8 +168,9 @@ size_t answer(uint8_t *m, uint16_t id) {
   for (const uint32_t a : {kCloud, kCloud2}) {
     const uint8_t head[] = {0xC0, 12, 0, 1, 0, 1, 0, 0, 0, 60, 0, 4};
     std::memcpy(m + n, head, sizeof(head));
-    put32(m + n + sizeof(head), a);
-    n += sizeof(head) + 4;
+    n += sizeof(head);
+    put32(m + n, a);
+    n += 4;
   }
   return n;
 }
@@ -222,7 +223,7 @@ VT_TEST(lte_dns_damaged_answers_do_no_harm) {
   for (int i = 0; i < 30000; i++) {
     uint8_t m[512];
     const size_t size = n - random.next_u32() % 20;
-    uint8_t *at = m + sizeof(m) - size;  // ends where the array ends
+    uint8_t *at = &m[512 - size];  // ends where the array ends
     std::memcpy(at, sound, size);
     for (int k = 0; k < 3; k++)
       at[random.next_u32() % size] = static_cast<uint8_t>(random.next_u32());
