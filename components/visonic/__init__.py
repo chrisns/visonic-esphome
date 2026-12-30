@@ -1750,6 +1750,10 @@ async def to_code(config):
         esp32.add_idf_sdkconfig_option("CONFIG_MBEDTLS_DYNAMIC_FREE_CA_CERT", True)
         # Keep the UART interrupt runnable while flash is written (NVS saves, OTA).
         esp32.add_idf_sdkconfig_option("CONFIG_UART_ISR_IN_IRAM", True)
+        # Pictures come with PSRAM. What the network has queued goes there too: a stream, a phone and
+        # a page at once took up to 17 KB of the internal memory that TLS and Wi-Fi need.
+        if any(config.get(key, {}).get("allow_pictures") for key in ("apple_home", "web")):
+            esp32.add_idf_sdkconfig_option("CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP", True)
         # R21: no core dump to flash, whatever else is in the build. The YAML may not turn
         # it on (final validation) and the built sdkconfig is checked (make layout-proof).
         esp32.add_idf_sdkconfig_option(SDK_COREDUMP_FLASH, False)

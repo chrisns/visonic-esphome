@@ -18,7 +18,7 @@ static constexpr uint64_t kFrameMs = 200;      // 5 frames a second, nearly all 
 static constexpr uint64_t kWholeMs = 4000;     // the whole picture again, for whoever lost a part
 static constexpr uint64_t kStartMs = 15000;    // an endpoint nobody used
 static constexpr uint64_t kSilentMs = 30000;   // a phone that says nothing has gone
-static constexpr unsigned kBurst = 6;          // packets in one go: lwIP holds only so many
+static constexpr unsigned kBurst = 2;          // packets in one go: each is 1.4 KB of internal memory until it has left
 static constexpr int kSame = 100;
 
 static void put16(uint8_t *p, uint32_t v) {

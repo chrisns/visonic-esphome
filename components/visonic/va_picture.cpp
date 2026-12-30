@@ -6,6 +6,7 @@
 #include <cstring>
 
 #include "esphome/components/visonic_home/hm_canvas.h"
+#include "esphome/components/visonic_home/hm_http.h"  // g_realloc
 
 #ifdef USE_ESP32
 #include <sdkconfig.h>
@@ -47,7 +48,7 @@ bool draw_jpeg(const uint8_t *jpeg, size_t length, const char *caption, uint8_t 
   constexpr UINT POOL = 3500;  // what the decoder's author gives as enough for every baseline JPEG
   JpegJob job{jpeg, length, vhome::Canvas(i420)};
   auto *decoder = static_cast<JDEC *>(std::calloc(1, sizeof(JDEC)));
-  void *pool = std::malloc(POOL);
+  void *pool = vhome::g_realloc(nullptr, POOL);  // in PSRAM: the heap is short while a picture is served
   bool good = decoder != nullptr && pool != nullptr && jd_prepare(decoder, jpeg_in, pool, POOL, &job) == JDR_OK &&
               job.canvas.begin(decoder->width, decoder->height);
   // A picture that was cut short still shows the part that came.
