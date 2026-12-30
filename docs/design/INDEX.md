@@ -1422,7 +1422,6 @@ No name above was changed. `emu-full.md` has the detail.
 | `tests/emu/run_emu_full.py`, `tests/emu/test_run_emu_full.py` | its runner (options `--clock wall\|jump\|host`, `--steps`, `--emulated-s`, `--smoke`, `--capture-after`, `--rejudge`, `--min-free-heap`) and the judge's planted-log tests | `emu-full.md` |
 | D1, D2, D3, D4 | its findings (local to `emu-full.md`, cited with the file name) | `emu-full.md` section 3 |
 | `CAPTURE_AFTER_S` | 15 s: how long after the disarm the run starts its capture (D4) | `tests/emu/run_emu_full.py` |
-| `PIN_CEILING_US` | 40 ms: the most the pinned store-write pass (D1) may take | `tests/emu/run_emu_full.py` |
 
 ## 26. Names added by the LTE work (29 Dec 2026)
 

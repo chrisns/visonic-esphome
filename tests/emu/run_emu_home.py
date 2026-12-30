@@ -338,8 +338,6 @@ def main() -> int:
     found = run_emu.parse(log)
     problems += [p for p in run_emu.judge(found, True, bridge.from_panel) if not p.startswith("the main loop stood still")]
     problems, pinned = pin_pairing_write(log, problems)
-    if not pinned and full.SLOW_PASS.search(log):
-        problems, pinned = full.pin_store_write(log, problems)
     writes = [int(us) for us in re.findall(r"pairing record written in (\d+) us", log)]
     print(f"emu-home: pairing record writes, us: {writes}")
     if not writes or max(writes) > PAIRING_WRITE_US:

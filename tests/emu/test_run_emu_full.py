@@ -1,4 +1,4 @@
-"""The judge of run_emu_full.py on planted logs: the D1 pin holds only where it should.
+"""The judge of run_emu_full.py on planted logs.
 
     python3 -B -m unittest -q test_run_emu_full      (from tests/emu)
 """
@@ -13,38 +13,14 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_emu_full as full  # noqa: E402
 
-PREFS = "[D][preferences:254]: Writing 1 items: 0 cached, 1 written, 0 failed"
-PROBE = "[I][emu_probe:052]: EMU heap t_ms=240405 report=48 free=1 min_free=1 largest=1"
-SLOW = "[W][visonic:310]: a loop pass spent {us} us in the core: over the 20 ms budget"
-OVER = "a loop pass of the hub went over its 20 ms budget after setup: ['x']"
-
-
-class Pin(unittest.TestCase):
-    def test_a_slow_pass_right_after_a_store_write_is_pinned(self) -> None:
-        left, pinned = full.pin_store_write("\n".join([PREFS, SLOW.format(us=27805)]), [OVER, "other"])
-        self.assertEqual(left, ["other"])
-        self.assertEqual(len(pinned), 1)
-
-    def test_probe_lines_between_do_not_break_the_pin(self) -> None:
-        left, pinned = full.pin_store_write("\n".join([PREFS, PROBE, SLOW.format(us=29532)]), [OVER])
-        self.assertEqual(left, [])
-        self.assertEqual(len(pinned), 1)
-
-    def test_a_slow_pass_with_no_store_write_before_it_fails(self) -> None:
-        left, pinned = full.pin_store_write("\n".join(["[D][visonic.core:093]: cloud request", SLOW.format(us=27805)]), [OVER])
-        self.assertEqual(left, [OVER])
-        self.assertEqual(pinned, [])
-
-    def test_a_slow_pass_over_the_ceiling_fails(self) -> None:
-        left, pinned = full.pin_store_write("\n".join([PREFS, SLOW.format(us=full.PIN_CEILING_US + 1)]), [OVER])
-        self.assertEqual(left, [OVER])
-        self.assertEqual(pinned, [])
-
-    def test_the_pin_fails_when_its_line_is_gone(self) -> None:
-        left, pinned = full.pin_store_write(PREFS, [])
-        self.assertEqual(len(left), 1)
-        self.assertIn("was not seen", left[0])
-        self.assertEqual(pinned, [])
+class SlowPass(unittest.TestCase):
+    def test_a_slow_pass_fails_even_right_after_a_store_write(self) -> None:
+        log = "\n".join(["rst:0x1", "[C] setup() finished", "[D][preferences:376]: Writing 1 items: 0 cached, 1 written, 0 failed",
+                         "[W][visonic:310]: a loop pass spent 27805 us in the core: over the 20 ms budget"])
+        found = {**full.run_emu.parse(log), "reports": 5, "tasks": {"loopTask": 5000, "visonic_https": 5000},
+                 "last": {"t_ms": "600000", "min_free": "200000", "largest": "100000", "loop_max_gap_settled_ms": "10"}}
+        problems = full.judge(found, log, {}, {"hellos": 1, "polls": 5}, full._Done({}), 600000, True, True, 10, steps=())
+        self.assertTrue([p for p in problems if p.startswith("a loop pass of the hub went over its 20 ms budget")])
 
 
 class KeepAlive(unittest.TestCase):

@@ -352,29 +352,7 @@ class Driver:
                 pass
 
 
-# The one known finding this run pins (docs/design/emu-full.md, D1): a store write on the loop
-# thread takes one hub pass over its 20 ms budget (27.8 to 29.5 ms seen, on both clocks: it is
-# busy time, counted in instructions). The hub logs only its first slow pass. The pin holds only
-# for that line, right after ESPHome's "preferences: Writing" line (the probe's lines aside), and
-# up to PIN_CEILING_US. Any other slow pass fails the run, and so does the pin when the line is
-# not there: then the finding is gone or moved, and the pin must come out.
-PIN_CEILING_US = 40000
 SLOW_PASS = re.compile(r"a loop pass spent (\d+) us in the core: over the 20 ms budget")
-
-
-def pin_store_write(log: str, problems: list[str]) -> tuple[list[str], list[str]]:
-    """Returns (problems left, what was pinned)."""
-    lines = [l for l in log.splitlines() if "EMU " not in l]
-    for i, line in enumerate(lines):
-        m = SLOW_PASS.search(line)
-        if not m:
-            continue
-        before = lines[i - 1] if i > 0 else ""
-        if "[preferences:" in before and "Writing" in before and int(m.group(1)) <= PIN_CEILING_US:
-            left = [p for p in problems if not p.startswith("a loop pass of the hub went over its 20 ms budget")]
-            return left, [f"{line.strip()} after '{before.strip()}' [pinned: D1 of docs/design/emu-full.md, a store write on the loop thread]"]
-        return problems, []
-    return problems + ["the pinned slow pass (D1 of docs/design/emu-full.md) was not seen: it is gone or it moved. Take the pin out or pin it again"], []
 
 
 def judge(found: dict, log: str, panel: dict, cloud: dict, driver: Driver, emulated_ms: int, qemu_alive: bool,
@@ -446,11 +424,6 @@ def judge(found: dict, log: str, panel: dict, cloud: dict, driver: Driver, emula
     if bad:
         problems.append(f"the TCP adapter ended a link for a reason other than the far end's close: {bad[:3]}")
     return problems
-
-
-def judge_pinned(*args, **kwargs) -> tuple[list[str], list[str]]:  # noqa: ANN002, ANN003
-    problems = judge(*args, **kwargs)
-    return pin_store_write(args[1], problems)
 
 
 def main(argv: list[str]) -> int:
@@ -624,10 +597,10 @@ class _Done:
 
 def report(out: Path, facts: dict, log: str, min_free_heap: int, write: bool = True) -> int:
     found = run_emu.parse(log)
-    problems, pinned = judge_pinned(found, log, facts["panel"], facts["cloud"], _Done(facts["steps"]), facts["emulated_ms"],
+    problems = judge(found, log, facts["panel"], facts["cloud"], _Done(facts["steps"]), facts["emulated_ms"],
                      facts["qemu_alive"], facts["api_open"], facts["uart1_from_panel"], min_free_heap,
                      tuple(facts.get("steps_wanted", STEPS)), facts["clock"])
-    result = {"passed": not problems, "problems": problems, "pinned": pinned, **found, **{k: facts[k] for k in ("steps", "clock", "wall_s", "emulated_ms")},
+    result = {"passed": not problems, "problems": problems, **found, **{k: facts[k] for k in ("steps", "clock", "wall_s", "emulated_ms")},
               "cloud": facts["cloud"], "panel_state": facts["panel"].get("state", {})}
     if write:
         (out / "result.json").write_text(json.dumps(result, indent=1, default=str) + "\n")
@@ -637,8 +610,6 @@ def report(out: Path, facts: dict, log: str, min_free_heap: int, write: bool = T
               f"{last['min_free']}, largest block {last['largest']}; loop gap settled {last['loop_max_gap_settled_ms']} ms; "
               f"steps {[k for k, v in facts['steps'].items() if v.get('pass') and not k.endswith('_sent')]}; cloud hellos "
               f"{facts['cloud'].get('hellos')} polls {facts['cloud'].get('polls')}")
-    for line in pinned:
-        print(f"emu-full: pinned: {line}")
     for line in problems:
         print(f"emu-full: FAIL: {line}", file=sys.stderr)
     print(f"emu-full: {'pass' if not problems else 'FAIL'} (log and facts in {out})")
