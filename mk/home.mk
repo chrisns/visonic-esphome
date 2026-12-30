@@ -20,7 +20,7 @@ home-san:
 	@$(HOME_PY) -c "import aiohomekit" || { echo "home-san: HOME_PY=$(HOME_PY) has no aiohomekit (tests/home/requirements.txt)" >&2; exit 1; }
 	@cd $(HOMET) && pids=; for t in crypto:crypto.so hap:fake_home web:fake_home camera:fake_home; do \
 	  $(HOME_PY) -B test_$${t%%:*}.py build/$${t#*:} > build/$${t%%:*}.txt 2>&1 & pids="$$pids $$!:$${t%%:*}"; done; \
-	bad=0; for p in $$pids; do wait $${p%%:*} && tail -1 build/$${p#*:}.txt || { bad=1; tail -40 build/$${p#*:}.txt >&2; }; done; exit $$bad
+	bad=0; for p in $$pids; do wait $${p%%:*} && { grep 'decoder:' build/$${p#*:}.txt; tail -1 build/$${p#*:}.txt; } || { bad=1; tail -40 build/$${p#*:}.txt >&2; }; done; exit $$bad
 
 home-host:
 	$(HOMET)/build.sh host

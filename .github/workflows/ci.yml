@@ -243,7 +243,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/hap"
           "$RUNNER_TEMP/hap/bin/pip" install -q -r tests/home/requirements.txt "$api"
       - name: make home-san home-component
-        run: make home-san home-component HOME_PY="$RUNNER_TEMP/hap/bin/python"
+        run: make -k home-san home-component HOME_PY="$RUNNER_TEMP/hap/bin/python"
         env:
           ESPHOME_ESP_IDF_PREFIX: /Users/runner/.cache/esphome-idf
           VCORE_ALLOW_FETCH: "1"

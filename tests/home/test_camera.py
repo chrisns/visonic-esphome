@@ -43,6 +43,30 @@ def decode(h264, *how):
     return [r.stdout[i:i + size] for i in range(0, len(r.stdout), size)]
 
 
+def off_by(frames, want):
+    """The largest difference of any sample, and how many frames are the picture to the bit."""
+    return max(max(abs(a - b) for a, b in zip(f, want)) for f in frames), sum(f == want for f in frames)
+
+
+def virtual_mac():
+    r = subprocess.run(["sysctl", "-n", "kern.hv_vmm_present"], capture_output=True, text=True, check=False)
+    return r.stdout.strip() == "1"
+
+
+def exact_here(how, want):
+    """The control: the same picture from another encoder (x264, baseline). Decoding H.264 is exact by its
+    standard, so a decoder that changes this stream too is not a judge of ours. Only a virtual Mac may be so."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", "320x240", "-r", "4", "-i", "-",
+                        "-c:v", "libx264", "-profile:v", "baseline", "-qp", "10", "-f", "h264", "-"],
+                       input=want * 8, capture_output=True, timeout=60, check=True)
+    plain, there = decode(r.stdout), decode(r.stdout, *how)
+    same = plain == there
+    worst = max(off_by([b], a)[0] for a, b in zip(plain, there))
+    print(f"  the control through the same decoder: {len(there)} of {len(plain)} frames, off by at most {worst}")
+    assert len(there) == len(plain) and (same or virtual_mac()), "a real Mac's decoder changed the control"
+    return same
+
+
 async def main(binary):
     home = await Home(binary, os.path.join(tempfile.mkdtemp(), "identity")).start()
     ctl = controller()
@@ -90,8 +114,13 @@ async def main(binary):
         decoders.append(("Apple's", ("-hwaccel", "videotoolbox")))
     for name, how in decoders:
         got = decode(h264, *how)
-        assert len(got) >= frames - 1 and all(f == want for f in got), f"{name}: {sum(f == want for f in got)} of {len(got)} are the picture"
-        print(f"  {name} decoder: {len(got)} frames, every one the picture to the bit")
+        worst, exact = off_by(got, want)
+        print(f"  {name} decoder: {len(got)} frames, {exact} of them the picture to the bit, off by at most {worst}", flush=True)
+        assert len(got) >= frames - 1, f"{name}: {len(got)} of {frames} frames"
+        if how and not exact_here(how, want):
+            print(f"  {name} decoder: not judged, it changes the control too (a virtual Mac)")
+            continue
+        assert exact == len(got), f"{name}: {exact} of {len(got)} are the picture"
 
     # Home asks for a stream in one request and reads the answer in the next. The answer has the
     # phone's keys, so another phone's read gets nothing, and being told "in use" does not lose it.
