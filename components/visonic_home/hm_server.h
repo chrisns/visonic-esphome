@@ -11,18 +11,10 @@
 #include "hm_accessory.h"
 #include "hm_home.h"
 #include "hm_http.h"
+#include "hm_net.h"
 #include "hm_pairing.h"
 
 namespace vhome {
-
-class Wire {
- public:
-  // All of it, or false: the connection is then closed.
-  virtual bool send(const uint8_t *data, size_t length) = 0;
-
- protected:
-  ~Wire() = default;
-};
 
 // The camera part (hm_camera.h). `zone` is 1 to 64.
 class CameraService {
@@ -37,7 +29,7 @@ class CameraService {
   ~CameraService() = default;
 };
 
-inline constexpr size_t kConnections = 8;  // the least HomeKit asks for
+inline constexpr size_t kConnections = kMaxClients;  // 8, the least HomeKit asks for
 inline constexpr size_t kFrameBytes = 1024;
 inline constexpr size_t kUnprovenBytes = 2048;
 
@@ -47,8 +39,6 @@ class Connection {
  public:
   Connection() : in_(32768) {}
   bool open() const { return wire_ != nullptr; }
-  bool secure() const { return session_.secure; }
-  uint64_t last_heard() const { return heard_; }
 
  private:
   friend class HapServer;
@@ -63,22 +53,19 @@ class Connection {
   uint64_t prepared_pid_ = 0, prepared_until_ = 0;
 };
 
-class HapServer {
+class HapServer final : public ByteServer {
  public:
   HapServer(PairingManager &pairing, HomeHost &host, const AccessoryInfo &info) : pairing_(pairing), host_(host), info_(info) {}
   void set_camera(CameraService *camera) { camera_ = camera; }
 
-  // A new client. Null: every place is taken.
-  Connection *accept(Wire &wire, uint64_t now);
-  // Bytes from it. False: close it (then call closed()).
-  bool receive(Connection &c, const uint8_t *data, size_t length, uint64_t now);
-  void closed(Connection &c);
-  // Take a new snapshot and tell every controller what changed. Call it a few times a second.
-  // False in `alive[i]`: close connection i.
-  void poll(uint64_t now);
-  Connection &connection(size_t i) { return connections_[i]; }
-  // True when the loop must close it: its pairing was removed, or a send failed.
-  bool doomed(const Connection &c) const { return doomed_[&c - connections_]; }
+  size_t max_clients() const override { return kConnections; }
+  void opened(size_t place, Wire &wire, uint64_t now) override;
+  bool received(size_t place, const uint8_t *data, size_t length, uint64_t now) override;
+  void closed(size_t place) override;
+  // Its pairing was removed, a send failed, or it has proved nothing for too long.
+  bool finished(size_t place, uint64_t now) const override;
+  // Takes a new snapshot a few times a second and tells every controller what changed.
+  void poll(uint64_t now) override;
   // The accessory's Identify was pressed.
   bool take_identify() {
     const bool was = identify_;
@@ -109,6 +96,7 @@ class HapServer {
   HomeState state_;
   Connection connections_[kConnections];
   bool doomed_[kConnections] = {};
+  uint64_t polled_ = 0;
   bool identify_ = false;
   char text_[1536];  // one JSON string, one camera value, or one pairing answer
 };

@@ -64,24 +64,30 @@ class HapServer::Out final : public TextSink {
   bool ok_ = true;
 };
 
-Connection *HapServer::accept(Wire &wire, uint64_t now) {
-  for (size_t i = 0; i < kConnections; i++) {
-    Connection &c = connections_[i];
-    if (c.wire_ != nullptr)
-      continue;
-    c.wire_ = &wire;
-    c.session_ = Session{};
-    c.frame_len_ = 0;
-    std::memset(c.wants_, 0, sizeof(c.wants_));
-    c.heard_ = now;
-    c.prepared_until_ = 0;
-    doomed_[i] = false;
-    return &c;
-  }
-  return nullptr;
+// How often Home is told what changed.
+static constexpr uint32_t kPollMs = 250;
+// A connection that has proved nothing gets this long. One that has may be quiet for hours:
+// Home keeps them open, and TCP keep-alive finds the dead ones.
+static constexpr uint64_t kUnprovenMs = 150000;
+
+void HapServer::opened(size_t place, Wire &wire, uint64_t now) {
+  Connection &c = connections_[place];
+  c.wire_ = &wire;
+  c.session_ = Session{};
+  c.frame_len_ = 0;
+  std::memset(c.wants_, 0, sizeof(c.wants_));
+  c.heard_ = now;
+  c.prepared_until_ = 0;
+  doomed_[place] = false;
 }
 
-void HapServer::closed(Connection &c) {
+bool HapServer::finished(size_t place, uint64_t now) const {
+  const Connection &c = connections_[place];
+  return doomed_[place] || (!c.session_.secure && now - c.heard_ > kUnprovenMs);
+}
+
+void HapServer::closed(size_t place) {
+  Connection &c = connections_[place];
   if (c.wire_ == nullptr)
     return;
   pairing_.closed(&c);
@@ -142,7 +148,8 @@ bool HapServer::decrypt_(Connection &c, const uint8_t *data, size_t length) {
   return true;
 }
 
-bool HapServer::receive(Connection &c, const uint8_t *data, size_t length, uint64_t now) {
+bool HapServer::received(size_t place, const uint8_t *data, size_t length, uint64_t now) {
+  Connection &c = connections_[place];
   c.heard_ = now;
   // A client that has proved nothing gets room for a pairing message and no more.
   if (c.session_.secure ? !this->decrypt_(c, data, length)
@@ -166,7 +173,7 @@ bool HapServer::receive(Connection &c, const uint8_t *data, size_t length, uint6
       if (c.in_.size() != 0)
         return false;
     }
-    if (this->doomed(c))
+    if (doomed_[place])
       return false;
   }
   c.in_.release();
@@ -551,7 +558,9 @@ bool HapServer::picture_(Connection &c, const Request &request) {
 }
 
 void HapServer::poll(uint64_t now) {
-  (void) now;
+  if (now - polled_ < kPollMs)
+    return;
+  polled_ = now;
   host_.snapshot(&state_);
   pairing_.set_shape(accessories_shape(state_));
   for (size_t i = 0; i < kConnections; i++) {

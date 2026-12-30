@@ -1,7 +1,7 @@
 // A home with no panel behind it, for the tests of the HomeKit server: the whole of
 // components/visonic_home on a loopback port, and a line based control on stdin.
 //
-//   fake_home <identity file> <setup code>     prints "port N"
+//   fake_home <identity file> <setup code> <web password>     prints "port N" and "web N"
 //   zone N open|closed|battery|tamper|known|gone    mode disarmed|stay|away|triggered
 //   link 0|1    refuse 0|1    picture N <hex>|none   restart (forget nothing, close all)
 #include <cstdio>
@@ -16,6 +16,8 @@
 #include <unistd.h>
 
 #include "hm_net.h"
+#include "hm_server.h"
+#include "hm_web.h"
 
 using namespace vhome;
 
@@ -55,7 +57,7 @@ struct SystemRandom final : Random {
   }
 };
 
-struct FakeHome final : HomeHost {
+struct FakeHome final : HomeHost, WebHost {
   HomeState state;
   HomePending pending;
   bool refuse = false;
@@ -81,6 +83,35 @@ struct FakeHome final : HomeHost {
     return !p.empty();
   }
   void picture_done(uint8_t) override {}
+
+  // The page's side: "state" answers at once, "slow" never, all else echoes what was asked.
+  std::string asked;
+  bool start(const char *action, const char *body, size_t length) override {
+    if (!asked.empty())
+      return false;
+    asked = std::string(action) + " " + std::string(body, length);
+    std::printf("web %s\n", asked.c_str());
+    std::fflush(stdout);
+    return true;
+  }
+  int take(Buffer *answer) override {
+    if (asked.empty() || asked.compare(0, 4, "slow") == 0)
+      return 0;
+    std::string text = "{\"ok\":true}";
+    if (asked.compare(0, 5, "state") == 0) {
+      text = "{\"mode\":\"disarmed\",\"target\":\"disarmed\",\"link\":true,\"version\":\"1\",\"home\":{\"paired\":0},\"allow\":{\"arm\":true,"
+             "\"disarm\":true,\"bypass\":true,\"mute\":true,\"capture\":true,\"config\":true,\"config_write\":true,\"enrol\":true},\"zones\":["
+             "{\"zone\":1,\"name\":\"Front door\",\"kind\":\"contact\",\"known\":true,\"on\":true},"
+             "{\"zone\":6,\"name\":\"Hall camera\",\"kind\":\"motion\",\"known\":true,\"on\":false,\"camera\":true,\"picture\":true}]}";
+    } else if (asked.compare(0, 12, "get_settings") == 0) {
+      text = "{\"settings\":[{\"key\":\"EE_BELL_TIME\",\"name\":\"Bell time\",\"known\":true,\"value\":4,\"label\":\"4 minutes\",\"writable\":true,"
+             "\"menu\":\"Outputs\",\"options\":[[3,\"3 minutes\"],[4,\"4 minutes\"]]}],\"next\":-1}";
+    }
+    answer->write(text.data(), text.size());
+    asked.clear();
+    return 200;
+  }
+  void cancel() override { asked.clear(); }
 };
 
 void order(FakeHome &home, const std::string &line) {
@@ -120,7 +151,7 @@ void order(FakeHome &home, const std::string &line) {
 }  // namespace
 
 int main(int argc, char **argv) {
-  if (argc != 3 || !setup_code_ok(argv[2]))
+  if (argc != 4 || !setup_code_ok(argv[2]))
     return 2;
   FileStore store;
   store.path = argv[1];
@@ -141,19 +172,18 @@ int main(int argc, char **argv) {
     std::snprintf(z.name, sizeof(z.name), "Zone \"%u\"", static_cast<unsigned>(i + 1));
   }
   static HapServer *server = new HapServer(pairing, home, AccessoryInfo{"Test bridge", "Test", "0001", "1.2.3"});
-  HapNet net(*server);
-  uint16_t port = 0;
-  for (uint16_t p = 21000 + static_cast<uint16_t>(getpid() % 20000), end = static_cast<uint16_t>(p + 50); p != end; p++) {
-    if (net.start(htonl(INADDR_LOOPBACK), p)) {
-      port = p;
-      break;
-    }
-  }
-  std::printf("port %u\nid %s\n", port, pairing.device_text());
+  static WebServer *web = new WebServer(home, random);
+  web->begin(argv[3], pairing.device_text());
+  NetLoop net;
+  // Two ports from the process number, so that tests can run side by side.
+  const auto port = static_cast<uint16_t>(21000 + getpid() % 10000 * 2);
+  if (!net.add(*server, port) || !net.add(*web, static_cast<uint16_t>(port + 1)) || !net.start(htonl(INADDR_LOOPBACK)))
+    return 3;
+  std::printf("port %u\nweb %u\nid %s\n", port, port + 1, pairing.device_text());
   std::fflush(stdout);
   std::string pending;
-  while (port != 0) {
-    net.run_once(now_ms(), 20);
+  while (true) {
+    net.run_once(now_ms, 20);
     pollfd in{0, POLLIN, 0};
     if (::poll(&in, 1, 0) > 0) {
       char data[4096];
@@ -170,5 +200,6 @@ int main(int argc, char **argv) {
   }
   net.stop();
   delete server;
+  delete web;
   return 0;
 }

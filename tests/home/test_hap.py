@@ -14,17 +14,19 @@ from aiohomekit.exceptions import AuthenticationError, UnavailableError, Unpaire
 from hap_client import Values, controller, pair
 
 CODE = "031-45-154"
+PASSWORD = "correct horse battery"
 ALARM_NOW, ALARM_WANT = (2, 11), (2, 12)
 
 
 class Home:
     def __init__(self, binary, identity):
-        self.args = (binary, identity, CODE)
+        self.args = (binary, identity, CODE, PASSWORD)
         self.lines = []
 
     async def start(self):
         self.p = await asyncio.create_subprocess_exec(*self.args, stdin=-1, stdout=-1)
         self.port = int((await self.p.stdout.readline()).split()[1])
+        self.web = int((await self.p.stdout.readline()).split()[1])
         self.id = (await self.p.stdout.readline()).split()[1].decode()
         assert self.port
         self.reader = asyncio.create_task(self.read())
@@ -194,4 +196,5 @@ async def main(binary):
     print("hap: ok")
 
 
-asyncio.run(asyncio.wait_for(main(sys.argv[1]), 120))
+if __name__ == "__main__":
+    asyncio.run(asyncio.wait_for(main(sys.argv[1]), 120))

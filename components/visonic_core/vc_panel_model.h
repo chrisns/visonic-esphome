@@ -254,7 +254,8 @@ struct PanelEvent {
 // ---------------------------------------------------------------------------- commands
 
 // Where a command came from (S7, G-N01). Set by the entry point, never read from a frame.
-enum class Origin : uint8_t { kHaEntity = 0, kHaAction, kCloud };
+// kHome: Apple Home, straight to the board. kWeb: the board's own page.
+enum class Origin : uint8_t { kHaEntity = 0, kHaAction, kCloud, kHome, kWeb };
 
 enum class Command : uint8_t {
   kArmHome = 0,

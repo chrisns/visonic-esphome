@@ -248,6 +248,10 @@ const char *origin_text(Origin origin) {
       return "ha_action";
     case Origin::kCloud:
       return "cloud";
+    case Origin::kHome:
+      return "apple_home";
+    case Origin::kWeb:
+      return "web";
   }
   return "ha_action";
 }
