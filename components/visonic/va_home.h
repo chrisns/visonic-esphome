@@ -136,6 +136,7 @@ class HomeLink final : public vhome::HomeHost, public vhome::WebHost, public vho
   bool in_loop_{false};  // loop() holds lock_ and is carrying out what was posted
   vcore::ms_t restart_at_{0};
   vcore::ms_t settled_at_{0};
+  bool kinds_unwritten_{false};
   vcore::ms_t save_since_{0};  // 0: no save waits
 
   // ---- shared, under lock_

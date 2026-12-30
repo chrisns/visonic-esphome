@@ -32,7 +32,7 @@ static void put32(uint8_t *p, uint32_t v) {
 
 void Camera::set_address(uint32_t address) {
   if (address != address_)
-    this->stop_();
+    this->end_();
   address_ = address;
 }
 
@@ -51,6 +51,12 @@ void Camera::stop_() {
   packet_len_ = 0;
   chosen_len_ = 0;
   wipe(video_key_, sizeof(video_key_));
+}
+
+void Camera::end_() {
+  this->stop_();
+  wipe(answer_, sizeof(answer_));
+  answer_len_ = 0;
 }
 
 bool Camera::read(uint8_t zone, Field field, const void *owner, char *out, size_t cap) {
@@ -160,7 +166,7 @@ bool Camera::setup_(uint8_t zone, const void *owner, const uint8_t *data, size_t
   const int text_len = where.get(2, reinterpret_cast<uint8_t *>(text), sizeof(text) - 1);
   in_addr peer{};
   if (address_ == 0 || where.u8(1) != 0 || text_len < 7 || inet_pton(AF_INET, text, &peer) != 1 || !where.uint(3, &port) ||
-      port == 0 || port > 65535)
+      port == 0 || port > 65535 || (ntohl(peer.s_addr) >> 28) >= 14 || peer.s_addr == 0)  // one phone, never a group
     return fail();
   const int video_len = ask.get(4, video, sizeof(video)), audio_len = ask.get(5, audio, sizeof(audio));
   const TlvReader keys(video, video_len < 0 ? 0 : static_cast<size_t>(video_len));
@@ -218,7 +224,7 @@ bool Camera::select_(uint8_t zone, const void *owner, const uint8_t *data, size_
   const bool ours = state_ != State::kFree && zone == zone_ && owner == owner_ && std::memcmp(id, session_, sizeof(id)) == 0;
   if (command == 0) {
     if (ours)
-      this->stop_();
+      this->end_();
     return true;  // over already is over
   }
   if (!ours)
@@ -307,7 +313,7 @@ void Camera::poll(uint64_t now) {
       heard_ = now;
   }
   if (state_ == State::kReady ? now - since_ > kStartMs : now - heard_ > kSilentMs) {
-    this->stop_();
+    this->end_();
     return;
   }
   if (state_ != State::kPlaying)

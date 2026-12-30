@@ -29,7 +29,7 @@ class PictureSource {
 class Camera final : public CameraService {
  public:
   Camera(PictureSource &source, Random &random) : source_(source), random_(random) {}
-  ~Camera() { this->stop_(); }
+  ~Camera() { this->end_(); }
 
   // The address of the servers, network order. 0: none now.
   void set_address(uint32_t address);
@@ -42,7 +42,7 @@ class Camera final : public CameraService {
   int streaming(uint8_t zone) override { return state_ != State::kFree && zone == zone_ ? 1 : 0; }
   void closed(const void *owner) override {
     if (owner == owner_)
-      this->stop_();
+      this->end_();
   }
 
  private:
@@ -51,6 +51,7 @@ class Camera final : public CameraService {
   bool setup_(uint8_t zone, const void *owner, const uint8_t *data, size_t length);
   bool select_(uint8_t zone, const void *owner, const uint8_t *data, size_t length);
   void stop_();
+  void end_();  // and forgets the answer, which repeats the phone's keys
   void report_(uint64_t now);
   bool next_nal_();
   bool send_(const uint8_t *data, size_t length);

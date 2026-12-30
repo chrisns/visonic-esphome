@@ -51,8 +51,9 @@ BUILD = run_emu.REPO / "tests/esphome/.esphome/build/vcore-emu-home/build"
 CODE, PASSWORD = SETUP_CODE, PAGE_LOGIN
 HOME_IN_GUEST, WEB_IN_GUEST = 51827, 80
 NOW, WANT = (2, 11), (2, 12)
-# The first pairing record is 1.2 KB, and flash is written on the loop thread. The hub writes it
-# only while the panel's line is quiet (va_home.cpp), so one such pass may be longer than D1's.
+# The pairing record is 1.2 KB, and flash is written on the loop thread, only while the panel's
+# line is quiet (va_home.cpp). The hub logs its first slow pass only, so each write is judged by
+# its own line.
 PAIRING_WRITE_US = 100000
 CAMERA = full.CAMERA_ZONE
 
@@ -62,6 +63,7 @@ class Run:
         self.control_port, self.home, self.log_path = control_port, home, log
         self.w = Web(web, timeout=30)
         self.done: list[str] = []
+        self.qemu: subprocess.Popen | None = None
         self.begun = time.monotonic()
 
     def panel(self, command: str) -> dict:
@@ -83,6 +85,8 @@ class Run:
         end = time.monotonic() + seconds
         got = None
         while time.monotonic() < end:
+            if self.qemu is not None and self.qemu.poll() is not None:
+                raise AssertionError(f"QEMU exited while waiting: {what}")
             try:
                 got = check()
                 if asyncio.iscoroutine(got):
@@ -274,6 +278,7 @@ def main() -> int:
         qemu = subprocess.Popen(qcmd, stdin=subprocess.DEVNULL, stdout=open(out / "qemu.out", "wb"), stderr=subprocess.STDOUT, start_new_session=True)
         procs.append(qemu)
         run = Run(int(ready["control_port"]), home, web, log_path)
+        run.qemu = qemu
         try:
             asyncio.run(asyncio.wait_for(run.drive(), args.seconds))
         except Exception as err:  # noqa: BLE001
@@ -296,7 +301,11 @@ def main() -> int:
     log_path.write_text(log)
     found = run_emu.parse(log)
     problems += [p for p in run_emu.judge(found, True, bridge.from_panel) if not p.startswith("the main loop stood still")]
-    problems, pinned = full.pin_store_write(log, problems, PAIRING_WRITE_US) if full.SLOW_PASS.search(log) else (problems, [])
+    problems, pinned = full.pin_store_write(log, problems) if full.SLOW_PASS.search(log) else (problems, [])
+    writes = [int(us) for us in re.findall(r"pairing record written in (\d+) us", log)]
+    print(f"emu-home: pairing record writes, us: {writes}")
+    if not writes or max(writes) > PAIRING_WRITE_US:
+        problems.append(f"the pairing record's writes took {writes} us, over {PAIRING_WRITE_US}, or there was none")
     problems += [f"the log shows {s}" for s in full.RESET_SIGNS if s in log]
     problems += [f"a secret is in the log: {name}" for name, s in (("the setup code", CODE), ("the password", PASSWORD)) if s in log]
     if int(violations.get("count", 0) or 0):

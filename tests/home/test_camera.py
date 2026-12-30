@@ -81,6 +81,8 @@ async def main(binary):
     bad = Stream(put)
     bad.address = "not.an.address"
     assert await bad.setup() == 2 and await status() == 0
+    bad.address = "239.1.2.3"
+    assert await bad.setup() == 2 and await status() == 0
     # The phone goes: so does its stream.
     last = Stream(put)
     assert await last.setup() == 0

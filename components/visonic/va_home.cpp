@@ -136,10 +136,13 @@ void HomeLink::setup(HaSurface *ha) {
 }
 
 bool HomeLink::write_identity_() {
+  const uint32_t started = micros();
   bool good = true;
   for (size_t i = 0; i < kIdentityParts; i++)
     good = good && identity_pref_[i].save(reinterpret_cast<const uint8_t *>(identity_) + i * kIdentityPart, part_size(i));
-  return good && global_preferences->sync();
+  good = good && global_preferences->sync();
+  ESP_LOGD(TAG, "pairing record written in %u us", static_cast<unsigned>(micros() - started));
+  return good;
 }
 
 void HomeLink::triggered(uint8_t zone, vcore::ms_t now) {
@@ -166,7 +169,8 @@ void HomeLink::read_kinds_(vcore::ms_t) {
   if (std::memcmp(&now, &kinds_, sizeof(now)) == 0)
     return;
   kinds_ = now;
-  (void) kinds_pref_.save(&kinds_);  // reaches flash with ESPHome's next write
+  (void) kinds_pref_.save(&kinds_);  // reaches flash with ESPHome's next write, or before the next pairing record
+  kinds_unwritten_ = true;
 }
 
 void HomeLink::build_(vcore::ms_t now) {
@@ -413,6 +417,12 @@ void HomeLink::loop(vcore::ms_t now) {
         // A panel that never stops talking gets it after 3 s all the same.
         const bool quiet = !view.have_frame || now - view.last_frame_ms >= 300 || now - save_since_ >= 3000;
         done = !view.exclusive_held && !view.capture_active && quiet;
+        if (done && kinds_unwritten_) {
+          // Two records are two passes: this one now, the other when the line is quiet again.
+          kinds_unwritten_ = false;
+          (void) global_preferences->sync();
+          done = false;
+        }
         if (done) {
           saved_ = this->write_identity_();
           save_since_ = 0;
