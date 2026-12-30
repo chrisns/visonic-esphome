@@ -6,7 +6,7 @@
 #                        replayed requests, the page's sign-in, the camera stream decoded by FFmpeg.
 #                        And the cryptography against other implementations. About a minute
 #   make home-component  the real component as a host program with the fake panel
-#   make emu-home        the real image on the emulated ESP32 with the strict mock panel, 15 minutes
+#   make emu-home        the real image on the emulated ESP32 with the strict mock panel, up to 20 minutes
 #
 # HOME_PY names a Python with tests/home/requirements.txt. FFmpeg has to be installed.
 
@@ -32,7 +32,7 @@ emu-home-build:
 	$(ET)/esphome.sh compile vcore-emu-home.yaml
 
 emu-home: emu-home-build
-	$(HOME_PY) -B tests/emu/run_emu_home.py --seconds 1000
+	$(HOME_PY) -B tests/emu/run_emu_home.py --seconds 1300
 	$(PYRUN) tests/logscan/scan.py tests/emu/build-home/uart0.log
 
 check: home-san home-component emu-home

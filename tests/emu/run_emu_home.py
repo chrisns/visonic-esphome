@@ -97,10 +97,24 @@ class Run:
     async def job(self, job_id: int) -> dict:
         async def ended() -> dict | None:
             got = await self.web("job_status", job_id=job_id)
-            return got if got["state"] in ("done", "failed", "cancelled") else None
-        got = await self.until(f"job {job_id} ends", ended, 420)
-        assert got["state"] == "done", got
-        return got
+            return got if got["state"] in ("done", "error") else None
+        return await self.until(f"job {job_id} ends", ended, 180)
+
+    async def session(self, action: str, **args) -> dict:  # noqa: ANN003
+        """A job that signs in to the panel. With the login budget spent it is refused at once,
+        and only for that reason is it asked for again."""
+        end, refused = time.monotonic() + 600, 0
+        while True:
+            got = await self.job((await self.web(action, **args))["job_id"])
+            if got["state"] == "done":
+                if refused:
+                    print(f"emu-home: {action}: refused {refused} times for the login budget, then done")
+                return got
+            assert "budget" in json.dumps(got["error"]).lower() and time.monotonic() < end, got
+            if not refused:
+                print(f"emu-home: {action}: {got['error']}", flush=True)
+            refused += 1
+            await asyncio.sleep(15)
 
     async def drive(self) -> None:
         # The page is there before the panel has been read: it is where somebody looks first.
@@ -172,15 +186,15 @@ class Run:
         assert await p.image(100 + CAMERA, 640, 480) == data
         self.step(f"the camera's picture, {len(data)} bytes, on both")
         await self.watch(p, data)
-        # Last, because it waits: a session needs three logins in the budget, which is empty at a
+        # Last, because it may be refused at first: a session needs three logins in the budget, which is empty at a
         # blank start, gains one every two minutes, and has paid for the start by now.
         # As the page's Read button does it: the panel is asked first, then the values are shown.
-        await self.job((await self.web("refresh_start", scope="panel"))["job_id"])
+        await self.session("refresh_start", scope="panel")
         got = await self.web("get_settings", kind="panel", number=0, cursor=0, detail=1)
         pick = next((s for s in got["settings"] if s["writable"] and s["known"] and len(s.get("options") or []) > 1), None)
         assert pick, got
         new = next(o[0] for o in pick["options"] if o[0] != pick["value"])
-        job = await self.job((await self.web("set_setting", key=pick["key"], value=str(new)))["job_id"])
+        job = await self.session("set_setting", key=pick["key"], value=str(new))
         assert job["result"]["verified"] and job["result"]["new"] == new, job
         self.step(f"a setting read and written from the page ({pick['key']})")
 

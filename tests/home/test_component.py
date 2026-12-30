@@ -143,12 +143,15 @@ async def run(n, api):
     job = await web("set_setting", key=change["key"], value=str(change["value"]))
     assert job.get("job_id"), job
 
-    async def finished():
-        got = await web("job_status", job_id=job["job_id"])
-        return got if got.get("state") not in ("queued", "running", "waiting") else None
-    print("  its job:", await until("the job ends", finished, 30))
-    refresh = await web("refresh_start", scope="panel")
-    assert refresh.get("job_id"), refresh
+    for action, args in ((None, {}), ("refresh_start", {"scope": "panel"})):
+        started = await web(action, **args) if action else job
+
+        async def finished(job_id=started["job_id"]):
+            got = await web("job_status", job_id=job_id)
+            return got if got["state"] in ("done", "error") else None
+        ended = await until("the job ends", finished, 30)
+        print("  its job:", ended)
+        assert ended["state"] == "done", ended
 
     # A picture: none, then the camera's newest, the same on both.
     assert (await asyncio.to_thread(w.picture, 6))[0] == 404

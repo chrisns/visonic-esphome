@@ -70,7 +70,7 @@ The still tile gets the panel's own JPEG.
 |---|---|---|
 | `make home-san` | pairing, tampered and replayed requests, sign-in, and the stream decoded by FFmpeg and by Apple's decoder to the exact picture. Under ASan and UBSan. The cryptography against other implementations | 1 min |
 | `make home-component` | the real component with the fake panel: commands, refusals, zones, settings, pictures, a lost link, a restart | 2 min |
-| `make emu-home` | the real ESP32 image, emulated, against the strict mock panel | 15 min |
+| `make emu-home` | the real ESP32 image, emulated, against the strict mock panel | up to 20 min |
 | `make validate` | build rule R26 | |
 | `make ha6-mutants` | gate G-N26 taken out: a test must fail | |
 
