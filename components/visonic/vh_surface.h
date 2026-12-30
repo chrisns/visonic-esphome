@@ -201,6 +201,16 @@ class Surface final : public vcore::CommandListener, public JobListener {
                        const char *location, const char *chime, const char *partitions, vcore::ms_t now);
   void act_remove_start(uint32_t call, bool want_data, const char *kind, int32_t number, vcore::ms_t now);
   void act_job_status(uint32_t call, int32_t job_id);
+  // A command of Apple Home or of the board's own page, with its own origin (S7). The answer
+  // comes like that of any action; a refusal comes before this returns.
+  void act_command(uint32_t call, const vcore::CommandRequest &request, vcore::ms_t now) {
+    now_ = now;
+    command_(request, call, false);
+  }
+  bool link_on() const { return link_.on(); }
+  bool safe_now() const { return safe_since_ != 0; }
+  bool restart_needed() const { return restart_needed_; }
+  const char *last_command() const { return last_command_; }
 
   // The shapes this boot built its entities from.
   const vcore::ZoneTableRecord &shapes() const { return shapes_; }

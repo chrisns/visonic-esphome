@@ -27,7 +27,7 @@ esp32:
 
 external_components:
   - source: github://chrisns/visonic-esphome@main
-    components: [visonic, visonic_core]
+    components: [visonic, visonic_core, visonic_home]
     refresh: 1d
 
 logger:

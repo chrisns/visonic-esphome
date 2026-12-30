@@ -1,0 +1,13 @@
+# EXPECT: apple_home.setup_code must be 8 digits
+# RULE: CODES
+# Apple forbids the easy setup codes, and phones refuse them.
+packages:
+  base: !include base.yaml
+visonic:
+  apple_home:
+    <<: !include ../build/secrets/vcore_setup_code_easy.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_capture_request: false
+    allow_pictures: false

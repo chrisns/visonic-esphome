@@ -9,6 +9,7 @@ EXAMPLES_DIR := examples
 EXAMPLES ?= $(sort $(wildcard $(EXAMPLES_DIR)/panels/powermaster-*.yaml))
 EXAMPLE_MAIN := $(EXAMPLES_DIR)/visonic-powermaster.yaml
 EXAMPLE_LTE := $(EXAMPLES_DIR)/visonic-lte-s3.yaml
+EXAMPLE_ALONE := $(EXAMPLES_DIR)/visonic-standalone.yaml
 
 .PHONY: help ci ci-native ci-host examples examples-config compile size-gate emu emu-full-run leak \
   leak-selftest leak-public leak-local clean-esphome
@@ -71,7 +72,7 @@ size-gate:
 	python3 tools/size_gate.py $(call build-dir-of,$(CONFIG))
 
 examples-config:
-	@for yaml in $(EXAMPLE_MAIN) $(EXAMPLE_LTE) $(EXAMPLES); do \
+	@for yaml in $(EXAMPLE_MAIN) $(EXAMPLE_LTE) $(EXAMPLE_ALONE) $(EXAMPLES); do \
 	  ESPHOME=$(ESPHOME) tools/examples.sh config $$yaml > $(EXAMPLES_DIR)/.config-check.txt 2>&1 \
 	    || { tail -40 $(EXAMPLES_DIR)/.config-check.txt >&2; rm -f $(EXAMPLES_DIR)/.config-check.txt; exit 1; }; \
 	  echo "examples-config: $$yaml is valid"; \

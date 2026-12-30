@@ -15,6 +15,7 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "hm_camera.h"
 #include "hm_net.h"
 #include "hm_server.h"
 #include "hm_web.h"
@@ -57,7 +58,16 @@ struct SystemRandom final : Random {
   }
 };
 
-struct FakeHome final : HomeHost, WebHost {
+struct FakeHome final : HomeHost, WebHost, PictureSource {
+  // A pattern that the test makes for itself: every sample from 16 to 235.
+  uint32_t drawing = 1;
+  uint32_t version(uint8_t) override { return drawing; }
+  bool draw(uint8_t zone, uint8_t *i420) override {
+    for (size_t i = 0; i < kVideoBytes; i++)
+      i420[i] = static_cast<uint8_t>(16 + (i * 7 + i / 320 * 13 + drawing * 31 + zone) % 220);
+    return true;
+  }
+
   HomeState state;
   HomePending pending;
   bool refuse = false;
@@ -174,6 +184,9 @@ int main(int argc, char **argv) {
   static HapServer *server = new HapServer(pairing, home, AccessoryInfo{"Test bridge", "Test", "0001", "1.2.3"});
   static WebServer *web = new WebServer(home, random);
   web->begin(argv[3], pairing.device_text());
+  static Camera *camera = new Camera(home, random);
+  camera->set_address(htonl(INADDR_LOOPBACK));
+  server->set_camera(camera);
   NetLoop net;
   // Two ports from the process number, so that tests can run side by side.
   const auto port = static_cast<uint16_t>(21000 + getpid() % 10000 * 2);
@@ -183,7 +196,8 @@ int main(int argc, char **argv) {
   std::fflush(stdout);
   std::string pending;
   while (true) {
-    net.run_once(now_ms, 20);
+    net.run_once(now_ms, camera->busy() ? 5 : 20);
+    camera->poll(now_ms());
     pollfd in{0, POLLIN, 0};
     if (::poll(&in, 1, 0) > 0) {
       char data[4096];
@@ -201,5 +215,6 @@ int main(int argc, char **argv) {
   net.stop();
   delete server;
   delete web;
+  delete camera;
   return 0;
 }

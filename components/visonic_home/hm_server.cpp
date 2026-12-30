@@ -1,4 +1,5 @@
 #include "hm_server.h"
+#include "hm_no_picture.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -551,7 +552,7 @@ bool HapServer::picture_(Connection &c, const Request &request) {
   const uint8_t *data = nullptr;
   size_t length = 0;
   if (!host_.picture(zone, &data, &length))
-    return this->reply_status_(c, 207, kCannotTalk);
+    return this->reply_(c, 200, "image/jpeg", kNoPicture, kNoPictureBytes);
   const bool sent = this->reply_(c, 200, "image/jpeg", data, length);
   host_.picture_done(zone);
   return sent;

@@ -1,0 +1,99 @@
+"""The camera of components/visonic_home: the stream a phone gets is the picture, to the bit.
+
+  test_camera.py <fake_home binary>
+
+The packets are checked and opened with another cipher (cryptography), and the H.264 is decoded
+by FFmpeg, and on a Mac by Apple's own decoder as well: the one an iPhone uses.
+"""
+
+import asyncio
+import base64
+import os
+import platform
+import subprocess
+import sys
+import tempfile
+
+from camera_client import Stream, untlv
+from hap_client import controller, pair
+from test_hap import CODE, Home
+
+CAMERA = 106
+
+
+def pattern(zone, drawing):
+    return bytes(16 + (i * 7 + i // 320 * 13 + drawing * 31 + zone) % 220 for i in range(320 * 240 * 3 // 2))
+
+
+def decode(h264, *how):
+    r = subprocess.run(["ffmpeg", "-v", "error", *how, "-f", "h264", "-i", "-", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-"],
+                       input=h264, capture_output=True, timeout=60, check=False)
+    assert r.returncode == 0 and not r.stderr, r.stderr.decode()[-1500:]
+    size = 320 * 240 * 3 // 2
+    assert len(r.stdout) % size == 0 and r.stdout
+    return [r.stdout[i:i + size] for i in range(0, len(r.stdout), size)]
+
+
+async def main(binary):
+    home = await Home(binary, os.path.join(tempfile.mkdtemp(), "identity")).start()
+    ctl = controller()
+    p = await pair(ctl, home.id, home.port, CODE)
+    await p.list_accessories_and_characteristics()
+
+    async def put(iid, value, response):
+        body = {"aid": CAMERA, "iid": iid, "value": value, **({"r": True} if response else {})}
+        got = await p.connection.put_json("/characteristics", {"characteristics": [body]})
+        if not response:
+            return None
+        return got["characteristics"][0]["value"]
+
+    async def status():
+        got = await p.get_characteristics([(CAMERA, Stream.STATUS)])
+        return untlv(base64.b64decode(got[(CAMERA, Stream.STATUS)]["value"]))[1][0]
+
+    video = await p.get_characteristics([(CAMERA, 41), (CAMERA, 42), (CAMERA, 43)])
+    config = untlv(untlv(base64.b64decode(video[(CAMERA, 41)]["value"]))[1])
+    assert config[1] == b"\0" and config[3] == bytes.fromhex("0102400102 02f000 03010f".replace(" ", "")), config
+    assert base64.b64decode(video[(CAMERA, 43)]["value"]) == b"\2\1\0"
+
+    s = Stream(put)
+    assert await s.setup() == 0 and await status() == 1
+    await s.command(1)
+    h264, wholes, frames, reports = await asyncio.to_thread(s.receive, 6)
+    print(f"  {len(h264)} bytes, {wholes} whole pictures, {frames} frames, {reports} reports")
+    assert wholes >= 2 and frames >= 20 and reports >= 8
+    want = pattern(6, 1)
+    decoders = [("FFmpeg", ())]
+    if platform.system() == "Darwin":
+        decoders.append(("Apple's", ("-hwaccel", "videotoolbox")))
+    for name, how in decoders:
+        got = decode(h264, *how)
+        assert len(got) >= frames - 1 and all(f == want for f in got), f"{name}: {sum(f == want for f in got)} of {len(got)} are the picture"
+        print(f"  {name} decoder: {len(got)} frames, every one the picture to the bit")
+
+    # Somebody else asks meanwhile: in use. The first one ends it, and it can start again.
+    other = Stream(put)
+    assert await other.setup() == 1
+    await s.command(0)
+    assert await status() == 0
+    assert await other.setup() == 0
+    # An address that is not one, and one never used.
+    bad = Stream(put)
+    bad.address = "not.an.address"
+    assert await bad.setup() == 2 and await status() == 0
+    # The phone goes: so does its stream.
+    last = Stream(put)
+    assert await last.setup() == 0
+    await last.command(1)
+    await p.close()
+    await asyncio.sleep(0.5)
+    p = ctl.load_pairing("again", dict(p.pairing_data))
+    await p.list_accessories_and_characteristics()
+    assert await status() == 0
+    await p.close()
+    await home.stop()
+    print("camera: ok")
+
+
+if __name__ == "__main__":
+    asyncio.run(asyncio.wait_for(main(sys.argv[1]), 60))

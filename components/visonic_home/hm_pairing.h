@@ -70,7 +70,7 @@ class PairingManager {
   // Loads the identity, or makes a new one. `code` is "123-45-678".
   void begin(const char *code, void (*pause)() = nullptr);
   const Identity &identity() const { return identity_; }
-  const char *device_text() const { return device_text_; }  // "AA:BB:CC:DD:EE:FF"
+  const char *device_text() const { return device_text_; }  // six pairs of hex digits with colons
   bool paired() const;
   size_t count() const;
   // The accessory list has this hash now: a new number when it differs from the last one.

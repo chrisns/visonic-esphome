@@ -1,0 +1,26 @@
+# RULE: R26
+# Apple Home and the page, both with their flags written out.
+packages:
+  base: !include base.yaml
+visonic:
+  apple_home:
+    <<: !include ../build/secrets/vcore_setup_code.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_capture_request: false
+    allow_pictures: false
+  web:
+    <<: !include ../build/secrets/vcore_web_password.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_capture_request: false
+    allow_pictures: false
+    allow_write: true
+    allow_enrol: false
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: false

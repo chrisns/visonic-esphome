@@ -1,0 +1,37 @@
+# The emulated target with Apple Home and the board's own page (tests/emu/run_emu_home.py):
+# everything of vcore-emu.yaml, with these changes only:
+#   * `apple_home:` and `web:`, every flag on;
+#   * PSRAM, as pictures need it (QEMU gives this machine 4 MB with -m 4M);
+#   * no cloud, whose host would be one more thing that cannot be reached.
+# There is no mDNS over QEMU's user network, so a client pairs by address.
+# Never flashed: QEMU only.
+packages:
+  base: !include vcore-emu.yaml
+
+esphome:
+  name: vcore-emu-home
+
+psram:
+  mode: quad
+  speed: 40MHz
+
+visonic:
+  apple_home:
+    <<: !include build/secrets/vcore_setup_code.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_capture_request: true
+    allow_pictures: true
+  web:
+    <<: !include build/secrets/vcore_web_password.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_capture_request: true
+    allow_pictures: true
+    allow_write: true
+    allow_enrol: true
+  cloud:
+    enabled: false

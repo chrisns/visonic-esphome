@@ -140,6 +140,17 @@ bool CaptureShelf::pin(uint32_t capture_id, uint8_t index, ms_t until, CaptureFi
   return true;
 }
 
+bool CaptureShelf::peek(uint32_t capture_id, uint8_t index, CaptureFile *out) const {
+  for (const Entry &e : entries_) {
+    if (!e.used || e.capture_id != capture_id || e.index != index || !listable(e, now_))
+      continue;
+    const ByteView bytes = arena_.slot_bytes(e.slot);
+    *out = CaptureFile{e.capture_id, e.index, e.zone, e.origin, e.type, static_cast<uint32_t>(bytes.size), bytes.data};
+    return true;
+  }
+  return false;
+}
+
 void CaptureShelf::unpin(uint32_t capture_id, uint8_t index, bool complete) {
   Entry *e = find(capture_id, index);
   if (e == nullptr)

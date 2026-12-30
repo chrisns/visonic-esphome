@@ -62,6 +62,8 @@ class HomePending {
   static constexpr uint32_t kPendingMs = 10000;
   void taken(HomeCommand command, uint8_t zone, uint32_t now);
   void failed(HomeCommand command, uint8_t zone);
+  // Somebody else has asked since: what was asked here no longer counts. Zone 0: the arming.
+  void overtaken(uint8_t zone);
   // `state` is what the panel says; target kUnknown means it does not say.
   void apply(HomeState *state, uint32_t now);
 

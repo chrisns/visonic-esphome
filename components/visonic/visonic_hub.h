@@ -9,6 +9,7 @@
 
 #include "va_basics.h"
 #include "va_ha.h"
+#include "va_home.h"
 #include "va_https.h"
 #include "va_lte.h"
 #include "va_master.h"
@@ -37,6 +38,9 @@ class VisonicHub : public Component {
   float get_setup_priority() const override { return 225.0f; }
   bool can_proceed() override;
   void set_ha(HaSurface *ha) { this->ha_ = ha; }
+#ifdef USE_VISONIC_HOME
+  void set_home(const HomeOptions &options) { this->home_.configure(options); }
+#endif
 #else
   // After the UART and the network components, before nothing in particular.
   float get_setup_priority() const override { return setup_priority::LATE; }
@@ -157,6 +161,9 @@ class VisonicHub : public Component {
 #endif
 #ifdef USE_VISONIC_HA
   HaSurface *ha_{nullptr};
+#endif
+#ifdef USE_VISONIC_HOME
+  HomeLink home_;
 #endif
 };
 

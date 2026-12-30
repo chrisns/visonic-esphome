@@ -66,6 +66,12 @@ class HapServer final : public ByteServer {
   bool finished(size_t place, uint64_t now) const override;
   // Takes a new snapshot a few times a second and tells every controller what changed.
   void poll(uint64_t now) override;
+  // Every controller is gone, and its connections with it.
+  void forget_all() {
+    pairing_.forget_all();
+    for (size_t i = 0; i < kConnections; i++)
+      doomed_[i] = connections_[i].open();
+  }
   // The accessory's Identify was pressed.
   bool take_identify() {
     const bool was = identify_;

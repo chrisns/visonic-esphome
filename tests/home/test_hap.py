@@ -11,10 +11,11 @@ import tempfile
 
 from aiohomekit.exceptions import AuthenticationError, UnavailableError, UnpairedError
 
+from dummies import PAGE_LOGIN
 from hap_client import Values, controller, pair
 
 CODE = "031-45-154"
-PASSWORD = "correct horse battery"
+PASSWORD = PAGE_LOGIN
 ALARM_NOW, ALARM_WANT = (2, 11), (2, 12)
 
 
@@ -149,7 +150,8 @@ async def main(binary):
     await home.saw("command bypass_off 1")
 
     # The camera: a picture when there is one; the button turns itself off again.
-    assert await p.image(106, 640, 480) in (None, b'{"status":-70402}')
+    none = await p.image(106, 640, 480)
+    assert none[:2] == b"\xff\xd8" and none[-2:] == b"\xff\xd9", "a tile with no picture says so"
     picture = os.urandom(1500)
     await home.do("picture 6 " + picture.hex())
     assert await p.image(106, 640, 480) == picture

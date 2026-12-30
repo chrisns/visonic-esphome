@@ -261,6 +261,10 @@ void VisonicHub::setup() {
   if (this->ha_ != nullptr) {
     this->ha_->set_clock(&this->clock_);
     this->ha_->setup(this->store_, this->clock_.now_ms(), this->random_.next_u32());
+#ifdef USE_VISONIC_HOME
+    this->ha_->set_direct(&this->home_);
+    this->home_.setup(this->ha_);
+#endif
   }
 #endif
 }
@@ -347,6 +351,9 @@ void VisonicHub::loop() {
   // After the core's tick: the surface reads what the pass changed.
   if (this->ha_ != nullptr)
     this->ha_->loop(now);
+#ifdef USE_VISONIC_HOME
+  this->home_.loop(now);
+#endif
 #endif
 
   const uint32_t pass_us = micros() - started_us;
@@ -455,6 +462,9 @@ void VisonicHub::dump_config() {
 #ifdef USE_VISONIC_HA
   if (this->ha_ != nullptr)
     this->ha_->dump_config();
+#ifdef USE_VISONIC_HOME
+  this->home_.dump_config();
+#endif
 #endif
 }
 

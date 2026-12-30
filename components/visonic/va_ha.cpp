@@ -1,4 +1,5 @@
 #include "va_ha.h"
+#include "va_home.h"
 
 #ifdef USE_VISONIC_HA
 
@@ -422,6 +423,11 @@ void HaSurface::panel_event_entity() {
 // ---------------------------------------------------------------------------- events and answers
 
 void HaSurface::fire(const char *event, const EventField *fields, size_t count) {
+#ifdef USE_VISONIC_HOME
+  // Apple Home's motion: the event comes for every zone, whatever entities were compiled.
+  if (direct_ != nullptr && count > 0 && std::strcmp(event, "esphome.visonic_zone_trigger") == 0)
+    direct_->triggered(static_cast<uint8_t>(std::atoi(fields[0].value)), now_);
+#endif
 #if defined(USE_API) && defined(USE_API_HOMEASSISTANT_SERVICES)
   if (api::global_api_server == nullptr || !api::global_api_server->is_connected())
     return;  // nobody to tell: an event is not queued (spike B2, E3)
@@ -445,6 +451,13 @@ void HaSurface::fire(const char *event, const EventField *fields, size_t count) 
 }
 
 void HaSurface::respond(uint32_t call, bool ok, const char *error, const char *json, size_t length) {
+#ifdef USE_VISONIC_HOME
+  if ((call & kDirectCall) != 0) {
+    if (direct_ != nullptr)
+      direct_->answered(call, ok, error, json, length);
+    return;
+  }
+#endif
 #if defined(USE_API) && defined(USE_API_USER_DEFINED_ACTION_RESPONSES)
   if (call == 0 || api::global_api_server == nullptr)
     return;

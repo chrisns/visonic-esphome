@@ -34,6 +34,14 @@ void HomePending::failed(HomeCommand command, uint8_t zone) {
   }
 }
 
+void HomePending::overtaken(uint8_t zone) {
+  if (zone == 0) {
+    target_ = HomeMode::kUnknown;
+  } else if (zone <= kHomeZones) {
+    bypass_[zone - 1] = 0;
+  }
+}
+
 void HomePending::apply(HomeState *state, uint32_t now) {
   if (state->target == HomeMode::kUnknown) {
     // An alarm or an entry delay does not change what was asked for.

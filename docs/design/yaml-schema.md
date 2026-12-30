@@ -381,7 +381,7 @@ external_components:
   - source:
       type: local
       path: /path/to/visonic-esphome/components
-    components: [visonic, visonic_core]
+    components: [visonic, visonic_core, visonic_home]
 
 logger:
   level: INFO                   # R3: DEBUG at most

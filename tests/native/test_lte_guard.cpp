@@ -17,7 +17,8 @@ constexpr uint32_t kOther = 0xCB007105;   // 203.0.113.5
 constexpr uint32_t kDns = 0xC6336401;     // 198.51.100.1
 constexpr uint32_t kUs = 0x64400002;      // 100.64.0.2
 constexpr uint16_t kLocalDns = 50123;
-constexpr uint16_t kListeners[] = {6053, 3232, 8080};  // the API, OTA, the capture endpoint
+// The API, OTA, the capture endpoint, the board's own page, Apple Home.
+constexpr uint16_t kListeners[] = {6053, 3232, 8080, 80, 51827};
 constexpr uint8_t kTcp = 6, kUdp = 17, kIcmp = 1;
 constexpr uint8_t kSyn = 2, kAck = 16, kSynAck = 18, kRst = 4;
 
