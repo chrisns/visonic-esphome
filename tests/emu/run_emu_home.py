@@ -192,17 +192,25 @@ class Run:
                                [z for z in (await self.web("state"))["zones"] if z["zone"] == CAMERA])
         self.step(f"the camera's picture, {len(data)} bytes, on both")
         await self.watch(p, data)
-        # Last, because it may be refused at first: a session needs three logins in the budget, which is empty at a
-        # blank start, gains one every two minutes, and has paid for the start by now.
-        # As the page's Read button does it: the panel is asked first, then the values are shown.
-        await self.session("refresh_start", scope="panel")
-        got = await self.web("get_settings", kind="panel", number=0, cursor=0, detail=1)
-        pick = next((s for s in got["settings"] if s["writable"] and s["known"] and len(s.get("options") or []) > 1), None)
-        assert pick, got
+        # Last, because a session needs three logins in the budget. It is empty at a blank start, gains one
+        # every two minutes, and has paid for the start by now. This panel ends a session after each block, so
+        # a read of everything costs a login a block and runs dry. What it did read is kept.
+        read = await self.job((await self.web("refresh_start", scope="panel"))["job_id"])
+        assert read["state"] == "done" or "login budget" in read["error"], read
+        print(f"emu-home: the read of all of the panel's settings: {read['state']} {read.get('error') or ''}")
+
+        async def writable() -> dict | None:
+            got = await self.web("get_settings", kind="panel", number=0, cursor=0, detail=1)
+            return next((s for s in got["settings"] if s["writable"] and s["known"] and len(s.get("options") or []) > 1), None)
+        pick = await self.until("a setting that can be changed", writable, 60)
+        self.step(f"a setting read from the page ({pick['key']})")
+        await asyncio.sleep(600)  # five logins more: a change reads, writes and reads again
         new = next(o[0] for o in pick["options"] if o[0] != pick["value"])
         job = await self.session("set_setting", key=pick["key"], value=str(new))
         assert job["result"]["verified"] and job["result"]["new"] == new, job
-        self.step(f"a setting read and written from the page ({pick['key']})")
+        shown = await self.web("get_settings", kind="panel", number=0, cursor=0, detail=1)
+        assert next(s["value"] for s in shown["settings"] if s["key"] == pick["key"]) == new, "the page shows the old value"
+        self.step(f"a setting changed from the page ({pick['key']})")
 
         await p.close()
         # Two reports of the probe with everything open and used.

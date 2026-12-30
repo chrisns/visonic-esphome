@@ -115,5 +115,5 @@ A person who can change traffic on your network could still change the page itse
 | "Accessory already added", or pairing fails after a reset of Apple Home | On the page, **Forget Apple Home**, then pair again. |
 | A zone is missing | Add it on the page or at the panel, then restart the board. |
 | A sensor has the wrong kind | The kind comes from the panel's own zone type and sensor. Restart the board after you change it there. |
-| Reading or saving a setting is refused because of the login budget | The board limits how often it signs in to the panel, so that it can never be locked out. Right after the first start there is little to spend. Try again in a few minutes. |
+| Reading or saving a setting is refused because of the login budget | The board limits how often it signs in to the panel, so that it can never be locked out. It saves up one sign-in every two minutes, and starts with none. Reading every setting can take many, and each new try spends what was saved. What was read is kept, so on a new board read once, then wait about half an hour before you save a change. |
 | Settings are empty | Choose a kind and press **Read from panel**. The panel has to be disarmed. |
