@@ -65,8 +65,8 @@ const CharDef kCameraChars[] = {
 };
 const ServiceDef kCamera = {40, "110", kCameraChars, 7, false, false};
 
-// Apple Home takes a camera only with a microphone beside it, and never asks for a picture of
-// one without. No sound is ever sent.
+// Apple Home asked for no picture until this, more sizes and an answer read on its own came in
+// together (docs/apple-home.md). Which one it needs is not known. No sound is ever sent.
 const CharDef kMicChars[] = {{51, "11A", Format::kBool, PWE, Field::kMute, nullptr}};
 const ServiceDef kMic = {50, "112", kMicChars, 1, false, false};
 
