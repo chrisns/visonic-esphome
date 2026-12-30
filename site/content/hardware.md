@@ -11,7 +11,7 @@ You need an ESP32 board, four wires and a diode. The ESP32 connects where the Po
 
 ## What you need
 
-- **A classic ESP32 board** with a WROOM-32 module and 4 MB of flash, such as a DevKitC. The builds target `esp32dev`. No PSRAM is needed.
+- **A classic ESP32 board** with a WROOM-32 module and 4 MB of flash, such as a DevKitC. The builds target `esp32dev`. No PSRAM is needed. For an [LTE backup](lte.md) you need an ESP32-S3 with PSRAM instead.
 - **A USB cable**, for the first flash.
 - **Four wires** to the panel's serial connector: Dupont leads, or a cable with the panel's 10-pin connector.
 - **A 1 A Schottky diode**, such as a 1N5817 or SS14, to power the board from the panel. Or skip the diode and the power wire, and use a 5 V USB supply.
@@ -19,7 +19,7 @@ You need an ESP32 board, four wires and a diode. The ESP32 connects where the Po
 - **A PowerMaster panel** at firmware 17 or above (see [Scope](scope.md)).
 
 > [!NOTE]
-> On an ESP32-WROVER module, GPIO16 and GPIO17 drive the PSRAM. Wire the panel to two other free pins and set `panel_rx_pin` and `panel_tx_pin` to them. Other ESP32 chips (C3, S2, S3, C6) are untested, and RAM is already tight on the classic ESP32.
+> On an ESP32-WROVER module, GPIO16 and GPIO17 drive the PSRAM. Wire the panel to two other free pins and set `panel_rx_pin` and `panel_tx_pin` to them. An ESP32-S3 with 16 MB of flash and 8 MB of octal PSRAM works too, on other pins: see [LTE backup](lte.md#wiring). The C3, S2 and C6 are untested, and RAM is already tight on the classic ESP32.
 
 ## The wires
 

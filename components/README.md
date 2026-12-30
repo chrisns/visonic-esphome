@@ -29,6 +29,8 @@ directories must stay flat: ESPHome copies only the files directly in a componen
 | `vc_https.h/.cpp` | `HttpsSlot`: one job in hand, completions taken by id |
 | `vc_selftest.h/.cpp` | the self-test operation, the stall test's stream consumer, one job, one store round trip, the TCP echo run |
 | `vc_map.h/.cpp` | the settings table: lookup, the gate for codes, values to bytes and back, an option by its name |
+| `vc_bearer.h/.cpp` | `BearerPolicy`: Wi-Fi or LTE for the control centre's traffic, and when to move |
+| `vc_lte_guard.h/.cpp` | what may cross the LTE link, and the resolver's messages |
 | `vc_core.h/.cpp` | `Core`: the entry points and `tick` |
 
 ## The adapter, file by file
@@ -42,6 +44,7 @@ directories must stay flat: ESPHome copies only the files directly in a componen
 | `va_serial.h`, `va_serial_esp32.cpp`, `va_serial_host.cpp` | `UartSerial` on esp32, `TcpSerial` on host |
 | `va_https.h/.cpp` | `HttpsWorker`: the worker thread or task, the stand-in transports, the whole-job time limit |
 | `va_tcp.h/.cpp` | `TcpLink`: the TCP client. POSIX sockets on host (loopback only), lwIP sockets on esp32 |
+| `va_lte.h/.cpp` | `LteLink`: the LTE link on ESPHome's `modem:`, with the guard on its interface. Built by `cloud: lte:` (`docs/lte.md`) |
 | `va_selftest.h/.cpp` | host only: the stall test on real threads, the link and panel self-tests, the stall gate's stand-in |
 
 ## Configuration

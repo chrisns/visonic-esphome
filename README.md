@@ -2,13 +2,13 @@
 
 **Connect a Visonic PowerMaster alarm to Home Assistant with an ESP32 and a few wires.**
 
-The ESP32 plugs into the panel's serial connector, where a PowerLink3 (PL3.1) module would go, and takes its place. It gives you an alarm entity, zone sensors, bypass switches, events and actions in Home Assistant through the built-in ESPHome integration. Optionally it keeps the Visonic app working through the PowerManage cloud.
+The ESP32 plugs into the panel's serial connector, where a PowerLink3 (PL3.1) module would go, and takes its place. It gives you an alarm entity, zone sensors, bypass switches, events and actions in Home Assistant through the built-in ESPHome integration. Optionally it keeps the Visonic app working through the PowerManage cloud, with an LTE modem as the backup when broadband fails.
 
 ```mermaid
 flowchart LR
   P["PowerMaster panel"] <-->|"3.3 V serial and power"| E["ESP32 running visonic-esphome"]
   E <-->|"ESPHome API"| H["Home Assistant"]
-  E <-.->|"optional"| C["Visonic PowerManage cloud and app"]
+  E <-.->|"optional, over Wi-Fi or LTE"| C["Visonic PowerManage cloud and app"]
 ```
 
 Documentation: **https://chrisns.github.io/visonic-esphome/**
@@ -31,7 +31,7 @@ Panel firmware 17 or above. More on the [scope page](https://chrisns.github.io/v
 ## Quick start
 
 1. **Get the parts**: a classic ESP32 (WROOM-32), four wires and a Schottky diode (or a USB supply). See [Hardware](https://chrisns.github.io/visonic-esphome/hardware.html).
-2. **Install ESPHome** 2026.10 or later.
+2. **Install ESPHome** 2026.10 or later (2026.12 for the LTE backup).
 3. **Note the panel's codes** at the keypad: the download code (installer menu, "UL/DL code") and one user code.
 4. **Copy** [`examples/visonic-powermaster.yaml`](examples/visonic-powermaster.yaml) and the [`examples/common/`](examples/common/) folder into your ESPHome folder. For a model other than the PowerMaster-30, copy `type` and `maps` from [`examples/panels/`](examples/panels/).
 5. **Fill in** `secrets.yaml` from [`examples/secrets.example.yaml`](examples/secrets.example.yaml). Quote every code.
@@ -44,6 +44,10 @@ Panel firmware 17 or above. More on the [scope page](https://chrisns.github.io/v
 
 The [install page](https://chrisns.github.io/visonic-esphome/install.html) has every step, with what you should see.
 
+## LTE backup
+
+With an ESP32-S3 and a small LTE modem, the link to the PowerManage cloud moves to the mobile network when Wi-Fi or broadband fails, and moves back by itself. Only that link can use LTE, outbound only. It has run on my own panel since 29 December 2026. Start from [`examples/visonic-lte-s3.yaml`](examples/visonic-lte-s3.yaml) and the [LTE backup page](https://chrisns.github.io/visonic-esphome/lte.html).
+
 ## Documentation
 
 - [Hardware and wiring](https://chrisns.github.io/visonic-esphome/hardware.html)
@@ -51,6 +55,7 @@ The [install page](https://chrisns.github.io/visonic-esphome/install.html) has e
 - [Configuration reference](https://chrisns.github.io/visonic-esphome/configuration.html)
 - [Home Assistant](https://chrisns.github.io/visonic-esphome/home-assistant.html): entities, events, [actions](https://chrisns.github.io/visonic-esphome/home-assistant.html#actions) and [blueprints](https://chrisns.github.io/visonic-esphome/home-assistant.html#blueprints)
 - [Cloud uplink](https://chrisns.github.io/visonic-esphome/cloud.html)
+- [LTE backup](https://chrisns.github.io/visonic-esphome/lte.html)
 - [Safety and security](https://chrisns.github.io/visonic-esphome/security.html)
 - [Troubleshooting](https://chrisns.github.io/visonic-esphome/troubleshooting.html) and [reporting a bug](https://chrisns.github.io/visonic-esphome/reporting-a-bug.html)
 - [Roadmap](https://chrisns.github.io/visonic-esphome/roadmap.html)

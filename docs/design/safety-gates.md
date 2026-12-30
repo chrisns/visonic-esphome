@@ -355,3 +355,11 @@ No gate id was added: the rule is part of S3.
 | Where | Before | Now | Why |
 |---|---|---|---|
 | S3 | partition 1's state only, whatever the panel's partitions | also: a config write, enrol, remove or refresh is refused with `partitions` while the panel reports more than one partition in use. An unknown count does not refuse | S3 reads partition 1 only, so on a partitioned panel another partition could be armed or in a delay. A deliberate decision |
+
+### The LTE guard, 29 Dec 2026
+
+One gate is new. It has no row in the tables above because it is not about a command.
+
+| Gate | What it enforces | Default | Lives in | C++ test | Inv |
+|---|---|---|---|---|---|
+| G-N25 | Over LTE only the control centre's own connections pass, outbound only, and the lookup of its name. No new connection comes in, from anyone. The API, updates, the capture endpoint, ping and IPv6 are dropped both ways. The rules start empty and pass nothing but the query | Fixed wherever `modem:` is in the build (R24) | `vc_lte_guard.cpp`, on the PPP interface (`va_lte.cpp`) | `lte_out_only_to_the_control_centre`, `lte_in_only_answers_from_the_control_centre`, `lte_dns_only_for_our_own_query`, `lte_fragments_ipv6_and_short_packets_are_dropped`, `lte_empty_rules_pass_nothing` | S8 |

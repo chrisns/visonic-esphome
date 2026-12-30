@@ -1,5 +1,6 @@
 # The PowerLink module on an ESP32-S3, with LTE as the backup for the control centre.
-# NOT PROVEN on a real mobile connection yet: see docs/lte.md. Needs ESPHome 2026.12 or later.
+# Parts, wiring, power and tests: https://chrisns.github.io/visonic-esphome/lte.html
+# Needs ESPHome 2026.12 or later.
 #
 # Start from visonic-powermaster.yaml for the panel type, the maps and the secrets.
 

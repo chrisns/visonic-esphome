@@ -80,6 +80,8 @@ The build fails in final validation unless all of these hold. Rows marked CC are
 | R21 | core dumps to flash are off | a core dump would copy the capture arena, which holds pictures, and the user codes out of RAM into flash | `film-streaming.md` section 11, `safety-gates.md` section 5 check m |
 
 | R22 | on esp32 with `cloud.enabled`: the built sdkconfig has `CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED` on | the real service accepts a client that offers curve P-256 and refuses one that offers only P-384 | shown by a handshake-only probe of the real service on 17 Dec 2026 (record not published). Not a safety check. Checked on the built sdkconfig, as `make layout-proof` does for the other settings. Not built yet |
+| R24 | a `modem:` comes with `cloud: lte:`, and the other way round. `cloud: lte:` also needs `wifi:` and the master, and the modem's `reboot_timeout` is `0s` | only `cloud: lte:` builds the guard that keeps LTE to the control centre, so a modem without it is an open second network. No mobile network must ever reboot the alarm master | S8. Added 29 Dec 2026 |
+| R25 | with `update_needs_panel`: `safe_mode` is on, its `boot_is_good_after` is longer than the trial, its `boot_is_good_on_shutdown` is false, and the bootloader's rollback is on | each of them would keep a new image that never had the panel | S8. Added 29 Dec 2026 |
 
 One failing YAML per rule goes into the `make validate` target that `core-contracts.md` names.
 All 22 rules are built since 17 Dec 2026, each with a refused and an accepted case
@@ -124,6 +126,7 @@ Columns: type, default, whether it could be a runtime entity, validation, build-
 | `id` | id | generated | no | | R16 |
 | `uart_id` | id of a `uart:` | the only UART if there is one | no | must exist | R4, R5, R13, R14 |
 | `mode` | `master`, `observer` | `master` | no. It removes code | | R19. `observer` sets `-DVCORE_OBSERVER=1` |
+| `update_needs_panel` | duration | not there: an update is kept as ESPHome keeps it | no | 3 min to 30 min | R25. An image installed over the network is on trial until `Panel mode` is `powerlink`. If that does not come in time, or it resets first, the previous image comes back (`docs/lte.md`) |
 
 ### 3.2 `panel:` and `boot:`
 
@@ -199,6 +202,7 @@ may be allowed the same command. The gate is one test in the hub's command funct
 | `cloud.allow_download` | bool | false | never | | the cloud may open a download session and read the panel's memory, all user codes included. Each session is a login: installer programming for some seconds and an entry in the panel's log. It does not decide whether settings are read by index: those reads need no session and no flag. Today's default is true |
 | `cloud.allow_code_reads` | bool | false | never | | the cloud is given the settings and memory that hold codes when it asks for them: user codes, installer codes, the download code (gate G-C24). With it off such a read is acknowledged and gets no data. New after the Phase 1 review: until then nothing stood in front of these reads |
 | `cloud.allow_images` | bool | false | never | needs `captures.slots` above 0 | the files of a capture that the cloud asked for are posted to it (`film-streaming.md` section 3). Today's default is true |
+| `cloud.lte` | map: `link_grace`, `fail_after`, `return_after` | not there: LTE is not built. `{}` gives 15 s, 75 s and 5 min | no | needs `enabled`. 5 s to 10 min, 30 s to 10 min, 1 min to 60 min | R24. A second way out for the control centre's traffic and nothing else, over ESPHome's `modem:` (`docs/lte.md`) |
 | `cloud.film_connection` | `per_file`, `per_capture` | `per_file` | no | needs `allow_images` | `film-streaming.md` section 8. `per_file` is one TLS connection for every file, which is what runs today. `per_capture` asks the server to keep the connection and falls back to `per_file` at the first error. Whether the real cloud answers a second request on one connection is not known (R-11) |
 
 Backoff, reply windows and the keep-alive clamp are timing constants (section 5).
@@ -580,3 +584,9 @@ No option was renamed.
 | Example, `ota:` | `password: !secret visonic_ota_password` | `encryption:` | R7 |
 | Example, Wi-Fi `reboot_timeout` | "CUTOVER picks the value" | chosen before cutover | cloud-ha review, finding 2 |
 | R5, R19 | a component with `uart_id` on the panel UART. Observer: flags off and cloud off | any writer or reader, by any YAML spelling. Observer: also no `tx_pin` | core review, finding 4 |
+
+### Changed by the LTE work, 29 Dec 2026
+
+Two options are new, `cloud.lte` and `update_needs_panel`, and two build rules, R24 and R25. Both
+options are absent unless written, and nothing else changed. R23 (`components/README.md`) is not in
+section 2.

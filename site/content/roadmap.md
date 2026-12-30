@@ -9,9 +9,8 @@ In rough order. Test reports from panels other than the PowerMaster-30 help most
 
 ## Hardware
 
-- **An LTE modem board for internet failover.** A small add-on with a cellular modem, so the cloud uplink and the Visonic app carry on when broadband fails. The firmware would switch over and back by itself and show which path is in use.
-- **A carrier board**: ESP32, the panel connector, a proper regulator from the panel's 12 V supply, and a header for the LTE board.
-- Newer ESP32 chips, once RAM use allows.
+- **A carrier board**: ESP32-S3, the panel connector, a proper regulator from the panel's 12 V supply, and the LTE modem ([LTE backup](lte.md) works today with separate boards).
+- Newer ESP32 chips beyond the S3.
 
 ## Home Assistant
 
@@ -23,6 +22,11 @@ In rough order. Test reports from panels other than the PowerMaster-30 help most
 - **A camera entity** for the last capture, instead of the Home Assistant package.
 - **Partitions**: one alarm entity per partition.
 - The panel event log, PGM and X10 outputs, and arm night.
+
+## Without Home Assistant
+
+- **Apple Home, straight from the board**: arm, disarm, sensors and camera pictures.
+- **Panel settings without Home Assistant.**
 
 ## Firmware
 

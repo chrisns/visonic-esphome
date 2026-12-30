@@ -83,6 +83,14 @@ Some panels replay an old bypass report at arm and disarm. The firmware ignores 
 - Try `cloud.dry_run: true` to see what it would send.
 - Make sure the PL3.1 module is removed. The service will not accept two.
 
+## LTE does not connect
+
+See [LTE backup](lte.md#if-lte-does-not-connect).
+
+## An update went back to the old version
+
+With `update_needs_panel`, an update that does not reach `powerlink` in time is undone. Look at `Limited mode reason` on the new version, or watch its log from the start. A panel that only ever reaches `standard` or `standard_plus` cannot use this option.
+
 ## Still stuck
 
 Open an issue with the bug report form. [Reporting a bug](reporting-a-bug.md) says how to get the debug dump it asks for.

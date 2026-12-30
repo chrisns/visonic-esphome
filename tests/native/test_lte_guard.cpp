@@ -15,7 +15,7 @@ constexpr uint32_t kCloud = 0xC0000201;   // 192.0.2.1
 constexpr uint32_t kCloud2 = 0xC0000202;
 constexpr uint32_t kOther = 0xCB007105;   // 203.0.113.5
 constexpr uint32_t kDns = 0xC6336401;     // 198.51.100.1
-constexpr uint32_t kUs = 0x0A400002;      // 10.64.0.2
+constexpr uint32_t kUs = 0x64400002;      // 100.64.0.2
 constexpr uint16_t kLocalDns = 50123;
 constexpr uint16_t kListeners[] = {6053, 3232, 8080};  // the API, OTA, the capture endpoint
 constexpr uint8_t kTcp = 6, kUdp = 17, kIcmp = 1;

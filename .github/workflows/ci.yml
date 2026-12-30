@@ -114,6 +114,7 @@ jobs:
           - examples/panels/powermaster-360.yaml
           - examples/panels/powermaster-360r.yaml
           - examples/visonic-powermaster.yaml
+          - examples/visonic-lte-s3.yaml
           - tests/esphome/vcore-esp32-full.yaml
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
