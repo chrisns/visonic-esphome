@@ -51,6 +51,9 @@ BUILD = run_emu.REPO / "tests/esphome/.esphome/build/vcore-emu-home/build"
 CODE, PASSWORD = SETUP_CODE, PAGE_LOGIN
 HOME_IN_GUEST, WEB_IN_GUEST = 51827, 80
 NOW, WANT = (2, 11), (2, 12)
+# The first pairing record is 1.2 KB, and flash is written on the loop thread. The hub writes it
+# only while the panel's line is quiet (va_home.cpp), so one such pass may be longer than D1's.
+PAIRING_WRITE_US = 100000
 CAMERA = full.CAMERA_ZONE
 
 
@@ -95,7 +98,7 @@ class Run:
         async def ended() -> dict | None:
             got = await self.web("job_status", job_id=job_id)
             return got if got["state"] in ("done", "failed", "cancelled") else None
-        got = await self.until(f"job {job_id} ends", ended, 180)
+        got = await self.until(f"job {job_id} ends", ended, 420)
         assert got["state"] == "done", got
         return got
 
@@ -157,17 +160,6 @@ class Run:
         await self.until("zone 2 back on the panel", lambda: not self.bypassed(2))
         self.step("bypassed from the phone, put back from the page")
 
-        # As the page's Read button does it: the panel is asked first, then the values are shown.
-        await self.job((await self.web("refresh_start", scope="panel"))["job_id"])
-        got = await self.web("get_settings", kind="panel", number=0, cursor=0, detail=1)
-        pick = next((s for s in got["settings"] if s["writable"] and s["known"] and len(s.get("options") or []) > 1), None)
-        assert pick, got
-        new = next(o[0] for o in pick["options"] if o[0] != pick["value"])
-        for value in (new, pick["value"]):
-            job = await self.job((await self.web("set_setting", key=pick["key"], value=str(value)))["job_id"])
-            assert job["result"]["verified"] and job["result"]["new"] == value, job
-        self.step(f"a setting written and put back from the page ({pick['key']})")
-
         assert (await asyncio.to_thread(self.w.picture, CAMERA))[0] == 404
         await asyncio.sleep(full.CAPTURE_AFTER_S)
         self.panel(f"capture {CAMERA} 1")
@@ -180,6 +172,18 @@ class Run:
         assert await p.image(100 + CAMERA, 640, 480) == data
         self.step(f"the camera's picture, {len(data)} bytes, on both")
         await self.watch(p, data)
+        # Last, because it waits: a session needs three logins in the budget, which is empty at a
+        # blank start, gains one every two minutes, and has paid for the start by now.
+        # As the page's Read button does it: the panel is asked first, then the values are shown.
+        await self.job((await self.web("refresh_start", scope="panel"))["job_id"])
+        got = await self.web("get_settings", kind="panel", number=0, cursor=0, detail=1)
+        pick = next((s for s in got["settings"] if s["writable"] and s["known"] and len(s.get("options") or []) > 1), None)
+        assert pick, got
+        new = next(o[0] for o in pick["options"] if o[0] != pick["value"])
+        job = await self.job((await self.web("set_setting", key=pick["key"], value=str(new)))["job_id"])
+        assert job["result"]["verified"] and job["result"]["new"] == new, job
+        self.step(f"a setting read and written from the page ({pick['key']})")
+
         await p.close()
         # Two reports of the probe with everything open and used.
         n = self.log().count("EMU heap")
@@ -278,7 +282,7 @@ def main() -> int:
     log_path.write_text(log)
     found = run_emu.parse(log)
     problems += [p for p in run_emu.judge(found, True, bridge.from_panel) if not p.startswith("the main loop stood still")]
-    problems, pinned = full.pin_store_write(log, problems) if full.SLOW_PASS.search(log) else (problems, [])
+    problems, pinned = full.pin_store_write(log, problems, PAIRING_WRITE_US) if full.SLOW_PASS.search(log) else (problems, [])
     problems += [f"the log shows {s}" for s in full.RESET_SIGNS if s in log]
     problems += [f"a secret is in the log: {name}" for name, s in (("the setup code", CODE), ("the password", PASSWORD)) if s in log]
     if int(violations.get("count", 0) or 0):

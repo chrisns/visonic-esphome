@@ -362,7 +362,7 @@ PIN_CEILING_US = 40000
 SLOW_PASS = re.compile(r"a loop pass spent (\d+) us in the core: over the 20 ms budget")
 
 
-def pin_store_write(log: str, problems: list[str]) -> tuple[list[str], list[str]]:
+def pin_store_write(log: str, problems: list[str], ceiling_us: int = PIN_CEILING_US) -> tuple[list[str], list[str]]:
     """Returns (problems left, what was pinned)."""
     lines = [l for l in log.splitlines() if "EMU " not in l]
     for i, line in enumerate(lines):
@@ -370,7 +370,7 @@ def pin_store_write(log: str, problems: list[str]) -> tuple[list[str], list[str]
         if not m:
             continue
         before = lines[i - 1] if i > 0 else ""
-        if "[preferences:" in before and "Writing" in before and int(m.group(1)) <= PIN_CEILING_US:
+        if "[preferences:" in before and "Writing" in before and int(m.group(1)) <= ceiling_us:
             left = [p for p in problems if not p.startswith("a loop pass of the hub went over its 20 ms budget")]
             return left, [f"{line.strip()} after '{before.strip()}' [pinned: D1 of docs/design/emu-full.md, a store write on the loop thread]"]
         return problems, []

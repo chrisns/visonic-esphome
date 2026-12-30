@@ -115,4 +115,5 @@ A person who can change traffic on your network could still change the page itse
 | "Accessory already added", or pairing fails after a reset of Apple Home | On the page, **Forget Apple Home**, then pair again. |
 | A zone is missing | Add it on the page or at the panel, then restart the board. |
 | A sensor has the wrong kind | The kind comes from the panel's own zone type and sensor. Restart the board after you change it there. |
+| "Read from panel" waits for minutes | Right after the first start, that is normal: the board limits how often it signs in to the panel, so that it can never be locked out. Up to 10 minutes. |
 | Settings are empty | Choose a kind and press **Read from panel**. The panel has to be disarmed. |
