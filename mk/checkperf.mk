@@ -33,14 +33,14 @@ VT_MUTANT_COMPILERS ?= 4
 # stall tests on real threads, the TCP adapter's timeouts, and Home Assistant's contract runs.
 CHECK_QUIET := tcp-link stall-host panel-link e2e-tests stall-gate-planted stall-gate ha6-contract log-scan \
   integ-e2e phase3b-live phase4-e2e fixh-package phase3b-kill fixt-live fixt-gate fixt-log-scan \
-  camera-e2e camera-ha-proxy camera-emu emu-full
+  camera-e2e camera-ha-proxy camera-emu home-component emu-home emu-full
 
 # The ESPHome builds, one at a time: they share tests/esphome/build (net_fence.dylib, the
 # secrets, the logs) and some share a node (layout-proof compiles vcore-host and vcore-esp32
 # again). The emulator image first, so that its long run under QEMU overlaps the rest; then
 # the order of the serial run.
 CHECK_ESPHOME := emu-build host-build validate secrets-proof layout-proof esp32 observer-builds maps-proof \
-  ha6-host ha6-size integ-host integ-esp32 phase3b-host emu-net-build camera-host
+  ha6-host ha6-size integ-host integ-esp32 phase3b-host emu-net-build camera-host home-host emu-home-build
 
 # Targets of the wide phase that only read an ESPHome build that is finished by then.
 CHECK_ESPHOME_READERS := size fixc-tls emu-heap
@@ -51,7 +51,7 @@ CHECK_ESPHOME_READERS := size fixc-tls emu-heap
 # instruments; the short native work fills the slots in between.
 CHECK_WIDE := require-reference check-plan $(CHECK_ESPHOME) emu-heap mutants phase4-mutants instruments \
   test mapgen-test tsan size fixc-tls make-selftest phase2 ha6 phase3 phase3b phase4 failure-modes soak \
-  phase5 integ fixc fixh-jobs gap-coverage inventory-planted eprom-vectors ha-migrate-live cloud-rig
+  phase5 integ fixc fixh-jobs gap-coverage inventory-planted eprom-vectors ha-migrate-live cloud-rig home-san
 
 QUICK := require-reference test mapgen-test tsan phase3 phase3b phase4 phase5 integ fixc failure-modes \
   gap-coverage ha6-san ha6-hostlike ha6-lean ha6-riscv inst-fixtures inst-mock-panel check-plan eprom-vectors

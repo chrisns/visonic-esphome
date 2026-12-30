@@ -25,8 +25,10 @@ In rough order. Test reports from panels other than the PowerMaster-30 help most
 
 ## Without Home Assistant
 
-- **Apple Home, straight from the board**: arm, disarm, sensors and camera pictures.
-- **Panel settings without Home Assistant.**
+[Apple Home and the board's own page](apple-home.md) work today. Next:
+
+- **Proof on more iPhones, home hubs and panels.**
+- HomeKit doorbell style alerts with a picture when the alarm sounds.
 
 ## Firmware
 

@@ -16,6 +16,8 @@ Files derived from either project say so in their header.
 
 Thanks too to everyone who has documented the Visonic protocol in issues and forums over the years, and to the ESPHome and Home Assistant projects.
 
+Apple Home uses [Monocypher](https://monocypher.org) by Loup Vaillant.
+
 ## Trademarks
 
 Visonic, PowerMaster, PowerMax, PowerLink and PowerManage are trademarks of their owners (Visonic Ltd, part of Johnson Controls). This project is not affiliated with, endorsed by or supported by Visonic, Tyco or Johnson Controls. The names only describe what the firmware works with.

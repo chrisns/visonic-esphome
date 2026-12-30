@@ -184,6 +184,14 @@ jobs:
         run: make emu-full HA6_PY=python3
         env:
           VCORE_ALLOW_FETCH: "1"
+      - name: Apple Home and the page on the emulated board
+        if: github.event_name == 'schedule' || inputs.emu_full
+        run: |
+          sudo apt-get install -y ffmpeg
+          python3 -m venv "$RUNNER_TEMP/hap" && "$RUNNER_TEMP/hap/bin/pip" install -q -r tests/home/requirements.txt
+          make emu-home HOME_PY="$RUNNER_TEMP/hap/bin/python"
+        env:
+          VCORE_ALLOW_FETCH: "1"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -214,5 +222,25 @@ jobs:
           # under half the time a 2048 byte ring takes to fill at 38400 baud, and the test
           # still fails on any dropped byte or late ack.
           VCORE_STALL_MAX_GAP_MS: "250"
+      - if: always()
+        run: make clean-esphome
+
+  home:
+    name: Apple Home and the page (macOS)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: brew install llvm@22 ffmpeg && pip install "esphome==$ESPHOME_VERSION"
+      - name: A HomeKit controller, apart from ESPHome's own packages
+        run: python3 -m venv "$RUNNER_TEMP/hap" && "$RUNNER_TEMP/hap/bin/pip" install -q -r tests/home/requirements.txt "esphome==$ESPHOME_VERSION"
+      - name: make home-san home-component
+        run: make home-san home-component HOME_PY="$RUNNER_TEMP/hap/bin/python"
+        env:
+          ESPHOME_ESP_IDF_PREFIX: /Users/runner/.cache/esphome-idf
+          VCORE_ALLOW_FETCH: "1"
       - if: always()
         run: make clean-esphome

@@ -39,6 +39,8 @@ MUTANTS = [
      "G-N24, unknown counts as armed"),
     ("n02_flags_cross_origins", CORE / "vc_command_desk.cpp",
      "return ha ? flags.ha_arm : flags.cloud_arm;", "return flags.ha_arm || flags.cloud_arm;", "G-N02"),
+    ("n26_home_rides_on_home_assistant", CORE / "vc_command_desk.cpp", "      return flags.arm;", "      return true;", "G-N26"),
+    ("n26_the_page_has_apple_homes_flags", CORE / "vc_command_desk.cpp", "      return &flags.web;", "      return &flags.home;", "G-N26"),
     ("n03_siren_without_flag", CORE / "vc_command_desk.cpp", "return ha && flags.ha_siren;", "return ha;", "G-N03"),
     ("c25_mute_on_the_arm_flag", CORE / "vc_command_desk.cpp",
      "return ha ? flags.ha_mute : flags.cloud_mute;", "return ha ? flags.ha_mute : flags.cloud_arm;", "G-C25"),

@@ -24,7 +24,7 @@ This firmware sits between your alarm and the network. I designed it so that a m
 - **No guessing.** A refused code is never retried with another, and no code is ever guessed. Logins come from a limited budget, so the panel is never locked out.
 - **Settings change only when it is safe.** Writes and downloads wait until the panel is clearly disarmed and idle. Unknown or busy means no.
 - **One conversation at a time** on the serial line. An arm waits at most 10 s behind a settings session.
-- **Every command is labelled with where it came from**: a Home Assistant entity, a Home Assistant action or the cloud. One cannot pass as another.
+- **Every command is labelled with where it came from**: a Home Assistant entity, a Home Assistant action, Apple Home, the board's page or the cloud. One cannot pass as another.
 - **Only known cloud messages** get through: one expected frame type, of the right length and checksum. Anything else is dropped.
 - **A clean exit.** Before an update or shutdown, the firmware logs out of the panel, so it is never left with an open session.
 - **Unsafe YAML does not build.** See below.
@@ -34,7 +34,7 @@ This firmware sits between your alarm and the network. I designed it so that a m
 The build checks your YAML and stops with a plain message. In short, it insists on:
 
 - an encrypted API and OTA;
-- no fallback access point, captive portal, web server or Improv;
+- no fallback access point, captive portal, ESPHome web server or Improv;
 - no reboot when Home Assistant or Wi-Fi goes away;
 - no logs chatty enough to carry codes;
 - codes only through `!secret`;
@@ -75,6 +75,14 @@ The same static token protects the debug dump. Keep it out of anything you share
 ## Home Assistant
 
 With `allow_disarm` on, anyone who can act in your Home Assistant can disarm the alarm. The alarm entity asks for no code (see [Known limits](home-assistant.md#known-limits)).
+
+## Apple Home and the page
+
+[Both](apple-home.md) are off unless you write them, have allow flags of their own, and can never send a panic or sound the siren.
+
+- Apple Home's connection is encrypted and needs a pairing with your setup code. After that, everyone you share your home with can do what its flags allow, with no code.
+- The page is plain HTTP. The password never crosses the network and every request is signed and works once, but what it shows can be read by somebody who listens on your network.
+- Both listen on Wi-Fi or Ethernet only, never on the mobile network.
 
 ## Reporting a vulnerability
 

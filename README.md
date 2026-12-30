@@ -44,6 +44,10 @@ Panel firmware 17 or above. More on the [scope page](https://chrisns.github.io/v
 
 The [install page](https://chrisns.github.io/visonic-esphome/install.html) has every step, with what you should see.
 
+## Apple Home, with or without Home Assistant
+
+The board can be an Apple Home accessory by itself: arm, disarm, sensors, bypass and camera pictures. A page on the board does the rest, including the panel's settings. New, and not yet proven with a real iPhone. Start from [`examples/visonic-standalone.yaml`](examples/visonic-standalone.yaml) and the [Apple Home page](https://chrisns.github.io/visonic-esphome/apple-home.html).
+
 ## LTE backup
 
 With an ESP32-S3 and a small LTE modem, the link to the PowerManage cloud moves to the mobile network when Wi-Fi or broadband fails, and moves back by itself. Only that link can use LTE, outbound only. It has run on my own panel since 29 December 2026. Start from [`examples/visonic-lte-s3.yaml`](examples/visonic-lte-s3.yaml) and the [LTE backup page](https://chrisns.github.io/visonic-esphome/lte.html).
@@ -54,6 +58,7 @@ With an ESP32-S3 and a small LTE modem, the link to the PowerManage cloud moves 
 - [Install](https://chrisns.github.io/visonic-esphome/install.html)
 - [Configuration reference](https://chrisns.github.io/visonic-esphome/configuration.html)
 - [Home Assistant](https://chrisns.github.io/visonic-esphome/home-assistant.html): entities, events, [actions](https://chrisns.github.io/visonic-esphome/home-assistant.html#actions) and [blueprints](https://chrisns.github.io/visonic-esphome/home-assistant.html#blueprints)
+- [Apple Home and the board's page](https://chrisns.github.io/visonic-esphome/apple-home.html)
 - [Cloud uplink](https://chrisns.github.io/visonic-esphome/cloud.html)
 - [LTE backup](https://chrisns.github.io/visonic-esphome/lte.html)
 - [Safety and security](https://chrisns.github.io/visonic-esphome/security.html)
@@ -75,12 +80,15 @@ I accept these risks, as the official PowerLink module does:
 ```sh
 make test        # native test suites
 make ha6         # Home Assistant surface contract test
+make home-san    # Apple Home and the page (needs tests/home/requirements.txt and FFmpeg)
 make examples    # compile every example panel build
 ```
 
 Design notes are in [`docs/design/`](docs/design/), starting with `INDEX.md` and `safety-gates.md`. Never commit a real panel id, code, capture, IP address or live log. Fixtures use the fake panel id `1A2B3C`, and the pre-commit leak check enforces it.
 
 ## Credits
+
+Apple Home uses [Monocypher](https://monocypher.org) 4.0.2 by Loup Vaillant, in `components/visonic_home/`, under its own terms.
 
 A C++ port, for ESPHome, of [pyvisonic](https://github.com/davesmeghead/pyvisonic) 4.1.6 and parts of the [visonic](https://github.com/davesmeghead/visonic) Home Assistant integration, both by **davesmeghead**. Files derived from either say so in their header.
 

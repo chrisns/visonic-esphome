@@ -82,6 +82,7 @@ The build fails in final validation unless all of these hold. Rows marked CC are
 | R22 | on esp32 with `cloud.enabled`: the built sdkconfig has `CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED` on | the real service accepts a client that offers curve P-256 and refuses one that offers only P-384 | shown by a handshake-only probe of the real service on 17 Dec 2026 (record not published). Not a safety check. Checked on the built sdkconfig, as `make layout-proof` does for the other settings. Not built yet |
 | R24 | a `modem:` comes with `cloud: lte:`, and the other way round. `cloud: lte:` also needs `wifi:` and the master, and the modem's `reboot_timeout` is `0s` | only `cloud: lte:` builds the guard that keeps LTE to the control centre, so a modem without it is an open second network. No mobile network must ever reboot the alarm master | S8. Added 29 Dec 2026 |
 | R25 | with `update_needs_panel`: `safe_mode` is on, its `boot_is_good_after` is longer than the trial, its `boot_is_good_on_shutdown` is false, and the bootloader's rollback is on | each of them would keep a new image that never had the panel | S8. Added 29 Dec 2026 |
+| R26 | `apple_home:` and `web:` need `api:` and the master, every flag written, a strong setup code or password through `!secret`, a port of their own, `psram:` for pictures and `mdns:` for Apple Home. `web.allow_write` and `web.allow_enrol` need the same flags of `config:` | two more ways in, each a visible choice | S6, S7, S8. Added 30 Dec 2026 |
 
 One failing YAML per rule goes into the `make validate` target that `core-contracts.md` names.
 All 22 rules are built since 17 Dec 2026, each with a refused and an accepted case
@@ -590,3 +591,9 @@ No option was renamed.
 Two options are new, `cloud.lte` and `update_needs_panel`, and two build rules, R24 and R25. Both
 options are absent unless written, and nothing else changed. R23 (`components/README.md`) is not in
 section 2.
+
+### Changed by the Apple Home work, 30 Dec 2026
+
+Two blocks are new, `apple_home` and `web`, and one build rule, R26. Both are absent unless
+written. `docs/apple-home.md` has the design and `site/content/apple-home.md` the options. R10
+stays as it is: it refuses ESPHome's `web_server`, which has no such sign-in.

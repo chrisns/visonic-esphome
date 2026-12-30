@@ -554,6 +554,8 @@ include mk/checkperf.mk
 include mk/robust.mk
 # camera: a PIR capture end to end to a real local Home Assistant (docs/design/camera-e2e.md).
 include mk/camera.mk
+
+include mk/home.mk
 # deploy: go/no-go checks before a deploy, and a Home Assistant config scanner.
 include mk/deploy.mk
 # eprom: the start-up download decode against pyvisonic (docs/design/eprom-parity.md).

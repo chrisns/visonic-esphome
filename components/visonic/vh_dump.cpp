@@ -150,6 +150,25 @@ R header(uint16_t item, Line &l) {
   }
 }
 
+// What Apple Home or the board's own page may do (gate G-N26), as one line.
+R direct(const char *key, const vcore::CommandFlags::Direct &f, Line &l) {
+  l.word(key);
+  l.word(":");
+  const struct {
+    bool on;
+    const char *name;
+  } all[] = {{f.arm, " arm"}, {f.disarm, " disarm"}, {f.bypass, " bypass"}, {f.mute, " mute"}, {f.capture, " capture_request"}};
+  bool any = false;
+  for (const auto &one : all) {
+    if (one.on)
+      l.word(one.name);
+    any = any || one.on;
+  }
+  if (!any)
+    l.word(" nothing");
+  return kShown;
+}
+
 R build(const DumpParts &p, uint16_t item, Line &l) {
   if (item == 0) {
     l.word("version: ");
@@ -181,6 +200,8 @@ R build(const DumpParts &p, uint16_t item, Line &l) {
     case 16: l.kb("cloud.allow_mute", (c & kDumpCloudMute) != 0); return kShown;
     case 17: l.kb("cloud.dry_run", (c & kDumpCloudDryRun) != 0); return kShown;
     case 18: l.kv("maps_baked", vcore::PanelMap::baked()); return kShown;
+    case 24: return direct("apple_home.allow", f.home, l);
+    case 25: return direct("web.allow", f.web, l);
     default: break;
   }
   if (p.options != nullptr) {
@@ -198,7 +219,7 @@ R build(const DumpParts &p, uint16_t item, Line &l) {
   }
   // The build summary, in pieces. Its secrets are names of what is set, never values.
   const size_t total = p.summary != nullptr ? std::strlen(p.summary) : 0;
-  const size_t piece = static_cast<size_t>(item - 24);
+  const size_t piece = static_cast<size_t>(item - 26);
   if (piece * kTextPiece >= total)
     return kEndOf;
   l.word("summary: ");
