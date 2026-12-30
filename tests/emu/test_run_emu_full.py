@@ -23,6 +23,22 @@ class SlowPass(unittest.TestCase):
         self.assertTrue([p for p in problems if p.startswith("a loop pass of the hub went over its 20 ms budget")])
 
 
+class RequestOpen(unittest.TestCase):
+    def test_a_request_is_open_until_its_outcome_is_recorded(self) -> None:
+        import json
+        import tempfile
+        sent = {"ch": "cloud", "dir": "rx", "conn": 1, "id": 6027, "step": "status"}
+        reply = {"ch": "cloud", "dir": "tx", "conn": 1, "id": 6027}
+        ended = {"ch": "note", "event": "step", "conn": 1, "id": 6027, "outcome": "answered"}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "cloud.jsonl"
+            self.assertFalse(full.request_open(path))
+            for rows, tail, want in (([sent], "", True), ([sent, reply], '{"ch": "no', True), ([sent, reply, ended], "", False),
+                                     ([sent, ended, {**sent, "id": 6029}], "", True), ([sent, {**ended, "conn": 2}], "", True)):
+                path.write_text("".join(json.dumps(r) + "\n" for r in rows) + tail)
+                self.assertEqual(full.request_open(path), want, rows)
+
+
 class KeepAlive(unittest.TestCase):
     def record(self, tmp: Path, rows: list[dict]) -> Path:
         import json

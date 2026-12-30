@@ -352,6 +352,21 @@ class Driver:
                 pass
 
 
+def request_open(record: Path) -> bool:
+    """True while the mock cloud waits for the outcome of a request it sent."""
+    waiting: set[tuple[int, int]] = set()
+    for line in record.read_text(errors="replace").splitlines() if record.exists() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue  # the line being written
+        if row.get("ch") == "cloud" and row.get("dir") == "rx" and row.get("step"):
+            waiting.add((row.get("conn"), row.get("id")))
+        elif row.get("event") == "step":
+            waiting.discard((row.get("conn"), row.get("id")))
+    return bool(waiting)
+
+
 SLOW_PASS = re.compile(r"a loop pass spent (\d+) us in the core: over the 20 ms budget")
 
 
@@ -536,6 +551,7 @@ def main(argv: list[str]) -> int:
                 nonlocal api_open
                 zone_step = 0
                 last_zone = time.monotonic()
+                full_at = 0.0
                 while (time.monotonic() - started < args.seconds and qemu.poll() is None
                        and not any(c.poll() is not None for c in cloud_box)):
                     await asyncio.sleep(1)
@@ -553,6 +569,12 @@ def main(argv: list[str]) -> int:
                         zone_step += 1
                         last_zone = time.monotonic()
                     if driver.step >= len(steps) and last_t_ms(log_path) >= emulated_ms:
+                        # Stopping with a request in flight would end it as link_lost. One that
+                        # gets no answer in 30 s is the image's fault, and fails the run.
+                        full_at = full_at or time.monotonic()
+                        if ("powerlink" in steps and time.monotonic() - full_at < 30
+                                and request_open(args.out / "cloud.jsonl")):
+                            continue
                         break
                 await driver.close()
 
