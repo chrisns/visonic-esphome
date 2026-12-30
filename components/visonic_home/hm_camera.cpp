@@ -14,6 +14,7 @@
 
 namespace vhome {
 
+static constexpr uint8_t kPictureUnit = 0x65;  // the first byte of a picture's unit
 static constexpr uint64_t kFrameMs = 200;      // 5 frames a second, nearly all of them "as before"
 static constexpr uint64_t kWholeMs = 4000;     // the whole picture again, for whoever lost a part
 static constexpr uint64_t kStartMs = 15000;    // an endpoint nobody used
@@ -57,6 +58,7 @@ void Camera::end_() {
   this->stop_();
   wipe(answer_, sizeof(answer_));
   answer_len_ = 0;
+  answer_to_ = nullptr;
 }
 
 bool Camera::read(uint8_t zone, Field field, const void *owner, char *out, size_t cap) {
@@ -109,8 +111,10 @@ bool Camera::read(uint8_t zone, Field field, const void *owner, char *out, size_
       all.u8(2, 0);  // AES_CM_128_HMAC_SHA1_80
       break;
     case Field::kEndpoints:
-      (void) owner;  // it is read in the same request that wrote it
-      if (answer_len_ != 0)
+      // Home reads it in a request of its own, after the one that asked.
+      if (owner != nullptr && owner == refused_to_ && zone == refused_zone_)
+        return base64_encode(refused_, refused_len_, out, cap) != 0;
+      if (owner != nullptr && owner == answer_to_ && zone == answer_zone_ && answer_len_ != 0)
         return base64_encode(answer_, answer_len_, out, cap) != 0;
       if (cap != 0)
         out[0] = '\0';
@@ -122,7 +126,7 @@ bool Camera::read(uint8_t zone, Field field, const void *owner, char *out, size_
         out[0] = '\0';
       return cap != 0;
     case Field::kSystemCurrent: case Field::kSystemTarget: case Field::kState: case Field::kActive: case Field::kFault:
-    case Field::kTamper: case Field::kBattery: case Field::kBypass: case Field::kCapture: case Field::kCameraOn:
+    case Field::kTamper: case Field::kBattery: case Field::kBypass: case Field::kCapture: case Field::kCameraOn: case Field::kMute:
     case Field::kCount: case Field::kIdentify: case Field::kMaker: case Field::kModel: case Field::kName: case Field::kSerial:
     case Field::kFirmware: case Field::kVersion: case Field::kBypassName: case Field::kCaptureName: case Field::kNone:
       return false;
@@ -145,15 +149,23 @@ bool Camera::setup_(uint8_t zone, const void *owner, const uint8_t *data, size_t
   uint8_t id[16], part[64], video[48], audio[48];
   if (!ask.exact(1, id, sizeof(id)))
     return false;
-  TlvWriter answer(answer_, sizeof(answer_));
-  answer.bytes(1, id, sizeof(id));
   const bool taken = state_ == State::kPlaying || (state_ == State::kReady && owner != owner_);
   if (taken) {
-    answer.u8(2, 1);
-    answer_len_ = answer.size();
+    TlvWriter refusal(refused_, sizeof(refused_));
+    refusal.bytes(1, id, sizeof(id));
+    refusal.u8(2, 1);
+    refused_len_ = refusal.size();
+    refused_to_ = owner;
+    refused_zone_ = zone;
     return true;
   }
-  this->stop_();
+  this->end_();
+  if (refused_to_ == owner)
+    refused_to_ = nullptr;
+  answer_to_ = owner;
+  answer_zone_ = zone;
+  TlvWriter answer(answer_, sizeof(answer_));
+  answer.bytes(1, id, sizeof(id));
   const auto fail = [&] {
     answer.u8(2, 2);
     answer_len_ = answer.size();
@@ -354,12 +366,13 @@ void Camera::poll(uint64_t now) {
         nal_at_ = nal_len_;
       } else {
         // Cut into pieces (RFC 6184, FU-A). The unit's own first byte is in the two of each piece.
-        const bool first = nal_at_ == 0;
+        // Only a picture is this long, and it comes in parts: part_ is already the one after this.
+        const bool first = nal_at_ == 0 && part_ == 3;
         const size_t skip = first ? 1 : 0;
         const size_t part = left - skip < kPayload - 2 ? left - skip : kPayload - 2;
-        const bool last = left - skip == part;
-        packet_[12] = static_cast<uint8_t>((nal_[0] & 0xE0) | 28);
-        packet_[13] = static_cast<uint8_t>((first ? 0x80 : 0) | (last ? 0x40 : 0) | (nal_[0] & 0x1F));
+        const bool last = left - skip == part && part_ == static_cast<int>(2 + kVideoRows);
+        packet_[12] = (kPictureUnit & 0xE0) | 28;
+        packet_[13] = static_cast<uint8_t>((first ? 0x80 : 0) | (last ? 0x40 : 0) | (kPictureUnit & 0x1F));
         std::memcpy(packet_ + 14, nal_ + nal_at_ + skip, part);
         nal_at_ += skip + part;
         used = 2 + part;

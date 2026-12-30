@@ -19,7 +19,7 @@ namespace vhome {
 
 // A value that may change, one bit each in a connection's list of what it wants to hear.
 enum class Field : uint8_t {
-  kSystemCurrent = 0, kSystemTarget, kState, kActive, kFault, kTamper, kBattery, kBypass, kCapture, kStreaming, kCameraOn,
+  kSystemCurrent = 0, kSystemTarget, kState, kActive, kFault, kTamper, kBattery, kBypass, kCapture, kStreaming, kCameraOn, kMute,
   kCount,
   // Fixed values, and those that need more than a number.
   kIdentify, kMaker, kModel, kName, kSerial, kFirmware, kVersion, kVideoConfig, kAudioConfig, kRtpConfig, kSelected,
@@ -61,7 +61,7 @@ int accessory_index(const HomeState &state, uint32_t aid);
 uint16_t accessory_aid(size_t index);
 bool accessory_exists(const HomeState &state, size_t index);
 // The services of an accessory. Returns how many (at most kServices).
-inline constexpr size_t kServices = 6;
+inline constexpr size_t kServices = 7;
 size_t accessory_services(const HomeState &state, size_t index, const ServiceDef *out[kServices]);
 const CharDef *find_char(const HomeState &state, size_t index, uint32_t iid);
 const CharDef *find_field(const HomeState &state, size_t index, Field field);
@@ -73,7 +73,16 @@ bool field_readable(const HomeState &state, size_t index, Field field);
 void write_value(JsonWriter &json, const HomeState &state, const AccessoryInfo &info, size_t index, const CharDef &def);
 void write_meta(JsonWriter &json, const CharDef &def, bool type, bool perms, bool meta);
 // The whole of GET /accessories.
-void write_accessories(JsonWriter &json, const HomeState &state, const AccessoryInfo &info);
+// The base64 values of the camera's formats. An iPhone takes them from the accessory list and
+// never asks again: left blank there, it neither shows a picture nor opens the stream.
+class TlvValues {
+ public:
+  virtual const char *tlv_value(size_t index, Field field) = 0;
+
+ protected:
+  ~TlvValues() = default;
+};
+void write_accessories(JsonWriter &json, const HomeState &state, const AccessoryInfo &info, TlvValues &tlvs);
 // A number that changes when the list does, other than by the names. Never 0.
 uint32_t accessories_shape(const HomeState &state);
 

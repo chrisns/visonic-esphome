@@ -38,7 +38,7 @@ async def main(binary):
     home = await Home(binary, os.path.join(tempfile.mkdtemp(), "identity")).start()
     ctl = controller()
     p = await pair(ctl, home.id, home.port, CODE)
-    await p.list_accessories_and_characteristics()
+    listed = await p.list_accessories_and_characteristics()
 
     async def put(iid, value, response):
         body = {"aid": CAMERA, "iid": iid, "value": value, **({"r": True} if response else {})}
@@ -56,6 +56,17 @@ async def main(binary):
     assert config[1] == b"\0" and config[3] == bytes.fromhex("0102400102 02f000 03010f".replace(" ", "")), config
     assert base64.b64decode(video[(CAMERA, 43)]["value"]) == b"\2\1\0"
 
+    # An iPhone takes the formats from the accessory list alone.
+    camera = next(x for a in listed if a["aid"] == CAMERA for x in a["services"] if x["iid"] == 40)
+    values = {c["iid"]: c.get("value") for c in camera["characteristics"]}
+    for iid in (41, 42, 43):
+        assert values[iid] and values[iid] == video[(CAMERA, iid)]["value"], (iid, values)
+    assert untlv(base64.b64decode(values[Stream.STATUS]))[1] == b"\0"
+    # And takes a camera only as Apple Home knows it: with a microphone, and an answer that is read.
+    types = {x["type"][:8].lstrip("0") for a in listed if a["aid"] == CAMERA for x in a["services"]}
+    assert "112" in types, types
+    assert next(c for c in camera["characteristics"] if c["iid"] == Stream.SETUP)["perms"] == ["pr", "pw"]
+
     s = Stream(put)
     assert await s.setup() == 0 and await status() == 1
     await s.command(1)
@@ -70,6 +81,26 @@ async def main(binary):
         got = decode(h264, *how)
         assert len(got) >= frames - 1 and all(f == want for f in got), f"{name}: {sum(f == want for f in got)} of {len(got)} are the picture"
         print(f"  {name} decoder: {len(got)} frames, every one the picture to the bit")
+
+    # Home asks for a stream in one request and reads the answer in the next. The answer has the
+    # phone's keys, so another phone's read gets nothing, and being told "in use" does not lose it.
+    q = ctl.load_pairing("another", dict(p.pairing_data))
+    await q.list_accessories_and_characteristics()
+
+    async def answer(pairing):
+        got = await pairing.get_characteristics([(CAMERA, Stream.SETUP)])
+        return untlv(base64.b64decode(got[(CAMERA, Stream.SETUP)].get("value") or ""))
+
+    async def put_q(iid, value, response):
+        await q.connection.put_json("/characteristics", {"characteristics": [{"aid": CAMERA, "iid": iid, "value": value}]})
+        return base64.b64encode(b"".join(bytes([t, len(v)]) + v for t, v in (await answer(q)).items())).decode()
+
+    assert (await answer(p))[2] == b"\0" and (await answer(p))[1] == s.session
+    assert await answer(q) == {}, "another phone read the keys"
+    theirs = Stream(put_q)
+    assert await theirs.setup() == 1
+    assert (await answer(p))[1] == s.session and (await answer(q))[1] == theirs.session
+    await q.close()
 
     # Somebody else asks meanwhile: in use. The first one ends it, and it can start again.
     other = Stream(put)

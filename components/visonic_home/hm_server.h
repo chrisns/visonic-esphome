@@ -53,7 +53,7 @@ class Connection {
   uint64_t prepared_pid_ = 0, prepared_until_ = 0;
 };
 
-class HapServer final : public ByteServer {
+class HapServer final : public ByteServer, private TlvValues {
  public:
   HapServer(PairingManager &pairing, HomeHost &host, const AccessoryInfo &info) : pairing_(pairing), host_(host), info_(info) {}
   void set_camera(CameraService *camera) { camera_ = camera; }
@@ -81,6 +81,7 @@ class HapServer final : public ByteServer {
 
  private:
   class Out;
+  const char *tlv_value(size_t index, Field field) override;
   bool decrypt_(Connection &c, const uint8_t *data, size_t length);
   bool raw_send_(Connection &c, const char *data, size_t length);
   bool handle_(Connection &c, Request &request, uint64_t now);

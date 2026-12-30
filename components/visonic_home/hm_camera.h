@@ -41,8 +41,10 @@ class Camera final : public CameraService {
   bool write(uint8_t zone, Field field, const void *owner, const char *base64) override;
   int streaming(uint8_t zone) override { return state_ != State::kFree && zone == zone_ ? 1 : 0; }
   void closed(const void *owner) override {
-    if (owner == owner_)
+    if (owner == owner_ || owner == answer_to_)
       this->end_();
+    if (owner == refused_to_)
+      refused_to_ = nullptr;
   }
 
  private:
@@ -68,6 +70,12 @@ class Camera final : public CameraService {
   uint8_t session_[16] = {};
   uint8_t answer_[200];
   size_t answer_len_ = 0;
+  const void *answer_to_ = nullptr;  // who asked, and may read it: it repeats the phone's keys
+  uint8_t answer_zone_ = 0;
+  uint8_t refused_[24];  // "in use", for another phone than the one that watches
+  size_t refused_len_ = 0;
+  const void *refused_to_ = nullptr;
+  uint8_t refused_zone_ = 0;
   uint8_t chosen_[256];
   size_t chosen_len_ = 0;
   uint8_t video_key_[30] = {};

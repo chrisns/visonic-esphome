@@ -9,6 +9,7 @@ namespace {
 // Bits into a NAL unit, with the 03 that keeps 00 00 0x out of it.
 class Bits {
  public:
+  explicit Bits(uint8_t *out) : out_(out) {}
   Bits(uint8_t *out, uint8_t header) : out_(out) { out_[length_++] = header; }
   void u(uint32_t value, unsigned count) {
     while (count-- > 0) {
@@ -46,6 +47,7 @@ class Bits {
     length_ += count;
     zeros_ = 0;
   }
+  size_t length() const { return length_; }
   size_t end() {
     this->u(1, 1);
     this->align();
@@ -105,15 +107,19 @@ size_t h264_row(uint8_t *out, const uint8_t *i420, unsigned row, unsigned id) {
   const uint8_t *y = i420 + row * 16 * W;
   const uint8_t *u = i420 + W * kVideoHeight + row * 8 * W / 2;
   const uint8_t *v = u + W * kVideoHeight / 4;
-  Bits b(out, 0x65);
-  b.ue(row * COLUMNS);
-  b.ue(7);    // all of it is I
-  b.ue(0);
-  b.u(0, 4);  // frame number
-  b.ue(id & 1);
-  b.u(0, 2);
-  b.ue(0);
-  b.ue(1);  // not smoothed
+  Bits b(out);
+  // Every part ends at a byte's edge and in a sample, so the next one can start afresh.
+  if (row == 0) {
+    b.byte(0x65);
+    b.ue(0);
+    b.ue(7);    // all of it is I
+    b.ue(0);
+    b.u(0, 4);  // frame number
+    b.ue(id & 1);
+    b.u(0, 2);
+    b.ue(0);
+    b.ue(1);  // not smoothed
+  }
   for (unsigned column = 0; column < COLUMNS; column++) {
     b.ue(25);  // I_PCM
     b.align();
@@ -124,7 +130,7 @@ size_t h264_row(uint8_t *out, const uint8_t *i420, unsigned row, unsigned id) {
     for (unsigned line = 0; line < 8; line++)
       b.samples(v + line * W / 2 + column * 8, 8);
   }
-  return b.end();
+  return row + 1 == kVideoRows ? b.end() : b.length();
 }
 
 size_t h264_same(uint8_t *out, unsigned number) {
@@ -136,7 +142,17 @@ size_t h264_same(uint8_t *out, unsigned number) {
   b.u(0, 3);
   b.ue(0);
   b.ue(1);
-  b.ue(kVideoWidth / 16 * kVideoRows);  // this many blocks are as they were
+  // The first row in full (none skipped, one motion of 0,0, nothing added), or the unit is
+  // shorter than the 12 bytes that Apple's reader wants to see.
+  constexpr unsigned COLUMNS = kVideoWidth / 16;
+  for (unsigned column = 0; column < COLUMNS; column++) {
+    b.ue(0);
+    b.ue(0);
+    b.ue(0);
+    b.ue(0);
+    b.ue(0);
+  }
+  b.ue(COLUMNS * (kVideoRows - 1));  // this many blocks are as they were
   return b.end();
 }
 

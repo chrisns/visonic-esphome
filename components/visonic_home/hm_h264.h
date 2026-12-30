@@ -12,12 +12,13 @@ namespace vhome {
 inline constexpr unsigned kVideoWidth = 320, kVideoHeight = 240;
 inline constexpr unsigned kVideoRows = kVideoHeight / 16;
 inline constexpr size_t kVideoBytes = kVideoWidth * kVideoHeight * 3 / 2;  // Y, then U, then V
-inline constexpr size_t kNalBytes = 40 + kVideoWidth / 16 * 386;           // the longest: one row of blocks
+inline constexpr size_t kNalBytes = 40 + kVideoWidth / 16 * 386;           // the longest: one part of a picture
 
-// Each writes one NAL unit without a start code and returns its length.
+// Each writes one NAL unit without a start code and returns its length. A picture is one unit
+// in kVideoRows parts, to be sent one after the other: a phone takes only a few slices a picture.
 size_t h264_sps(uint8_t *out);
 size_t h264_pps(uint8_t *out);
-// Row `row` of a picture that depends on nothing. `id` changes from one such picture to the next.
+// Part `row` of a picture that depends on nothing. `id` changes from one such picture to the next.
 size_t h264_row(uint8_t *out, const uint8_t *i420, unsigned row, unsigned id);
 // The whole frame is as the one before. `number` counts the frames since the last whole picture.
 size_t h264_same(uint8_t *out, unsigned number);

@@ -98,7 +98,7 @@ async def main(binary):
     listed = await p.list_accessories_and_characteristics()
     assert [a["aid"] for a in listed] == [1, 2, 101, 102, 103, 104, 105, 106], listed
     kinds = [[s["type"].split("-")[0].lstrip("0") for s in a["services"]] for a in listed]
-    assert kinds[1] == ["3E", "7E"] and kinds[2] == ["3E", "80", "49"] and kinds[7] == ["3E", "85", "49", "49", "110"], kinds
+    assert kinds[1] == ["3E", "7E"] and kinds[2] == ["3E", "80", "49"] and kinds[7] == ["3E", "85", "49", "49", "110", "112"], kinds
     name = next(c for s in listed[2]["services"] for c in s["characteristics"] if c["iid"] == 5)
     assert name["value"] == 'Zone "1"', name
 

@@ -245,18 +245,26 @@ bool HapServer::handle_(Connection &c, Request &request, uint64_t now) {
   return this->reply_status_(c, 404, kNotThere);
 }
 
+const char *HapServer::tlv_value(size_t index, Field field) {
+  // A stream's own two stay blank in the list: they belong to the phone that watches.
+  if (field == Field::kEndpoints || field == Field::kSelected || camera_ == nullptr || index < 2 ||
+      !camera_->read(static_cast<uint8_t>(index - 1), field, nullptr, text_, sizeof(text_)))
+    return "";
+  return text_;
+}
+
 bool HapServer::accessories_(Connection &c) {
   host_.snapshot(&state_);
   Counter counter;
   JsonWriter count(counter);
-  write_accessories(count, state_, info_);
+  write_accessories(count, state_, info_, *this);
   char head[128];
   const int n = std::snprintf(head, sizeof(head), "HTTP/1.1 200 OK\r\nContent-Type: %s\r\nContent-Length: %u\r\n\r\n", kJson,
                               static_cast<unsigned>(counter.total));
   Out out(*this, c);
   out.write(head, static_cast<size_t>(n));
   JsonWriter json(out);
-  write_accessories(json, state_, info_);
+  write_accessories(json, state_, info_, *this);
   return out.flush();
 }
 

@@ -59,11 +59,16 @@ const CharDef kCameraChars[] = {
     {42, "115", Format::kTlv, PR, Field::kAudioConfig, nullptr},
     {43, "116", Format::kTlv, PR, Field::kRtpConfig, nullptr},
     {44, "117", Format::kTlv, kRead | kWrite, Field::kSelected, nullptr},
-    {45, "118", Format::kTlv, kRead | kWrite | kWriteResponse, Field::kEndpoints, nullptr},
+    {45, "118", Format::kTlv, kRead | kWrite, Field::kEndpoints, nullptr},
     {46, "120", Format::kTlv, PE, Field::kStreaming, nullptr},
     {47, "B0", Format::kUint8, PWE, Field::kCameraOn, RANGE01},
 };
 const ServiceDef kCamera = {40, "110", kCameraChars, 7, false, false};
+
+// Apple Home takes a camera only with a microphone beside it, and never asks for a picture of
+// one without. No sound is ever sent.
+const CharDef kMicChars[] = {{51, "11A", Format::kBool, PWE, Field::kMute, nullptr}};
+const ServiceDef kMic = {50, "112", kMicChars, 1, false, false};
 
 const ServiceDef *sensor_service(HomeSensor sensor) {
   switch (sensor) {
@@ -114,6 +119,7 @@ size_t accessory_services(const HomeState &state, size_t index, const ServiceDef
       if (state.can_capture)
         out[n++] = &kCapture;
       out[n++] = &kCamera;
+      out[n++] = &kMic;
     }
   }
   return n;
@@ -165,7 +171,8 @@ int field_value(const HomeState &state, size_t index, Field field) {
     case Field::kTamper: return zone.tamper ? 1 : 0;
     case Field::kBattery: return zone.battery_low ? 1 : 0;
     case Field::kBypass: return zone.bypassed ? 1 : 0;
-    case Field::kCameraOn: return 1;
+    case Field::kCameraOn:
+    case Field::kMute: return 1;
     default: return 0;
   }
 }
@@ -239,7 +246,7 @@ void write_meta(JsonWriter &json, const CharDef &def, bool type, bool perms, boo
   }
 }
 
-void write_accessories(JsonWriter &json, const HomeState &state, const AccessoryInfo &info) {
+void write_accessories(JsonWriter &json, const HomeState &state, const AccessoryInfo &info, TlvValues &tlvs) {
   json.begin_object();
   json.key("accessories");
   json.begin_array();
@@ -269,7 +276,11 @@ void write_accessories(JsonWriter &json, const HomeState &state, const Accessory
         write_meta(json, def, true, true, true);
         if ((def.perms & kRead) != 0) {
           json.key("value");
-          write_value(json, state, info, index, def);
+          if (def.format == Format::kTlv) {
+            json.str(tlvs.tlv_value(index, def.field));
+          } else {
+            write_value(json, state, info, index, def);
+          }
         }
         json.end_object();
       }
@@ -286,7 +297,7 @@ void write_accessories(JsonWriter &json, const HomeState &state, const Accessory
 uint32_t accessories_shape(const HomeState &state) {
   uint32_t hash = 2166136261U;
   auto mix = [&hash](uint32_t v) { hash = (hash ^ v) * 16777619U; };
-  mix(1);  // the version of the tables above: raise it when they change
+  mix(2);  // the version of the tables above: raise it when they change
   mix(state.can_bypass ? 1 : 0);
   mix(state.can_capture ? 1 : 0);
   for (const HomeZone &zone : state.zones) {
