@@ -75,10 +75,12 @@ class Stream:
         await self.put(self.SELECT, base64.b64encode(tlv((1, control), (2, video)) if what == 1 else tlv((1, control))).decode(), False)
 
     def receive(self, seconds):
-        """(H.264 with start codes, whole pictures, frames, sender reports)."""
+        """(H.264 with start codes, whole pictures, frames, sender reports). Of whole frames only: a
+        picture is on its way for a while, and the time can be up in the middle of one."""
         rtp, rtcp = Keys(self.key, self.salt, 0), Keys(self.key, self.salt, 3)
         ssrc = int.from_bytes(self.answer[6], "little")
         out, last, wholes, frames, reports, piece, slices = b"", None, 0, 0, 0, b"", 0
+        frame, key = b"", False
         self.sock.settimeout(0.2)
         end = time.monotonic() + seconds
         while time.monotonic() < end:
@@ -107,14 +109,14 @@ class Stream:
                 if not body[1] & 0x40:
                     continue
                 body = piece
-            wholes += body[0] & 31 == 7
-            out += b"\0\0\0\1" + body
+            key |= body[0] & 31 == 7
+            frame += b"\0\0\0\1" + body
             # What Apple's receiver turns down and FFmpeg does not: many slices, or a tiny one.
             if body[0] & 31 in (1, 5):
                 slices += 1
                 assert len(body) >= 12, f"a slice of {len(body)} bytes"
             if p[1] & 0x80:
                 assert slices == 1, f"{slices} slices in a frame"
-                slices = 0
-                frames += 1
+                out, wholes, frames = out + frame, wholes + key, frames + 1
+                slices, frame, key = 0, b"", False
         return out, wholes, frames, reports

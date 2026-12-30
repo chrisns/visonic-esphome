@@ -82,6 +82,6 @@ The decoder in the chip's ROM takes baseline JPEGs of three components, sampled 
 
 They need a Python with `tests/home/requirements.txt` (`HOME_PY`) and FFmpeg.
 
-**Seen on a real board** (an ESP32-S3 with a pretend panel, December 2026): an iPhone paired, armed and disarmed, and showed the live view, also over 5G through a home hub. Home on a Mac showed the still picture.
+**Seen on a real board** (an ESP32-S3 with a pretend panel, December 2026): an iPhone paired, armed and disarmed, bypassed a zone and put it back, and showed the live view, also over 5G through a home hub. Home on a Mac showed the still picture.
 
 **Not seen yet:** Apple Home on a board that is wired to a real panel, and a real camera's picture in it.

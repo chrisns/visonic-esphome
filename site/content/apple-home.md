@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 > [!WARNING]
-> This is new. It passes its tests with a HomeKit client, Apple's video decoder and an emulated board, but it has not yet been proven on a real board with an iPhone. Do not make it the only way to disarm your alarm.
+> This is new. It works with a real iPhone and a real board that had a pretend panel inside. It has not yet been tried on a board wired to a real panel. Do not make it the only way to disarm your alarm.
 
 ## What you get
 
