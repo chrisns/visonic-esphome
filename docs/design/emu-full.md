@@ -64,8 +64,11 @@ cloud's hello, two good HTTPS polls or more, no TLS failure, no finding, no fail
 
 At the end the panel must still hold PowerLink (never lost) and have no violation. The panel
 sends its keep-alive (`AB 03`) without asking for an answer, so its `ack_missing` rule does not
-cover it: the runner reads the panel's record and requires two keep-alives or more, each followed
-by the master's ack (one in the record's last 2 s is not counted). Zone 2 then opens and closes
+cover it: the runner reads the panel's record and requires two keep-alives or more, each answered: within 4 s the
+master owes the panel no ack at all. The panel may send another frame before the ack arrives, and an ack
+does not name its frame, so one ack for two frames fails (a keep-alive in the record's last 4 s is not
+counted). The panel's limit on the gap between two frames is 75 ms here, not 100: its clock is the
+host's, and a busy guest runs ahead of it. The board's own 150 ms are held by the native tests. Zone 2 then opens and closes
 every 7 s until 600 s of guest time.
 
 The run does not stop while a request of the mock cloud waits for its answer: stopping there would

@@ -200,6 +200,7 @@ jobs:
           path: |
             tests/emu/build*/*.log
             tests/emu/build*/*.json
+            tests/emu/build*/*.jsonl
       - if: always()
         run: make clean-esphome
 

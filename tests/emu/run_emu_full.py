@@ -86,7 +86,11 @@ TOKEN = "dummy-capture-token-0123456789"
 
 CAMERA_ZONE = 4
 # Small files, so that one picture and the clip fit the two slots and stream quickly.
-PANEL_SET = {"baud": 9600, "image_jpeg_bytes": 1500, "image_audio_bytes": 600, "image_resend_always": "false",
+# The panel's clock is this machine's, and a busy guest runs ahead of it: two frames the board sent 163 ms
+# apart by its own clock reached the panel 126 ms apart (30 Dec 2026), and one nightly run lost a frame that
+# came just under the panel's 100 ms, then waited minutes for its next login. So the panel's limit is lower
+# here. The board's own 150 ms are held on virtual time by tests/native.
+PANEL_SET = {"min_gap_ms": 75, "baud": 9600, "image_jpeg_bytes": 1500, "image_audio_bytes": 600, "image_resend_always": "false",
              "image_first_s": 0.5, "image_next_after_ack_s": 0.3}
 
 BOOT_BANNER = re.compile(r"^rst:0x", re.M)
@@ -188,33 +192,50 @@ def expected_file(index: int, kind: str, first_jpeg: bytes) -> bytes | None:
     return images.jpeg(size, CAMERA_ZONE, uid, index)
 
 
+# The master's two acknowledgements, whole: session traffic, and everything else (registry.py L08).
+ACKS = (bytes.fromhex("0d02fd0a"), bytes.fromhex("0d0243ba0a"))
+ACK_WITHIN_MS = 4000  # the panel's own ack_deadline_s
+
+
 def keepalives_answered(record: Path) -> tuple[int, int]:
     """(keep-alives the panel sent, how many the master acknowledged), from the mock panel's
     record. The panel sends its keep-alive (AB 03) without asking for an answer (reply=False), so
-    its own ack_missing rule does not cover it: an ack (0D 02 ...) must be the master's next frame,
-    before the panel's next frame.
-    A keep-alive in the record's last 2 s is not counted: the run may have ended before the ack."""
+    its own ack_missing rule does not cover it.
+    An ack does not name its frame, and the panel may send another frame before the ack of the
+    keep-alive arrives. So a keep-alive counts as answered only when the master owes the panel
+    nothing within ACK_WITHIN_MS of it: one ack for two frames leaves a debt, and fails.
+    A keep-alive in the record's last ACK_WITHIN_MS is not counted: the run may have ended before the ack."""
     try:
         rows = [json.loads(line) for line in record.read_text().splitlines() if line.strip()]
     except (OSError, ValueError):
         return 0, 0
-    frames = [r for r in rows if r.get("ch") == "panel"]
     end = max((int(r.get("t_ms", 0)) for r in rows), default=0)
-    sent = answered = 0
-    for i, r in enumerate(frames):
-        if r.get("dir") != "rx" or not str(r.get("hex", "")).startswith("0dab03") or int(r.get("t_ms", 0)) > end - 2000:
+    owed = sent = answered = 0
+    waiting: list[int] = []
+    tail = b""
+    for r in rows:
+        data = str(r.get("hex") or "")
+        if r.get("ch") != "panel" or not data:
             continue
-        sent += 1
-        # The master's frames after the keep-alive, up to the panel's next frame: an ack written
-        # after that could be for the later frame.
-        tx = ""
-        for x in frames[i + 1:i + 8]:
-            if x.get("dir") == "rx" and x.get("hex"):
-                break
-            if x.get("dir") == "tx":
-                tx += str(x.get("hex", ""))
-        if tx.startswith("0d02"):
-            answered += 1
+        now = int(r.get("t_ms", 0))
+        if r.get("dir") == "rx":
+            if data[:4] in ("0d02", "0df4"):  # an ack, and an image frame, which has acks of its own
+                continue
+            owed += 1
+            if data.startswith("0dab03") and now <= end - ACK_WITHIN_MS:
+                sent += 1
+                waiting.append(now)
+        elif r.get("dir") == "tx":
+            # The master's bytes come in pieces: an ack may be cut anywhere.
+            tail += bytes.fromhex(data)
+            while found := [(at, ack) for ack in ACKS if (at := tail.find(ack)) >= 0]:
+                at, ack = min(found)
+                tail = tail[at + len(ack):]
+                owed = max(0, owed - 1)
+                if owed == 0:
+                    answered += sum(now - t <= ACK_WITHIN_MS for t in waiting)
+                    waiting.clear()
+            tail = tail[-(max(map(len, ACKS)) - 1):]
     return sent, answered
 
 

@@ -56,7 +56,7 @@ class KeepAlive(unittest.TestCase):
                     {"t_ms": 9000, "ch": "note", "k": "control", "text": "state"}]
             self.assertEqual(full.keepalives_answered(self.record(Path(d), rows)), (2, 1))
 
-    def test_an_ack_after_the_panels_next_frame_does_not_count(self) -> None:
+    def test_one_ack_for_two_frames_leaves_a_debt(self) -> None:
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             rows = [{"t_ms": 1000, "ch": "panel", "dir": "rx", "hex": "0dab03001e00"},
@@ -66,7 +66,19 @@ class KeepAlive(unittest.TestCase):
                     {"t_ms": 2010, "ch": "panel", "dir": "tx", "hex": "0d"},
                     {"t_ms": 2011, "ch": "panel", "dir": "tx", "hex": "0243ba0a"},
                     {"t_ms": 9000, "ch": "note", "k": "control", "text": "state"}]
-            self.assertEqual(full.keepalives_answered(self.record(Path(d), rows)), (2, 1))
+            self.assertEqual(full.keepalives_answered(self.record(Path(d), rows)), (2, 0))
+
+    def test_both_acks_after_the_panels_next_frame_count_but_not_when_late(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for second, want in ((1300, 1), (5001, 0)):
+                rows = [{"t_ms": 1000, "ch": "panel", "dir": "rx", "hex": "0dab03001e00"},
+                        {"t_ms": 1050, "ch": "panel", "dir": "rx", "hex": "0da5000400"},
+                        {"t_ms": 1100, "ch": "panel", "dir": "tx", "hex": "0d0243ba"},
+                        {"t_ms": 1101, "ch": "panel", "dir": "tx", "hex": "0a"},
+                        {"t_ms": second, "ch": "panel", "dir": "tx", "hex": "0d0243ba0a"},
+                        {"t_ms": 9000, "ch": "note", "k": "control", "text": "state"}]
+                self.assertEqual(full.keepalives_answered(self.record(Path(d), rows)), (1, want))
 
     def test_the_judge_fails_a_missed_keepalive(self) -> None:
         found = {"reports": 5, "last": {"t_ms": "600000", "min_free": "200000", "largest": "100000",

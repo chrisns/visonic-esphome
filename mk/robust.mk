@@ -22,9 +22,8 @@
 #                     capture fetched over the endpoint and a cloud session with its HTTPS polls;
 #                     the jump clock pass (run_emu.py's clock) judges the settled loop gap. Both
 #                     judge resets, heap, stacks and the hub's 20 ms budget. Then a control: the
-#                     same facts against an impossible heap floor must fail. One known finding
-#                     is pinned narrowly (D1: a store write takes a hub pass over budget); the
-#                     pin fails the run when the finding goes. Timing-sensitive (CHECK_QUIET).
+#                     same facts against an impossible heap floor must fail. Any hub pass over
+#                     budget fails the run. Timing-sensitive (CHECK_QUIET).
 #                     docs/design/emu-full.md.
 
 .PHONY: lwip-model uart-model emu-net-build emu-net emu-full robust
