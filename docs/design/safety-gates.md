@@ -234,8 +234,8 @@ OTA must be encrypted) and R8 (check j: two values, not three).
 | Cloud side (G-C) | 25 | 2 |
 | Config side (G-K) | 27 | 3 |
 | Home Assistant side (G-H) | 6 | 6 |
-| New (G-N) | 24, of which 2 are retired (G-N08, G-N09) | 22, of which 20 are to be built: neither retired gate had a Python test |
-| Total | 82, of which 80 are to be built | 33, of which 31 are to be built |
+| New (G-N) | 25, of which 2 are retired (G-N08, G-N09) | 23, of which 21 are to be built: neither retired gate had a Python test |
+| Total | 83, of which 81 are to be built | 34, of which 32 are to be built |
 
 The counts are checked by `grep` over this file. The thirteen build checks of section 5 are one
 gate (G-N18). The three config gates with no Python test are G-K01b, G-K01f and G-K01h: the code is

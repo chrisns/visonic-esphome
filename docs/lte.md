@@ -12,7 +12,7 @@ This file is for someone who changes the code.
 | `components/visonic_core/vc_lte_guard.h/.cpp` | what may cross the LTE link, packet by packet, and the resolver's messages |
 | `components/visonic_core/vc_cloud_side.cpp` | feeds the policy once per tick and moves the cloud link and the HTTPS jobs when the answer changes |
 | `components/visonic/va_lte.h/.cpp` | `LteLink`: the policy's `BearerPort` on ESPHome's `modem:`; puts the guard on the PPP interface, looks the cloud's name up over LTE, probes Wi-Fi, counts bytes and drops |
-| `components/visonic/va_tcp.h/.cpp`, `va_https_esp32.cpp` | bind each connection to the chosen interface |
+| `components/visonic/va_tcp.h/.cpp`, `va_https.cpp` | tie each connection to the chosen interface |
 | `components/visonic/visonic_hub.cpp` | the update trial (`update_needs_panel`) |
 | `components/visonic/__init__.py` | the options, and the build rules R24 and R25 |
 | `examples/common/lte-modem.yaml` | the modem's own device in Home Assistant. YAML only: no component code |
