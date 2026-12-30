@@ -236,7 +236,11 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: brew install llvm@22 ffmpeg && pip install "esphome==$ESPHOME_VERSION"
       - name: A HomeKit controller, apart from ESPHome's own packages
-        run: python3 -m venv "$RUNNER_TEMP/hap" && "$RUNNER_TEMP/hap/bin/pip" install -q -r tests/home/requirements.txt "esphome==$ESPHOME_VERSION"
+        # ESPHome pins its own cryptography, so only its aioesphomeapi goes in here, at the version it installed.
+        run: |
+          api=$(python3 -m pip freeze | grep '^aioesphomeapi==')
+          python3 -m venv "$RUNNER_TEMP/hap"
+          "$RUNNER_TEMP/hap/bin/pip" install -q -r tests/home/requirements.txt "$api"
       - name: make home-san home-component
         run: make home-san home-component HOME_PY="$RUNNER_TEMP/hap/bin/python"
         env:
