@@ -26,10 +26,18 @@ def pattern(zone, drawing):
     return bytes(16 + (i * 7 + i // 320 * 13 + drawing * 31 + zone) % 220 for i in range(320 * 240 * 3 // 2))
 
 
+# macOS prints this in a virtual machine, such as GitHub's: no picture scaler there. Decoding goes on.
+NO_SCALER = "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver"
+
+
+def complaints(stderr):
+    return [line for line in stderr.decode(errors="replace").splitlines() if line.strip() and line.strip() != NO_SCALER]
+
+
 def decode(h264, *how):
     r = subprocess.run(["ffmpeg", "-v", "error", *how, "-f", "h264", "-i", "-", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-"],
                        input=h264, capture_output=True, timeout=60, check=False)
-    assert r.returncode == 0 and not r.stderr, r.stderr.decode()[-1500:]
+    assert r.returncode == 0 and not complaints(r.stderr), (r.returncode, r.stderr.decode(errors="replace")[-1500:])
     size = 320 * 240 * 3 // 2
     assert len(r.stdout) % size == 0 and r.stdout
     return [r.stdout[i:i + size] for i in range(0, len(r.stdout), size)]
