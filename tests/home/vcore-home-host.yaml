@@ -55,7 +55,7 @@ visonic:
     allow_siren: false
     allow_capture_request: true
   apple_home:
-    setup_code: "031-45-154"
+    setup_code: "dummy-setup-code"  # build.sh puts the one of dummy_secrets.sh here
     port: ${home_port}
     allow_arm: true
     allow_disarm: true
@@ -63,7 +63,7 @@ visonic:
     allow_capture_request: true
     allow_pictures: true
   web:
-    password: "correct horse battery"
+    password: "dummy-page-password"
     port: ${web_port}
     allow_arm: true
     allow_disarm: true

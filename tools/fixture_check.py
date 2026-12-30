@@ -628,7 +628,7 @@ def check_jsonl(ctx: Context, text: str) -> Iterator[Finding]:
 _YAML_LINE = re.compile(r"^\s*(?:-\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*?)\s*$")
 YAML_RULES = {"user_code": FIELD_RULES["user_code"], "download_code": FIELD_RULES["download_code"], "panel_id": _one_of([PANEL_ID], "a panel id"),
               "account": _account, "encryption_key": _aes_key, "token": _dummy, "key": _dummy, "password": _dummy, "ssid": _dummy,
-              "ap_password": _dummy, "host": _host}
+              "ap_password": _dummy, "setup_code": _dummy, "host": _host}
 _YAML_CONTAINERS = {"key": ("api", "encryption", "ota"), "password": ("wifi", "ota", "ap", "api", "esphome", "web_server", "auth"), "host": ("cloud", "visonic"),
                     "token": ("endpoint", "captures")}
 

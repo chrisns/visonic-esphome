@@ -30,7 +30,10 @@ case "${1:-}" in
   host)
     [ -f ../ha6b/build/deps/ArduinoJson/ArduinoJson.h ] || ../ha6b/build_host.sh
     mkdir -p ../esphome/build
-    sed -e "s|path: ../../components|path: ../../../components|" -e "s|deps: /nonexistent|deps: $repo/tests/ha6b/build/deps|" \
+    dummy() { sed -n "s/^$1|[a-z_]*|\"\([^\"]*\)\".*/\1/p" ../esphome/dummy_secrets.sh; }
+    code=$(dummy vcore_setup_code) password=$(dummy vcore_web_password)
+    [ -n "$code" ] && [ -n "$password" ]
+    sed -e "s|dummy-setup-code|$code|" -e "s|dummy-page-password|$password|" -e "s|path: ../../components|path: ../../../components|" -e "s|deps: /nonexistent|deps: $repo/tests/ha6b/build/deps|" \
       vcore-home-host.yaml > ../esphome/build/vcore-home-host.yaml
     ../esphome/esphome.sh compile build/vcore-home-host.yaml > "$here/build/compile.log" 2>&1 || {
       grep -E "error|Error" "$here/build/compile.log" | head -40; tail -20 "$here/build/compile.log"; exit 1; }

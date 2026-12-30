@@ -659,15 +659,16 @@ VT_TEST(dump_zone_lines_are_shown) {
     z->bypass = zone == 40;
     z->low_battery = zone == 40;
     z->missing = zone == 3 ? vcore::Tri::kTrue : vcore::Tri::kFalse;
+    z->device_type = zone == 3 ? 0x2A : zone == 9 ? 0x01 : 0x14;  // a contact, a motion sensor, a type nobody knows
   }
   rig.link.model.refresh(rig.now);
   VT_CHECK(rig.link.model.view().zone_list_read);
   const std::string dump = fetch(rig, 1024);
   VT_CHECK(dump.find("<line too long") == std::string::npos);
-  VT_CHECK(dump.find("\nzone 3: shape=unknown sensor=unknown flags=known,missing,trouble\n") != std::string::npos);
+  VT_CHECK(dump.find("\nzone 3: shape=unknown sensor=magnet flags=known,missing,trouble\n") != std::string::npos);
   VT_CHECK(dump.find("\napple_home.allow: arm bypass\n") != std::string::npos);
   VT_CHECK(dump.find("\nweb.allow: nothing\n") != std::string::npos);
-  VT_CHECK(dump.find("\nzone 9: shape=unknown sensor=unknown flags=known,open\n") != std::string::npos);
+  VT_CHECK(dump.find("\nzone 9: shape=unknown sensor=motion flags=known,open\n") != std::string::npos);
   VT_CHECK(dump.find("\nzone 40: shape=unknown sensor=unknown flags=known,bypassed,battery_low\n") != std::string::npos);
   VT_CHECK(clean(dump));
 }
