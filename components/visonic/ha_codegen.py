@@ -51,6 +51,7 @@ CONF_ENTITIES = "entities"
 CONF_TRIGGER_PULSE = "trigger_pulse"
 CONF_TRIGGER_HOLD = "trigger_hold"
 CONF_OVERRIDES = "overrides"
+CONF_NAMES = "names"
 CONF_BACKPRESSURE = "backpressure"
 CONF_REQUEST_QUEUE = "request_queue"
 CONF_FETCH_HOLD = "fetch_hold"
@@ -209,6 +210,20 @@ def _device_class(value):
     return binary_sensor.validate_device_class(value)
 
 
+def _zone_name(value):
+    """A zone's name in Apple Home. Apple's own rule for names (letters, digits, spaces and
+    apostrophes, with a letter or digit at each end): Home may drop a name that breaks it."""
+    value = cv.string_strict(value)
+    if len(value.encode()) > 39:
+        raise cv.Invalid("a zone's name has 39 bytes at most")
+    if not all(c.isalnum() or c in " '\u2019" for c in value) or not value or not (value[0].isalnum() and value[-1].isalnum()):
+        raise cv.Invalid(
+            "a zone's name has letters, digits, spaces and apostrophes only, and starts and ends "
+            "with a letter or a digit: Apple Home may drop any other"
+        )
+    return value
+
+
 ZONE_OVERRIDE = cv.Schema(
     {
         cv.Optional(CONF_DEVICE_CLASS): _device_class,
@@ -316,6 +331,9 @@ ZONE_OPTIONS = {
     # sub-device on their hash): never rename.
     cv.Optional("sub_devices", default=False): cv.boolean,
     cv.Optional(CONF_OVERRIDES, default={}): cv.Schema({cv.int_range(min=1, max=64): ZONE_OVERRIDE}),
+    # What Apple Home and the board's page call a zone, in place of the panel's own location
+    # name. Home Assistant's names stay as they are: they are identity there.
+    cv.Optional(CONF_NAMES, default={}): cv.Schema({cv.int_range(min=1, max=64): _zone_name}),
 }
 # None of the three reaches the firmware. What it does is fixed: say so, and refuse the line.
 CAPTURE_OPTIONS = {
@@ -383,6 +401,18 @@ def block_rules(config):
                 f"visonic: zones.overrides names slot {slot}, and zones.slots is {slots}",
                 path=["zones", CONF_OVERRIDES],
             )
+    for slot in zones[CONF_NAMES]:
+        if slot > slots:
+            raise cv.Invalid(
+                f"visonic: zones.names names slot {slot}, and zones.slots is {slots}",
+                path=["zones", CONF_NAMES],
+            )
+    if zones[CONF_NAMES] and "apple_home" not in config and "web" not in config:
+        raise cv.Invalid(
+            "visonic: zones.names is read by apple_home and web only, and this build has neither. "
+            "Rename a zone's device in Home Assistant instead",
+            path=["zones", CONF_NAMES],
+        )
     if not ha_built():
         _no_surface(config)
     engine = config["config"]

@@ -45,6 +45,11 @@ class HomeLink final : public vhome::HomeHost, public vhome::WebHost, public vho
                        public vhome::PictureSource {
  public:
   void configure(const HomeOptions &options) { options_ = options; }
+  // `name` is a string of the build (zones.names). It goes before the panel's own.
+  void set_zone_name(uint8_t zone, const char *name) {
+    if (zone >= 1 && zone <= vcore::kZoneSlots)
+      names_[zone - 1] = name;
+  }
 
   // ---- the loop thread
   void setup(HaSurface *ha);
@@ -105,6 +110,7 @@ class HomeLink final : public vhome::HomeHost, public vhome::WebHost, public vho
   void do_web_(vcore::ms_t now);
 
   HomeOptions options_{};
+  const char *names_[vcore::kZoneSlots]{};  // zones.names, nullptr: none given
   HaSurface *ha_{nullptr};
 
   // ---- the loop thread's own

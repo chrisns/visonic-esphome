@@ -24,3 +24,7 @@ visonic:
     enabled: true
     allow_write: true
     allow_enrol: false
+  zones:
+    names:
+      1: Front Door
+      7: Robin's Window

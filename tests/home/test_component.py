@@ -32,6 +32,14 @@ node.API_PORT = API
 ZONES = {"VCORE_FAKE_ZONES": "1=magnet,2=motion,3=smoke,6=camera,7=repeater"}
 
 
+ZONE_1 = "Robin's Café Window"  # zones.names in the YAML: an apostrophe and a letter of two bytes
+
+
+def short(kind):
+    """0000003E-0000-1000-8000-0026BB765291 or 3E: 3E."""
+    return kind.split("-")[0].lstrip("0")
+
+
 async def until(what, check, seconds=15):
     begun = time.monotonic()
     end = begun + seconds
@@ -78,6 +86,11 @@ async def run(n, api):
     v = Values(p)
     listed = await p.list_accessories_and_characteristics()
     assert [a["aid"] for a in listed] == [1, 2, 101, 102, 103, 106], [a["aid"] for a in listed]
+    # zones.names goes before the panel's own name, and a zone without one keeps that.
+    names = {a["aid"]: next(c["value"] for s in a["services"] for c in s["characteristics"] if short(c["type"]) == "23") for a in listed}
+    assert names[101] == ZONE_1, names
+    assert names[102] != ZONE_1 and names[102], names
+    print("  names:", names)
     await p.subscribe([NOW, WANT, (101, 11), (102, 11), (103, 11), (101, 21)])
 
     # Arm and disarm, with the origin told apart from Home Assistant's.
@@ -118,6 +131,7 @@ async def run(n, api):
         return answer
 
     await until("bypassed", lambda: bypassed(True))
+    assert [z["name"] for z in (await web("state"))["zones"]][0] == ZONE_1
     await web("set_bypass", zone=1, bypass=False)
     await until("not bypassed", lambda: bypassed(False))
 

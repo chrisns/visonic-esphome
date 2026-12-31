@@ -154,6 +154,7 @@ Columns: type, default, whether it could be a runtime entity, validation, build-
 | `zones.trigger_pulse` | bool | false | no | refused when written, any value | not built. It would show `Zone NN` as a pulse on trigger-only slots (`ha-surface.md` section 5.3), but every enrolled slot's shape is `unknown` on purpose (`ha-surface.md` section 5.3, as built), so no slot would ever pulse |
 | `zones.trigger_hold` | duration | 120 s | could be a number entity later | refused when written, any value | not built: read only with `trigger_pulse`. 120 s was the default of the old `motion_off_delay` |
 | `zones.device_class` | a binary sensor device class, or `auto` | `window` | no | a class ESPHome knows | `auto` is a build error until the Phase 6 test of `ha-surface.md` section 3.3 passes |
+| `zones.names` | map of slot number to a name | empty | no | slot within `zones.slots`; 39 bytes, letters, digits, spaces and apostrophes; needs `apple_home:` or `web:` | the zone's name in Apple Home and on the page, before the panel's own |
 | `zones.overrides` | map of slot number to `{device_class, disabled_by_default}` | empty | no | slot within `zones.slots` | per-slot device class of `Zone NN` |
 
 ### 3.4 `home_assistant:` (command gates)

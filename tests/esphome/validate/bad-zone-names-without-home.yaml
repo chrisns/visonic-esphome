@@ -1,0 +1,8 @@
+# EXPECT: zones.names is read by apple_home and web only
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    names:
+      4: Shed

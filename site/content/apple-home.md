@@ -73,6 +73,20 @@ Both blocks go inside `visonic:`. Every flag has to be written out, as in the re
 
 These flags are separate from Home Assistant's. One never opens the other.
 
+## Names
+
+Apple Home shows each zone by the location name it has in the panel, such as "Kitchen", or as "Zone 7" when there is none. Many zones often share a location, so give them names of your own before you pair:
+
+```yaml
+visonic:
+  zones:
+    names:
+      1: Front Door
+      7: Kitchen Door
+```
+
+Use letters, digits, spaces and apostrophes. Apple Home reads the names when it pairs. After that, change a name in Apple Home itself: it may ignore a new one from the board. Home Assistant's names are not touched.
+
 ## What stays in the YAML
 
 The page changes the settings **of the panel**. Settings of the board stay in the YAML and need a new build: Wi-Fi, the panel's codes, the setup code, the page's password and every `allow_` flag. That is on purpose: a flag that a web page could turn on would protect nothing.

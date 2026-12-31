@@ -46,6 +46,8 @@ visonic:
     entities: [state, trigger, battery_low, trouble, tamper]
     overrides:
       3: {device_class: door}
+    names:
+      1: Robin's Café Window
   home_assistant:
     allow_arm: true
     allow_disarm: true

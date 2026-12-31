@@ -40,6 +40,7 @@ class VisonicHub : public Component {
   void set_ha(HaSurface *ha) { this->ha_ = ha; }
 #ifdef USE_VISONIC_HOME
   void set_home(const HomeOptions &options) { this->home_.configure(options); }
+  void set_zone_name(uint8_t zone, const char *name) { this->home_.set_zone_name(zone, name); }
 #endif
 #else
   // After the UART and the network components, before nothing in particular.

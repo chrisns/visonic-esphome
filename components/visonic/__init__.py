@@ -1828,6 +1828,8 @@ async def to_code(config):
             )],
         )  # fmt: skip
         cg.add(var.set_home(cg.RawExpression(f"visonic::HomeOptions{{{', '.join(str(v) for v in values)}}}")))
+        for zone, name in config[CONF_ZONES][ha_codegen.CONF_NAMES].items():
+            cg.add(var.set_zone_name(zone, name))
 
     _write_generated(config)
     await ha_codegen.to_code(var, config)
