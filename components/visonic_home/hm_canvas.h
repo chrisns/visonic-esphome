@@ -16,7 +16,8 @@ class Canvas {
   unsigned shift() const { return shift_; }
   // A block as the decoder made it: inclusive edges, 3 bytes a pixel.
   void block(unsigned left, unsigned top, unsigned right, unsigned bottom, const uint8_t *rgb);
-  // Digits, A D E G H I M N O R S U W Y and spaces, white on black, bottom left.
+  // Digits, A C D E G H I M N O R S T U W Y, - : and spaces, white on black, bottom left. 26
+  // letters fit.
   void caption(const char *text);
 
  private:
@@ -25,7 +26,9 @@ class Canvas {
   unsigned shift_ = 0, times_ = 1, x_ = 0, y_ = 0;
 };
 
-// "NOW", "5 MIN AGO", "3 HOURS AGO", "2 DAYS AGO". `cap` of 16 is enough.
+// "2026-12-31 11:03:50 UTC". `cap` of 24 is enough.
+void stamp_text(int64_t unix_s, char *out, size_t cap);
+// For a board that does not know the time: "NOW", "5 MIN AGO", "3 HOURS AGO", "2 DAYS AGO". `cap` of 16 is enough.
 void age_text(uint64_t age_ms, char *out, size_t cap);
 
 }  // namespace vhome

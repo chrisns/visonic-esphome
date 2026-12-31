@@ -162,6 +162,7 @@ class HaSurface final : public EntitySink, public EventSink, public ResponseSink
   }
   // The wall clock: the `time` of the panel and alarm events.
   void set_clock(vcore::Clock *clock) { clock_ = clock; }
+  vcore::WallTime wall() const { return clock_ != nullptr ? clock_->wall() : vcore::WallTime{}; }
 
   // ---- the hub
   void setup(vcore::Store &store, vcore::ms_t now, uint32_t random);

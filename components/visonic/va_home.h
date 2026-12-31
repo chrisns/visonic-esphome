@@ -89,6 +89,7 @@ class HomeLink final : public vhome::HomeHost, public vhome::WebHost, public vho
     uint8_t *data = nullptr;
     uint32_t size = 0, cap = 0;
     vcore::ms_t at = 0;   // when it came
+    int64_t unix_s = 0;   // the same in UTC, 0 while this board does not know the time
     bool in_use = false;  // the task is sending it
   };
   struct Args {

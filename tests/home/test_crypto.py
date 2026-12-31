@@ -5,6 +5,7 @@ other implementations: Python's integers, cryptography and aiohomekit.
 """
 
 import ctypes,os,sys,hashlib,base64
+from datetime import datetime,timezone
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives import hashes
@@ -46,4 +47,12 @@ for n in range(0,40):
 u=B(21);L.uri(SETUP_CODE.encode(),2,b'ABCD',u);t=u.value.decode();p=int(t[7:16],36)
 assert t[16:]=='ABCD' and p&(2**27-1)==3145154 and p>>27&15==2 and p>>31&255==2
 assert [L.code_ok(c) for c in (SETUP_CODE.encode(),b'111-11-111',b'123-45-678',b'03145154')]==[1,0,0,0]
+# What is written on a picture: the time in UTC, whole, every letter of it drawn, inside the frame.
+for at in (0,951782400,1798715030,4102444799):
+    o=B(24);L.stamp(ctypes.c_int64(at),o,sz(24));want=datetime.fromtimestamp(at,timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+    assert o.value.decode()==want,(o.value,want)
+    f=B(320*240*3//2);L.caption(o.value,f)
+    rows=[f.raw[y*320:y*320+320] for y in range(240)]
+    assert 4+len(want)*12<=320 and all(set(r)=={40} for r in rows[:218])
+    for i,c in enumerate(want): assert (c==' ')==(not any(235 in r[4+i*12:16+i*12] for r in rows[218:])),(c,want)
 print('crypto: ok')

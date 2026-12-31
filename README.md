@@ -46,7 +46,7 @@ The [install page](https://chrisns.github.io/visonic-esphome/install.html) has e
 
 ## Apple Home, with or without Home Assistant
 
-The board can be an Apple Home accessory by itself: arm, disarm, sensors, bypass and camera pictures. A page on the board does the rest, including the panel's settings. New: it runs on my real panel, where sensors, bypass and camera pictures work in Apple Home. I have not armed the real panel from Apple Home yet, nor used the page on it. Start from [`examples/visonic-standalone.yaml`](examples/visonic-standalone.yaml) and the [Apple Home page](https://chrisns.github.io/visonic-esphome/apple-home.html).
+The board can be an Apple Home accessory by itself: arm, disarm, sensors, bypass and camera pictures. A page on the board does the rest, including the panel's settings. New: it runs on my real panel, where arming to home, disarming, sensors, bypass and camera pictures work in Apple Home. I have not used the page on it yet. Start from [`examples/visonic-standalone.yaml`](examples/visonic-standalone.yaml) and the [Apple Home page](https://chrisns.github.io/visonic-esphome/apple-home.html).
 
 ## LTE backup
 
