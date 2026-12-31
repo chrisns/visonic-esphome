@@ -361,6 +361,19 @@ VT_TEST(the_arm_action_changes_mode_while_armed) {
   VT_CHECK(rig.rec.alarm_value == acp::kArmedAway);
 }
 
+// The panel's last state is old: the switch still works, as the desk asks for a fresh one
+// (31 Dec 2026, found from Apple Home on a real panel).
+VT_TEST(bypass_switch_works_on_an_old_state) {
+  Rig rig;
+  rig.boot_disarmed();
+  rig.panel.edit().disarmed_idle_fresh = false;
+  rig.panel.edit().disarmed_idle_stale = true;
+  rig.surface.bypass_switch(2, true, rig.now);
+  rig.run(1000);
+  VT_CHECK(rig.rec.texts[static_cast<size_t>(Ent::kLastCommand)] == "ha_entity:bypass_on:ok");
+  VT_CHECK(rig.rec.bypass[2] == 2);
+}
+
 VT_TEST(bypass_switch_snaps_back_when_refused) {
   Rig rig;
   rig.boot_disarmed();

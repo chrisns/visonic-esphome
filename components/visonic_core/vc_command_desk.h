@@ -68,6 +68,9 @@ class CommandListener {
 class CommandDesk {
  public:
   static constexpr size_t kPending = 8;
+  // How long a bypass waits for the panel to say again that it is disarmed. Under the 10 s
+  // that Apple Home shows a command as taken (hm_home.h).
+  static constexpr ms_t kStateWaitMs = 8000;
 
   CommandDesk(PanelModel &model, const CommandFlags &flags) : model_(model), flags_(flags) {}
 
@@ -79,23 +82,34 @@ class CommandDesk {
   // `done` is called once, later, after the listener.
   Ticket submit(const CommandRequest &request, CommandDone done, Outcome *refused);
 
+  // Once per loop pass, after the model's view was refreshed. A bypass that waits for a fresh
+  // state goes to the panel here, or is refused.
+  void tick(ms_t now);
+
   // Commands in hand.
   size_t pending() const;
 
  private:
   struct Entry {
-    Ticket ticket = 0;
+    Ticket ticket = 0;  // what the caller holds
+    Ticket model = 0;   // the model's own, 0 while the command waits for a fresh state
     CommandRequest request{};
     CommandDone done{};
+    ms_t until = 0;     // the end of the wait, 0 until the first tick
   };
+  // The tickets the desk gives out itself, to a command that waits: never one of the model's.
+  static constexpr Ticket kWaitingMark = 0x80000000U;
+  Entry *waiting_();
   static void completed_(void *ctx, Ticket ticket, Outcome outcome);
   void finish_(Ticket ticket, Outcome outcome);
+  void end_(Entry &entry, Outcome outcome);
   void tell_(const CommandRequest &request, Outcome outcome);
 
   PanelModel &model_;
   CommandFlags flags_;
   CommandListener *listener_ = nullptr;
   Entry pending_[kPending]{};
+  Ticket next_waiting_ = 0;
 };
 
 }  // namespace vcore

@@ -33,6 +33,10 @@ class StubModel final : public vcore::PanelModel {
     done_ = done;
     return ticket_ = next_++;
   }
+  bool request_state(vcore::ms_t) override {
+    asked++;
+    return can_ask;
+  }
   vcore::CaptureQueued capture_queued(vcore::Ticket) const override { return vcore::CaptureQueued::kSent; }
   void answer(Outcome outcome) {
     if (done_.fn != nullptr)
@@ -43,6 +47,8 @@ class StubModel final : public vcore::PanelModel {
   vcore::ZoneTableRecord list_{};
   CommandRequest last{};
   unsigned calls = 0;
+  unsigned asked = 0;
+  bool can_ask = true;
   Outcome refuse = Outcome::kOk;
 
  private:
@@ -346,4 +352,97 @@ VT_TEST(command_desk_tells_the_listener_once_and_keeps_tickets) {
   VT_CHECK(desk.submit(CommandRequest{Origin::kHaAction, Command::kDisarm, 0, 0}, vcore::CommandDone{}, &refused) == 0);
   VT_CHECK(refused == Outcome::kQueueFull);
   VT_CHECK(desk.pending() == vcore::CommandDesk::kPending);
+}
+
+// A panel that reports every quarter of a minute, as the real one does (31 Dec 2026: two
+// presses in three were refused as not_disarmed on a disarmed panel). The desk asks for a
+// fresh state and judges again; it never acts on the old one.
+VT_TEST(gate_h03_bypass_on_an_old_state_asks_the_panel_first) {
+  if (vcore::kObserver)
+    return;
+  struct Answer {
+    vcore::Ticket ticket = 0;
+    Outcome outcome = Outcome::kInternal;
+    unsigned told = 0;
+  };
+  const auto done = [](void *ctx, vcore::Ticket ticket, Outcome outcome) {
+    auto *a = static_cast<Answer *>(ctx);
+    *a = Answer{ticket, outcome, a->told + 1};
+  };
+  CommandFlags flags = none();
+  flags.ha_bypass = flags.ha_disarm = true;
+  PanelView old = up(PanelWord::kDisarmed);
+  old.disarmed_idle_fresh = false;
+  old.disarmed_idle_stale = true;
+  const CommandRequest on{Origin::kHaAction, Command::kBypassOn, 5, 0};
+  const CommandRequest off{Origin::kHaAction, Command::kBypassOff, 5, 0};
+  Outcome refused = Outcome::kOk;
+
+  {  // The panel answers disarmed: sent once, then answered with the caller's own ticket.
+    StubModel model;
+    model.view_ = old;
+    vcore::CommandDesk desk(model, flags);
+    Listener listener;
+    desk.set_listener(&listener);
+    Answer answer;
+    const vcore::Ticket ticket = desk.submit(on, vcore::CommandDone{done, &answer}, &refused);
+    VT_CHECK(ticket != 0 && listener.told == 0);
+    desk.tick(1000);
+    desk.tick(1500);
+    VT_CHECK(model.asked == 2 && model.calls == 0 && desk.pending() == 1);
+    // The next one waits behind it, though its own state is fresh.
+    model.view_ = up(PanelWord::kDisarmed);
+    Answer second;
+    const vcore::Ticket next = desk.submit(off, vcore::CommandDone{done, &second}, &refused);
+    VT_CHECK(next != 0 && next != ticket && model.calls == 0);
+    desk.tick(2000);
+    VT_CHECK(model.calls == 1 && model.last.command == Command::kBypassOn && answer.told == 0);
+    // One at a time: the panel side is busy until the first is answered.
+    model.refuse = Outcome::kBusy;
+    desk.tick(2100);
+    VT_CHECK(second.told == 0);
+    model.refuse = Outcome::kOk;
+    model.answer(Outcome::kOk);
+    VT_CHECK(answer.told == 1 && answer.ticket == ticket && answer.outcome == Outcome::kOk);
+    desk.tick(2200);
+    VT_CHECK(model.calls == 2 && model.last.command == Command::kBypassOff);
+    model.answer(Outcome::kDenied);
+    VT_CHECK(second.told == 1 && second.ticket == next && second.outcome == Outcome::kDenied);
+    VT_CHECK(listener.told == 2 && desk.pending() == 0);
+  }
+  {  // The panel answers armed: refused, and nothing was sent.
+    StubModel model;
+    model.view_ = old;
+    vcore::CommandDesk desk(model, flags);
+    Answer answer;
+    VT_CHECK(desk.submit(on, vcore::CommandDone{done, &answer}, &refused) != 0);
+    desk.tick(1000);
+    model.view_ = up(PanelWord::kArmedAway);
+    desk.tick(1100);
+    VT_CHECK(answer.told == 1 && answer.outcome == Outcome::kNotDisarmed && model.calls == 0 && desk.pending() == 0);
+  }
+  {  // The panel does not answer: refused at the end of the wait, not before and not later.
+    StubModel model;
+    model.view_ = old;
+    vcore::CommandDesk desk(model, flags);
+    Answer answer;
+    VT_CHECK(desk.submit(on, vcore::CommandDone{done, &answer}, &refused) != 0);
+    desk.tick(1000);
+    desk.tick(1000 + vcore::CommandDesk::kStateWaitMs - 1);
+    VT_CHECK(answer.told == 0);
+    desk.tick(1000 + vcore::CommandDesk::kStateWaitMs);
+    VT_CHECK(answer.told == 1 && answer.outcome == Outcome::kNotReady && model.calls == 0 && desk.pending() == 0);
+  }
+  {  // Only a bypass waits, and only on a state that is old: every other refusal is at once.
+    StubModel model;
+    model.view_ = up(PanelWord::kArmedAway);
+    vcore::CommandDesk desk(model, flags);
+    VT_CHECK(desk.submit(on, vcore::CommandDone{}, &refused) == 0 && refused == Outcome::kNotDisarmed);
+    model.view_ = old;
+    VT_CHECK(desk.submit(CommandRequest{Origin::kHaAction, Command::kDisarm, 0, 0}, vcore::CommandDone{}, &refused) != 0);
+    VT_CHECK(model.calls == 1 && model.asked == 0);
+    // Without its flag it is refused before anything is asked.
+    vcore::CommandDesk shut(model, none());
+    VT_CHECK(shut.submit(on, vcore::CommandDone{}, &refused) == 0 && refused == Outcome::kGateOff && model.asked == 0);
+  }
 }

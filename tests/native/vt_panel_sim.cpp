@@ -261,6 +261,8 @@ void PanelSim::frame_from_master(vcore::ByteView f) {
       ack(t, true);
       if (f.size > 3 && f[2] == 0x00 && f[3] == 0x41)
         baud_commands++;
+      if (f.size > 3 && (f[2] == 0x00 || f[2] == 0x04) && f[3] == 0x19)
+        bypasses++;
       if (f.size > 10 && f[2] == 0x01 && f[3] == 0x17) {
         for (size_t i = 10; i + 3 < f.size; i++) {
           if (f[i] == 0x24)

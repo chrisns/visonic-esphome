@@ -50,6 +50,7 @@ MUTANTS = [
      "    case LineHold::kParked:\n      return Outcome::kBusy;", "    case LineHold::kParked:\n      break;", "G-H06"),
     ("h03_bypass_while_armed", CORE / "vc_command_desk.cpp",
      "    if (!view.disarmed_idle_fresh)\n      return Outcome::kNotDisarmed;\n", "", "G-H03"),
+    ("h03_a_waiting_bypass_is_never_judged", SURFACE / "vh_surface.cpp", "  desk_.tick(now);\n", "", "G-H03"),
     ("n23_capture_without_flag", CORE / "vc_command_desk.cpp",
      "return ha ? flags.ha_capture : true;", "return true;", "G-N23"),
     ("unknown_value_is_disarmed", SURFACE / "vh_rules.h",

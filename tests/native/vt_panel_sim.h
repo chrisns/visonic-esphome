@@ -58,6 +58,7 @@ class PanelSim final : public vcore::SerialPort {
   int ab_plain = 0;      // AB frames with the ordinary checksum
   int arms = 0;
   int disarms = 0;
+  int bypasses = 0;        // B0 00 19 and B0 04 19 frames heard
   int time_writes = 0;
   int baud_commands = 0;    // B0 00 41 frames heard: the master's set-baud (PM_SETBAUD)
   int openclose_asked = 0;  // review 3: B0 requests that list ZONE_OPENCLOSE (0x18, poll set 2)

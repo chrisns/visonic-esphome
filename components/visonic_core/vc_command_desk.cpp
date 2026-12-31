@@ -130,6 +130,8 @@ static bool mode_change_allowed(Origin origin, const CommandFlags &flags) {
   return flags.ha_arm && flags.ha_disarm;
 }
 
+static bool is_bypass(Command command) { return command == Command::kBypassOn || command == Command::kBypassOff; }
+
 static bool zone_number(uint8_t zone) { return zone >= 1 && zone <= kZoneSlots; }
 
 Outcome judge_command(const CommandRequest &request, const CommandFlags &flags, const PanelView &view) {
@@ -178,7 +180,7 @@ Outcome judge_command(const CommandRequest &request, const CommandFlags &flags, 
 
   // G-H03: bypass needs the panel's own bypass setting, which only the start-up download
   // gives, and a positively disarmed panel.
-  if (request.command == Command::kBypassOn || request.command == Command::kBypassOff) {
+  if (is_bypass(request.command)) {
     if (!view.startup_download_done)
       return Outcome::kNotReady;
     if (!view.disarmed_idle_fresh)
@@ -191,8 +193,15 @@ Outcome judge_command(const CommandRequest &request, const CommandFlags &flags, 
 
 Ticket CommandDesk::submit(const CommandRequest &request, CommandDone done, Outcome *refused) {
   Outcome verdict = judge_command(request, flags_, model_.view());
+  // The panel reports its state only every quarter of a minute or so, and G-H03 wants one no
+  // older than kStateFreshMs. An old state that reads disarmed is not a reason to refuse, and
+  // not good enough to act on: ask the panel, and judge again when it answers (tick). While
+  // one waits, the next bypass waits behind it, so that two never change places.
+  const bool wait = is_bypass(request.command) &&
+                    ((verdict == Outcome::kNotDisarmed && model_.view().disarmed_idle_stale) ||
+                     (verdict == Outcome::kOk && waiting_() != nullptr));
   Entry *slot = nullptr;
-  if (verdict == Outcome::kOk) {
+  if (verdict == Outcome::kOk || wait) {
     for (Entry &entry : pending_) {
       if (entry.ticket == 0) {
         slot = &entry;
@@ -203,12 +212,15 @@ Ticket CommandDesk::submit(const CommandRequest &request, CommandDone done, Outc
       verdict = Outcome::kQueueFull;
   }
   Ticket ticket = 0;
+  if (wait && slot != nullptr) {
+    next_waiting_ = (next_waiting_ + 1) & ~kWaitingMark;
+    *slot = Entry{kWaitingMark | next_waiting_, 0, request, done, 0};
+    return slot->ticket;
+  }
   if (verdict == Outcome::kOk) {
     ticket = model_.submit(request, CommandDone{&CommandDesk::completed_, this}, &verdict);
     if (ticket != 0) {
-      slot->ticket = ticket;
-      slot->request = request;
-      slot->done = done;
+      *slot = Entry{ticket, ticket, request, done, 0};
       return ticket;
     }
     if (verdict == Outcome::kOk)
@@ -218,6 +230,44 @@ Ticket CommandDesk::submit(const CommandRequest &request, CommandDone done, Outc
     *refused = verdict;
   tell_(request, verdict);
   return 0;
+}
+
+// The command that has waited longest, or none.
+CommandDesk::Entry *CommandDesk::waiting_() {
+  Entry *first = nullptr;
+  for (Entry &entry : pending_) {
+    if (entry.ticket != 0 && entry.model == 0 && (first == nullptr || entry.ticket < first->ticket))
+      first = &entry;
+  }
+  return first;
+}
+
+void CommandDesk::tick(ms_t now) {
+  for (Entry &entry : pending_) {
+    if (entry.ticket != 0 && entry.model == 0 && entry.until == 0)
+      entry.until = now + kStateWaitMs;
+  }
+  Entry *entry = waiting_();
+  if (entry == nullptr)
+    return;
+  // Every gate again: a flag cannot have changed, the panel can.
+  Outcome verdict = judge_command(entry->request, flags_, model_.view());
+  if (verdict == Outcome::kNotDisarmed && model_.view().disarmed_idle_stale) {
+    if (now < entry->until && model_.request_state(now))
+      return;
+    verdict = Outcome::kNotReady;  // no fresh state came: refuse (G-N05)
+  } else if (verdict == Outcome::kOk) {
+    const Ticket ticket = model_.submit(entry->request, CommandDone{&CommandDesk::completed_, this}, &verdict);
+    if (ticket != 0) {
+      entry->model = ticket;
+      return;
+    }
+    if (verdict == Outcome::kBusy && now < entry->until)
+      return;  // the command before it is not answered yet
+    if (verdict == Outcome::kOk)
+      verdict = Outcome::kInternal;
+  }
+  end_(*entry, verdict);
 }
 
 size_t CommandDesk::pending() const {
@@ -233,15 +283,19 @@ void CommandDesk::completed_(void *ctx, Ticket ticket, Outcome outcome) {
 
 void CommandDesk::finish_(Ticket ticket, Outcome outcome) {
   for (Entry &entry : pending_) {
-    if (entry.ticket != ticket || ticket == 0)
+    if (entry.model != ticket || ticket == 0)
       continue;
-    const Entry was = entry;
-    entry = Entry{};
-    tell_(was.request, outcome);
-    if (was.done.fn != nullptr)
-      was.done.fn(was.done.ctx, ticket, outcome);
+    end_(entry, outcome);
     return;
   }
+}
+
+void CommandDesk::end_(Entry &entry, Outcome outcome) {
+  const Entry was = entry;
+  entry = Entry{};
+  tell_(was.request, outcome);
+  if (was.done.fn != nullptr)
+    was.done.fn(was.done.ctx, was.ticket, outcome);
 }
 
 void CommandDesk::tell_(const CommandRequest &request, Outcome outcome) {

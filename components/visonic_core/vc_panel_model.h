@@ -176,6 +176,9 @@ struct PanelView {
   bool panel_allows_bypass = false;
   // Safety rule S3: positively disarmed, idle and fresh.
   bool disarmed_idle_fresh = false;
+  // The same, but the last state is older than kStateFreshMs: nothing contradicts it, and the
+  // panel must be asked again before anything relies on it (G-H03, G-N05).
+  bool disarmed_idle_stale = false;
   // Any exclusive mode is held by anyone (a session, the image stream, the master's download).
   bool exclusive_held = false;
 
@@ -311,6 +314,12 @@ class PanelModel {
   virtual bool next_event(PanelEvent &out) = 0;
   // Send a command. Returns a ticket, or 0 with the reason in `refused`.
   virtual Ticket submit(const CommandRequest &request, CommandDone done, Outcome *refused) = 0;
+  // Ask the panel for its state now. The model limits how often it is asked, so this may be
+  // called on every pass while a caller waits. False: this model cannot ask.
+  virtual bool request_state(ms_t now) {
+    (void) now;
+    return false;
+  }
   // Where a capture request went. Valid for a ticket of kCaptureRequest after kOk.
   virtual CaptureQueued capture_queued(Ticket ticket) const = 0;
 

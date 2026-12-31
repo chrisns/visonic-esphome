@@ -342,6 +342,40 @@ VT_TEST(phase3b_br06_armed_at_boot_no_login_and_a_disarm_works) {
   VT_CHECK(r.sim.logins == 2 && r.sim.logins_while_armed == 0 && r.sim.logins_in_gap == 0);
 }
 
+// G-H03 end to end: the desk, the master, the line and a panel whose last state is old. The
+// panel is asked, answers, and only then hears the bypass.
+VT_TEST(phase3b_a_bypass_on_an_old_state_goes_after_a_fresh_one) {
+  SimRig &r = *fresh_rig();
+  r.boot();
+  VT_CHECK(r.run_until([&] { return mode_is(r, vcore::MasterMode::kPowerlink) && r.master().startup_success(); }, 60000));
+  vcore::DecodedPanelModel &model = r.core->link().model;
+  vcore::CommandFlags flags;
+  flags.ha_bypass = true;
+  vcore::CommandDesk desk(model, flags);
+  uint8_t zone = 1;
+  while (zone < vcore::kPanelZones && r.state().zone(zone) == nullptr)
+    zone++;
+  const auto turn = [&] {
+    model.refresh(r.clock.now);
+    desk.tick(r.clock.now);
+  };
+  VT_CHECK(r.run_until([&] { turn(); return model.view().disarmed_idle_stale; }, 120000));
+  vcore::Outcome refused = vcore::Outcome::kOk;
+  const vcore::ms_t asked = r.clock.now;
+  VT_CHECK(desk.submit(vcore::CommandRequest{vcore::Origin::kHaAction, vcore::Command::kBypassOn, zone, 0}, vcore::CommandDone{},
+                       &refused) != 0);
+  VT_CHECK(r.sim.bypasses == 0);
+  VT_CHECK(r.run_until([&] { turn(); return r.sim.bypasses == 1 && desk.pending() == 0; }, 5000));
+  VT_CHECK(r.state().state_at() >= asked);
+  // Armed at the keypad, and the master has not heard: the fresh state refuses it.
+  VT_CHECK(r.run_until([&] { turn(); return model.view().disarmed_idle_stale; }, 120000));
+  r.sim.status = 0x05;
+  VT_CHECK(desk.submit(vcore::CommandRequest{vcore::Origin::kHaAction, vcore::Command::kBypassOff, zone, 0}, vcore::CommandDone{},
+                       &refused) != 0);
+  VT_CHECK(r.run_until([&] { turn(); return desk.pending() == 0; }, 10000));
+  VT_CHECK(r.sim.bypasses == 1 && model.view().word == vcore::PanelWord::kArmedAway);
+}
+
 // The same with a cloud command: the master refuses it, the cloud role sends its own (S7).
 VT_TEST(phase3b_s7_a_cloud_origin_never_rides_on_the_masters_frame) {
   SimRig &r = *fresh_rig();

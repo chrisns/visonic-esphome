@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 > [!WARNING]
-> This is new. It works with a real iPhone and a real board that had a pretend panel inside. It has not yet been tried on a board wired to a real panel. Do not make it the only way to disarm your alarm.
+> This is new. On a real PowerMaster-30, sensors, bypass and camera pictures work in Apple Home. Arming and disarming, and the page, have so far been tried only on a real board with a pretend panel inside. Do not make it the only way to disarm your alarm.
 
 ## What you get
 
@@ -106,7 +106,7 @@ A PIR camera of the panel has no live video. It takes a few pictures when there 
 - **Disarming in Apple Home asks for no code.** Everyone you share your home with can do it, if you allow it. The phone has to be unlocked.
 - **"No Response"** in Apple Home means the board or its link with the panel is down. It never shows an old state as if it were true.
 - **Wi-Fi only.** With an [LTE backup](lte.md), Apple Home and the page are not reachable over LTE.
-- **Bypass** works while the panel is disarmed, and only if the panel's own setting allows it.
+- **Bypass** works while the panel is disarmed, and only if the panel's own setting allows it. The board may first ask the panel whether it is still disarmed, so give it a few seconds.
 - **Up to 16 people or home hubs** can be paired.
 
 ## The page's security

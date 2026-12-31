@@ -217,6 +217,8 @@ class PanelMaster final : public LineUser {
   // The PanelModel's submit (vc_panel_model.h): a ticket, and `done` once the panel has
   // acknowledged the command, denied it or not answered.
   Ticket submit_command(const CommandRequest &request, CommandDone done, Outcome *refused);
+  // Ask the panel for its state, at most once every kSettlePollMs (the scheduler counts).
+  void request_state(ms_t now) { line_.request_state(now); }
 
   // ---- what the surface and the tests read
   MasterStep step() const { return step_; }

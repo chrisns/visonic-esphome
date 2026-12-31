@@ -172,7 +172,9 @@ void DecodedPanelModel::refresh(ms_t now) {
       v.word = word_of_status(state_.s3_status(), false);
       v.line_up = state_.up();
     }
-    v.disarmed_idle_fresh = state_.s3_known() && now - state_.s3_at() <= kStateFreshMs && state_.s3_disarmed_idle();
+    const bool idle = state_.s3_known() && state_.s3_disarmed_idle();
+    v.disarmed_idle_fresh = idle && now - state_.s3_at() <= kStateFreshMs;
+    v.disarmed_idle_stale = idle && !v.disarmed_idle_fresh;
     v.limited_decided = master_->limited_decided();
     v.clock_ok = master_->time_known();
     v.clock_writes = master_->stats().time_writes;
@@ -190,8 +192,10 @@ void DecodedPanelModel::refresh(ms_t now) {
     // The wait's frames keep the state fresh (boot-recovery.md row R8), but the wait is not
     // safe for anything that needs a positively disarmed panel: line_up stays false and the
     // command freshness window is closed, as before frames were read there.
-    if (v.restart_wait)
+    if (v.restart_wait) {
       v.disarmed_idle_fresh = false;
+      v.disarmed_idle_stale = false;
+    }
   }
   view_ = v;
   if (decoder_.eprom_done()) {
@@ -327,6 +331,13 @@ Ticket DecodedPanelModel::submit(const CommandRequest &request, CommandDone done
   if (refused != nullptr)
     *refused = Outcome::kNotReady;  // Phase 3a writes nothing; the master of 3b takes commands
   return 0;
+}
+
+bool DecodedPanelModel::request_state(ms_t now) {
+  if (master_ == nullptr)
+    return false;
+  master_->request_state(now);
+  return true;
 }
 
 }  // namespace vcore

@@ -63,6 +63,7 @@ class DecodedPanelModel final : public PanelModel {
   const ZoneTableRecord &zone_list() const override { return list_; }
   bool next_event(PanelEvent &out) override;
   Ticket submit(const CommandRequest &request, CommandDone done, Outcome *refused) override;
+  bool request_state(ms_t now) override;
   // The master writes a capture request at once and queues none; the panel queues a second
   // capture itself. A request whose command ended well was sent (camera, 19 Dec 2026).
   CaptureQueued capture_queued(Ticket) const override { return CaptureQueued::kSent; }
