@@ -184,6 +184,7 @@ void Surface::loop(ms_t now) {
   }
   const PanelView &view = model_.view();
   const bool link = link_.update(view, now, options_.panel_quiet_ms);
+  desk_.tick(now);
   drain_events_(now);
   if (coalesce_.have && !coalesce_.sent && now >= coalesce_.due)
     send_panel_event_(now);

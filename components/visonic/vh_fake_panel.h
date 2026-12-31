@@ -26,6 +26,13 @@ class FakePanel final : public vcore::PanelModel, public vcore::CaptureFiles, pu
   bool next_event(vcore::PanelEvent &out) override;
   vcore::Ticket submit(const vcore::CommandRequest &request, vcore::CommandDone done, vcore::Outcome *refused) override;
   vcore::CaptureQueued capture_queued(vcore::Ticket ticket) const override;
+  // Answers at once: an old state becomes a fresh one.
+  bool request_state(vcore::ms_t) override {
+    if (view_.disarmed_idle_stale)
+      view_.disarmed_idle_fresh = true;
+    view_.disarmed_idle_stale = false;
+    return true;
+  }
   // What a start-up download would have read. Nothing until a test sets it.
   bool zone_label(unsigned zone, char *out, size_t cap) const override {
     if (out != nullptr && cap != 0)

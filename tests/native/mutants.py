@@ -70,8 +70,26 @@ MUTANTS = [
     (
         'restart wait: the fresh decoded state opens the command freshness window',
         'vc_decoded_model.cpp',
-        '    if (v.restart_wait)\n      v.disarmed_idle_fresh = false;',
-        '',
+        '    if (v.restart_wait) {\n      v.disarmed_idle_fresh = false;\n',
+        '    if (v.restart_wait) {\n',
+    ),
+    (
+        'G-H03: a bypass that waited goes to the panel without being judged again',
+        'vc_command_desk.cpp',
+        '  Outcome verdict = judge_command(entry->request, flags_, model_.view());\n',
+        '  Outcome verdict = model_.view().disarmed_idle_stale ? Outcome::kNotDisarmed : Outcome::kOk;\n',
+    ),
+    (
+        'G-H03: a bypass acts on an old state without asking the panel',
+        'vc_command_desk.cpp',
+        '    if (now < entry->until && model_.request_state(now))\n      return;\n    verdict = Outcome::kNotReady;',
+        '    verdict = Outcome::kNotReady;',
+    ),
+    (
+        'G-H03: a bypass waits for the panel for ever',
+        'vc_command_desk.cpp',
+        '    if (now < entry->until && model_.request_state(now))',
+        '    if (model_.request_state(now))',
     ),
     # Phase 3a: the safety invariants at the line scheduler's admit path, the contention
     # matrix, and the decoder's heuristics. Each must be caught by the suite.

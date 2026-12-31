@@ -402,7 +402,9 @@ user's answer to R-03, 17 Dec 2026). It is always held, so arm, disarm, mute, pa
 work in every running mode, limited mode included, and after any restart. Bypass is the
 exception: it needs a disarmed panel and the panel's own bypass setting, which only the
 start-up download gives, so it is refused with `not_ready` until that has run (G-H03,
-`boot-recovery.md` section 3). If the panel refuses the code, the command fails with `denied`
+`boot-recovery.md` section 3). A panel reports its state only every 15 s or so, and the gate wants
+one no older than 5 s, so the firmware asks the panel first when the last one is older. That adds
+up to a few seconds. No answer in 8 s is `not_ready`. If the panel refuses the code, the command fails with `denied`
 and `Code mismatch` turns on.
 
 Two more gates come from `safety-gates.md`:
