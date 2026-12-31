@@ -215,7 +215,9 @@ void HomeLink::build_(vcore::ms_t now) {
     z.tamper = v.tamper;
     z.battery_low = v.battery_low;
     z.bypassed = v.bypassed;
-    if (!model.zone_label(zone, z.name, sizeof(z.name)) || z.name[0] == '\0')
+    if (names_[zone - 1] != nullptr)
+      std::snprintf(z.name, sizeof(z.name), "%s", names_[zone - 1]);
+    else if (!model.zone_label(zone, z.name, sizeof(z.name)) || z.name[0] == '\0')
       std::snprintf(z.name, sizeof(z.name), "Zone %u", zone);
   }
   pending_.apply(&s, static_cast<uint32_t>(now));

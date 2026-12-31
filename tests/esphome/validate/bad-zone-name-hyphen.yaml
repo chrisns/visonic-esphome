@@ -1,0 +1,18 @@
+# EXPECT: letters, digits, spaces and apostrophes only
+# RULE: SCHEMA
+packages:
+  base: !include base.yaml
+visonic:
+  zones:
+    names:
+      4: En-suite
+  web:
+    <<: !include ../build/secrets/vcore_web_password.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_capture_request: false
+    allow_pictures: false
+    allow_write: false
+    allow_enrol: false

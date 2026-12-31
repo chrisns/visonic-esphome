@@ -175,6 +175,7 @@ The maps live in `third_party/visonic-maps/maps/`. `python3 tools/mapgen/mapgen.
 | `entities` | `[state, trigger, battery_low, trouble]` | Entities per slot. Add `tamper` if you want it. Must hold `state`. |
 | `device_class` | `window` | The class of every `Zone NN` sensor. |
 | `overrides` | none | Per slot: `device_class`, `disabled_by_default`. Example: `7: {device_class: door}`. |
+| `names` | none | Names for Apple Home and the board's page. Example: `7: Kitchen Door`. See [names](apple-home.md#names). |
 | `sub_devices` | `false` | Put each slot on its own Home Assistant device. See [zone sub-devices](home-assistant.md#zone-sub-devices). |
 
 Slots with no device enrolled are hidden at boot. The `Zone NN bypass` switch comes from `home_assistant.allow_bypass`, not from `entities`.
