@@ -46,7 +46,7 @@ flowchart LR
 2. In `secrets.yaml`, set `visonic_home_setup_code` and `visonic_web_password`. Make both up yourself. Quote both.
 3. Flash the board over USB and wire it to the panel, as on the [install page](install.md).
 4. Open `http://visonic.local/` and sign in with the password. The page is there at once. The zones appear when the panel has been read, a few minutes later.
-5. In Apple Home, choose **Add Accessory**, then **More options**, then **Alarm**. Type the setup code. Apple warns that the accessory is not certified: that is right, choose **Add Anyway**.
+5. In Apple Home, choose **Add Accessory**, then **More options**, then **Alarm** (or the `name` you gave it). Type the setup code. Apple warns that the accessory is not certified: that is right, choose **Add Anyway**.
 
 The alarm starts in Apple Home only once the zones have been read, so that everything is there when you pair.
 
@@ -57,7 +57,7 @@ Both blocks go inside `visonic:`. Every flag has to be written out, as in the re
 | `apple_home:` | Default | Meaning |
 |---|---|---|
 | `setup_code` | required | 8 digits as `XXX-XX-XXX`, through `!secret`. Apple refuses easy ones, and so does the build. |
-| `name` | `Alarm` | The name before you change it in Apple Home. |
+| `name` | `Alarm` | What you look for when you add it, and the name of the alarm in Apple Home. Another accessory of the same name on your network makes this one show as "Alarm-2". |
 | `port` | `51827` | |
 | `allow_arm`, `allow_disarm`, `allow_bypass` | write them | `allow_disarm: false` gives an alarm that Apple Home can only arm. |
 | `allow_pictures` | write it | Needs `psram:`. |

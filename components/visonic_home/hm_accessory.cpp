@@ -196,7 +196,7 @@ void write_value(JsonWriter &json, const HomeState &state, const AccessoryInfo &
       json.str(index < 2 ? info.model : (zone_of(state, index).camera ? "Camera motion" : KINDS[static_cast<size_t>(zone_of(state, index).sensor)]));
       return;
     }
-    case Field::kName: json.str(index == 0 ? info.name : (index == 1 ? "Alarm" : zone_of(state, index).name)); return;
+    case Field::kName: json.str(index < 2 ? info.name : zone_of(state, index).name); return;
     case Field::kSerial:
       if (index == 0) {
         json.str(info.serial);

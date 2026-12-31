@@ -89,6 +89,7 @@ async def run(n, api):
     # zones.names goes before the panel's own name, and a zone without one keeps that.
     names = {a["aid"]: next(c["value"] for s in a["services"] for c in s["characteristics"] if short(c["type"]) == "23") for a in listed}
     assert names[101] == ZONE_1, names
+    assert names[1] == names[2] == "Test House Alarm", names
     assert names[102] != ZONE_1 and names[102], names
     print("  names:", names)
     await p.subscribe([NOW, WANT, (101, 11), (102, 11), (103, 11), (101, 21)])
