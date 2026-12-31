@@ -1,0 +1,4 @@
+# A HomeKit controller, and a cipher that is not the firmware's, for the tests of tests/home.
+aiohomekit==4.0.1
+cryptography==51.0.1
+# test_component.py also needs aioesphomeapi, at the version ESPHome pins. Not ESPHome itself: it pins another cryptography.

@@ -1,0 +1,16 @@
+# EXPECT: web.allow_pictures needs `psram:`
+# RULE: R26
+# Pictures of every camera do not fit beside the rest.
+packages:
+  base: !include base.yaml
+visonic:
+  web:
+    <<: !include ../build/secrets/vcore_web_password.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_capture_request: false
+    allow_pictures: true
+    allow_write: false
+    allow_enrol: false

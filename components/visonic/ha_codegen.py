@@ -686,6 +686,13 @@ def _bool(value: bool) -> str:
     return "true" if value else "false"
 
 
+def _direct(config, block) -> str:
+    """CommandFlags::Direct of `apple_home:` or `web:`, all off without the block."""
+    flags = config.get(block, {})
+    names = ("allow_arm", "allow_disarm", "allow_bypass", "allow_mute", "allow_capture_request")
+    return "{" + ", ".join(_bool(bool(flags.get(name))) for name in names) + "}"
+
+
 async def to_code(hub, config):
     """Generate the surface. `hub` is the VisonicHub variable."""
     if not ha_built():
@@ -713,7 +720,8 @@ async def to_code(hub, config):
         f"vcore::CommandFlags{{{_bool(ha_flags['allow_arm'])}, {_bool(ha_flags['allow_disarm'])}, "
         f"{_bool(ha_flags['allow_bypass'])}, {_bool(ha_flags['allow_mute'])}, {_bool(ha_flags['allow_panic'])}, "
         f"{_bool(ha_flags['allow_siren'])}, {_bool(ha_flags['allow_capture_request'])}, "
-        f"{_bool(cloud['allow_arm'])}, {_bool(cloud['allow_mute'])}}}"
+        f"{_bool(cloud['allow_arm'])}, {_bool(cloud['allow_mute'])}, {_direct(config, 'apple_home')}, "
+        f"{_direct(config, 'web')}}}"
     )
     cg.add(ha.set_flags(cg.RawExpression(flags)))
     keys = zones[CONF_ENTITIES]

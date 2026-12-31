@@ -1,0 +1,69 @@
+# The panel in Apple Home and on a page of its own, without Home Assistant.
+# How to set it up and what it can do: https://chrisns.github.io/visonic-esphome/apple-home.html
+#
+# Home Assistant can still be added later: the `api:` it uses is in the build, because updates
+# over the network use its key. Nothing has to connect to it.
+
+substitutions:
+  name: visonic
+  friendly_name: Visonic
+  visonic_source: github://chrisns/visonic-esphome@main
+  panel_rx_pin: GPIO17  # from the panel's TX
+  panel_tx_pin: GPIO16  # to the panel's RX
+
+packages:
+  visonic: !include common/visonic-base.yaml
+
+# An S3 with 16 MB of flash and 8 MB of octal PSRAM (an "N16R8"). That PSRAM uses GPIO26 and
+# GPIO33 to 37: leave them free, and the strapping pins 0, 3, 45 and 46.
+# Pictures need PSRAM. Without cameras a classic ESP32 does: take `esp32:` and `psram:` out and
+# set allow_pictures and allow_capture_request to false.
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    version: 5.5.6
+psram:
+  mode: octal
+  speed: 80MHz
+
+visonic:
+  panel:
+    type: powermaster_30
+    maps: [pmax_8_63]
+  # Nothing is asked for by Home Assistant here.
+  home_assistant:
+    allow_arm: false
+    allow_disarm: false
+    allow_bypass: false
+    allow_capture_request: false
+  # The two ways in. Every flag has to be written out.
+  apple_home:
+    setup_code: !secret visonic_home_setup_code
+    name: Alarm
+    allow_arm: true
+    # Anybody with your Apple Home can then disarm, without a code. false: arm only.
+    allow_disarm: true
+    allow_bypass: true
+    allow_pictures: true
+    allow_capture_request: true
+  web:
+    password: !secret visonic_web_password
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_pictures: true
+    allow_capture_request: true
+    # Change the panel's settings, and add or remove devices.
+    allow_write: true
+    allow_enrol: true
+  config:
+    enabled: true
+    allow_write: true
+    allow_enrol: true
+  captures:
+    slots: 2
+    slot_size: 16384

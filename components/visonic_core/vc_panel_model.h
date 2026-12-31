@@ -254,7 +254,8 @@ struct PanelEvent {
 // ---------------------------------------------------------------------------- commands
 
 // Where a command came from (S7, G-N01). Set by the entry point, never read from a frame.
-enum class Origin : uint8_t { kHaEntity = 0, kHaAction, kCloud };
+// kHome: Apple Home, straight to the board. kWeb: the board's own page.
+enum class Origin : uint8_t { kHaEntity = 0, kHaAction, kCloud, kHome, kWeb };
 
 enum class Command : uint8_t {
   kArmHome = 0,
@@ -362,6 +363,14 @@ class CaptureFiles {
   virtual bool pin(uint32_t capture_id, uint8_t index, ms_t until, CaptureFile *out) = 0;
   // The fetch ended. `complete`: its last byte was sent, which sets the file's fetched bit.
   virtual void unpin(uint32_t capture_id, uint8_t index, bool complete) = 0;
+  // The bytes of a held file, for a copy made before the caller returns to the loop. It pins
+  // nothing, so a fetch in progress is not disturbed. False: no such file.
+  virtual bool peek(uint32_t capture_id, uint8_t index, CaptureFile *out) const {
+    (void) capture_id;
+    (void) index;
+    (void) out;
+    return false;
+  }
 
  protected:
   ~CaptureFiles() = default;

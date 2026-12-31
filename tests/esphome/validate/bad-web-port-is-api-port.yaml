@@ -1,0 +1,17 @@
+# EXPECT: web.port 6053 is the port of the API
+# RULE: R26
+# Two listeners cannot share a port.
+packages:
+  base: !include base.yaml
+visonic:
+  web:
+    <<: !include ../build/secrets/vcore_web_password.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_capture_request: false
+    allow_pictures: false
+    allow_write: false
+    allow_enrol: false
+    port: 6053

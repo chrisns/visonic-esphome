@@ -27,7 +27,7 @@ esp32:
 
 external_components:
   - source: github://chrisns/visonic-esphome@main
-    components: [visonic, visonic_core]
+    components: [visonic, visonic_core, visonic_home]
     refresh: 1d
 
 logger:
@@ -293,6 +293,10 @@ These are accepted by name but not built in this version. The build refuses them
 - `advanced:`, unless it also holds `bench: true`. Leave it out.
 - The test-only options `host_serial`, `https_stub_port`, `self_test` and `fake_panel`.
 
+## `apple_home:` and `web:`
+
+Apple Home straight from the board, and a page of its own. Both are off unless you write them. Every option is on the [Apple Home page](apple-home.md#options).
+
 ## What the build refuses
 
 The build checks the rest of your YAML too, and stops with a message that says what to change. Each rule protects the alarm:
@@ -303,6 +307,7 @@ The build checks the rest of your YAML too, and stops with a message that says w
 - **No back doors.** No `captive_portal`, `web_server`, `prometheus`, Wi-Fi `ap:`, `esp32_improv`, `improv_serial` or `deep_sleep`.
 - **No codes in logs.** `logger: level:` at most `DEBUG`. The logger and `debug:` stay off the panel UART, and the panel UART is never on `GPIO1`.
 - **Codes from secrets.** Codes, panel id, keys and token only as `!secret`, written as text in quotes.
+- **No weak way in.** `apple_home:` and `web:` need a strong setup code or password through `!secret`, and a port of their own.
 - **The basics.** ESP32 with the `esp-idf` framework, `esphome: friendly_name:` set, one `visonic:` block, and a `time:` component with `cloud.encryption_key` or `time_sync`.
 
 The full list, with the reason for each rule, is in [`docs/design/yaml-schema.md`](https://github.com/chrisns/visonic-esphome/blob/main/docs/design/yaml-schema.md).

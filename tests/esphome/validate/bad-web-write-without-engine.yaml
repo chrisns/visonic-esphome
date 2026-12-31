@@ -1,0 +1,20 @@
+# EXPECT: web.allow_write needs config.allow_write as well
+# RULE: R26
+# The page may never do more than the build.
+packages:
+  base: !include base.yaml
+visonic:
+  web:
+    <<: !include ../build/secrets/vcore_web_password.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_mute: true
+    allow_capture_request: false
+    allow_pictures: false
+    allow_write: true
+    allow_enrol: false
+  config:
+    enabled: true
+    allow_write: false
+    allow_enrol: false

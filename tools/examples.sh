@@ -42,6 +42,8 @@ visonic_user_code: "1234"
 visonic_capture_token: "dummy-capture-token-0123456789"
 visonic_panel_id: "1A2B3C"
 visonic_encryption_key: "000102030405060708090a0b0c0d0e0f"
+visonic_home_setup_code: "031-45-154"
+visonic_web_password: "correct horse battery"
 EOF
 }
 

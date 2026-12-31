@@ -492,6 +492,18 @@ bool FakePanel::pin(uint32_t capture_id, uint8_t index, vcore::ms_t until, vcore
   return false;
 }
 
+bool FakePanel::peek(uint32_t capture_id, uint8_t index, vcore::CaptureFile *out) const {
+  for (const Slot &slot : slots_) {
+    if (!slot.held || slot.capture_id != capture_id || slot.index != index)
+      continue;
+    const bool odd = index % 2 == 1;
+    *out = vcore::CaptureFile{capture_id, index, slot.zone, slot.origin, vcore::CaptureFileType::kImage,
+                              static_cast<uint32_t>(odd ? VH_JPEG_0_LEN : VH_JPEG_1_LEN), odd ? VH_JPEG_0 : VH_JPEG_1};
+    return true;
+  }
+  return false;
+}
+
 void FakePanel::unpin(uint32_t capture_id, uint8_t index, bool complete) {
   for (Slot &slot : slots_) {
     if (slot.held && slot.capture_id == capture_id && slot.index == index) {

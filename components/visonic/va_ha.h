@@ -40,6 +40,7 @@
 namespace esphome::visonic {
 
 class HaSurface;
+class HomeLink;
 
 class HaAlarm : public alarm_control_panel::AlarmControlPanel {
  public:
@@ -198,6 +199,15 @@ class HaSurface final : public EntitySink, public EventSink, public ResponseSink
   // ---- the capture endpoint (both servers call these on the loop thread)
   CaptureEndpoint &endpoint() { return endpoint_; }
   Surface *surface() { return surface_; }
+  vcore::PanelModel &model() { return *model_; }
+  vcore::CaptureFiles *files() { return files_; }
+  const vcore::CommandFlags &flags() const { return flags_; }
+  const SurfaceOptions &options() const { return options_; }
+#ifdef USE_VISONIC_HOME
+  // Apple Home and the board's own page (va_home.h): calls numbered from kDirectCall are theirs.
+  static constexpr uint32_t kDirectCall = 0x80000000;
+  void set_direct(HomeLink *direct) { direct_ = direct; }
+#endif
   vcore::ms_t now() const { return now_; }
 
  private:
@@ -257,6 +267,9 @@ class HaSurface final : public EntitySink, public EventSink, public ResponseSink
   bool endpoint_started_{false};
   EndpointStartRetry endpoint_start_;  // httpd_start is tried again with backoff
   vcore::ms_t now_{0};
+#ifdef USE_VISONIC_HOME
+  HomeLink *direct_{nullptr};
+#endif
 };
 
 }  // namespace esphome::visonic

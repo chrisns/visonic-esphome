@@ -363,3 +363,15 @@ One gate is new. It has no row in the tables above because it is not about a com
 | Gate | What it enforces | Default | Lives in | C++ test | Inv |
 |---|---|---|---|---|---|
 | G-N25 | Over LTE only the control centre's own connections pass, outbound only, and the lookup of its name. No new connection comes in, from anyone. The API, updates, the capture endpoint, ping and IPv6 are dropped both ways. The rules start empty and pass nothing but the query | Fixed wherever `modem:` is in the build (R24) | `vc_lte_guard.cpp`, on the PPP interface (`va_lte.cpp`) | `lte_out_only_to_the_control_centre`, `lte_in_only_answers_from_the_control_centre`, `lte_dns_only_for_our_own_query`, `lte_fragments_ipv6_and_short_packets_are_dropped`, `lte_empty_rules_pass_nothing` | S8 |
+
+## Added by the Apple Home work, 30 Dec 2026
+
+| Gate | What it enforces | Default | Lives in | C++ test | Inv |
+|---|---|---|---|---|---|
+| G-N26 | A command from Apple Home needs a flag of `apple_home:`, and one from the board's page a flag of `web:`. No flag of another origin opens it, nor the other way round. Neither can send a panic or a siren: no flag for that exists. G-N24 holds for each with its own two flags | off, and the blocks are absent | `vc_command_desk.cpp`, origins `kHome` and `kWeb` | `gate_n26_apple_home_and_the_page_have_flags_of_their_own` | S1, S7 |
+
+**S10, amended.** With `apple_home.allow_pictures` or `web.allow_pictures`, the newest picture of
+each camera stays in RAM until a newer one comes or the board restarts. It is served over a
+paired, encrypted HomeKit connection, as SRTP to the phone that asked, or to a signed request of
+the page. The capture arena and its endpoint are unchanged: a picture is copied out of the arena,
+never kept there.

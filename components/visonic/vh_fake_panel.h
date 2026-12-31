@@ -53,6 +53,7 @@ class FakePanel final : public vcore::PanelModel, public vcore::CaptureFiles, pu
   size_t list(vcore::CaptureFile *out, size_t cap) const override;
   bool pin(uint32_t capture_id, uint8_t index, vcore::ms_t until, vcore::CaptureFile *out) override;
   void unpin(uint32_t capture_id, uint8_t index, bool complete) override;
+  bool peek(uint32_t capture_id, uint8_t index, vcore::CaptureFile *out) const override;
 
   // ---- ConfigEngine
   bool start(uint32_t id, const JobRequest &request, JobTable &table) override;

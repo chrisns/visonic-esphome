@@ -1,0 +1,12 @@
+# EXPECT: apple_home.allow_disarm
+# RULE: R20
+# A flag left out is a decision nobody made.
+packages:
+  base: !include base.yaml
+visonic:
+  apple_home:
+    <<: !include ../build/secrets/vcore_setup_code.yaml
+    allow_arm: true
+    allow_bypass: true
+    allow_capture_request: false
+    allow_pictures: false

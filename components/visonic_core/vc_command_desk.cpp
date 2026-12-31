@@ -51,8 +51,48 @@ bool counts_as_armed(const PanelView &view) {
   return true;
 }
 
+// Apple Home and the board's own page. Nullptr: another origin.
+static const CommandFlags::Direct *direct(Origin origin, const CommandFlags &flags) {
+  switch (origin) {
+    case Origin::kHome:
+      return &flags.home;
+    case Origin::kWeb:
+      return &flags.web;
+    case Origin::kHaEntity:
+    case Origin::kHaAction:
+    case Origin::kCloud:
+      break;
+  }
+  return nullptr;
+}
+
+static bool direct_allowed(Command command, const CommandFlags::Direct &flags) {
+  switch (command) {
+    case Command::kArmHome:
+    case Command::kArmAway:
+    case Command::kArmHomeInstant:
+    case Command::kArmAwayInstant:
+      return flags.arm;
+    case Command::kDisarm:
+      return flags.disarm;
+    case Command::kMute:
+      return flags.mute;
+    case Command::kBypassOn:
+    case Command::kBypassOff:
+      return flags.bypass;
+    case Command::kCaptureRequest:
+      return flags.capture;
+    case Command::kPanic:
+    case Command::kSiren:
+      return false;
+  }
+  return false;
+}
+
 // The flag of this origin for this command. A command the origin may never send is false.
 static bool allowed(Origin origin, Command command, const CommandFlags &flags) {
+  if (const CommandFlags::Direct *own = direct(origin, flags); own != nullptr)
+    return direct_allowed(command, *own);
   const bool ha = origin == Origin::kHaEntity || origin == Origin::kHaAction;
   switch (command) {
     case Command::kArmHome:
@@ -85,6 +125,8 @@ static bool allowed(Origin origin, Command command, const CommandFlags &flags) {
 static bool mode_change_allowed(Origin origin, const CommandFlags &flags) {
   if (origin == Origin::kCloud)
     return flags.cloud_arm;
+  if (const CommandFlags::Direct *own = direct(origin, flags); own != nullptr)
+    return own->arm && own->disarm;
   return flags.ha_arm && flags.ha_disarm;
 }
 

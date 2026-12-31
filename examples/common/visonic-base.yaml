@@ -40,7 +40,7 @@ esp32:
 
 external_components:
   - source: ${visonic_source}
-    components: [visonic, visonic_core]
+    components: [visonic, visonic_core, visonic_home]
 
 wifi:
   ssid: !secret wifi_ssid

@@ -12,7 +12,7 @@ esphome:
   name: vcore-ha-host
   friendly_name: Vcore HA
   libraries:
-    # ArduinoJson from ESPHome's own component cache, unpacked by build_host.sh: the host
+    # ArduinoJson from ESPHome's own component cache, unpacked by host_deps.sh: the host
     # build downloads nothing.
     - bblanchon/ArduinoJson=file://${deps}/ArduinoJson
 

@@ -86,7 +86,11 @@ TOKEN = "dummy-capture-token-0123456789"
 
 CAMERA_ZONE = 4
 # Small files, so that one picture and the clip fit the two slots and stream quickly.
-PANEL_SET = {"baud": 9600, "image_jpeg_bytes": 1500, "image_audio_bytes": 600, "image_resend_always": "false",
+# The panel's clock is this machine's, and a busy guest runs ahead of it: two frames the board sent 163 ms
+# apart by its own clock reached the panel 126 ms apart (30 Dec 2026), and one nightly run lost a frame that
+# came just under the panel's 100 ms, then waited minutes for its next login. So the panel's limit is lower
+# here. The board's own 150 ms are held on virtual time by tests/native.
+PANEL_SET = {"min_gap_ms": 75, "baud": 9600, "image_jpeg_bytes": 1500, "image_audio_bytes": 600, "image_resend_always": "false",
              "image_first_s": 0.5, "image_next_after_ack_s": 0.3}
 
 BOOT_BANNER = re.compile(r"^rst:0x", re.M)
@@ -188,33 +192,50 @@ def expected_file(index: int, kind: str, first_jpeg: bytes) -> bytes | None:
     return images.jpeg(size, CAMERA_ZONE, uid, index)
 
 
+# The master's two acknowledgements, whole: session traffic, and everything else (registry.py L08).
+ACKS = (bytes.fromhex("0d02fd0a"), bytes.fromhex("0d0243ba0a"))
+ACK_WITHIN_MS = 4000  # the panel's own ack_deadline_s
+
+
 def keepalives_answered(record: Path) -> tuple[int, int]:
     """(keep-alives the panel sent, how many the master acknowledged), from the mock panel's
     record. The panel sends its keep-alive (AB 03) without asking for an answer (reply=False), so
-    its own ack_missing rule does not cover it: an ack (0D 02 ...) must be the master's next frame,
-    before the panel's next frame.
-    A keep-alive in the record's last 2 s is not counted: the run may have ended before the ack."""
+    its own ack_missing rule does not cover it.
+    An ack does not name its frame, and the panel may send another frame before the ack of the
+    keep-alive arrives. So a keep-alive counts as answered only when the master owes the panel
+    nothing within ACK_WITHIN_MS of it: one ack for two frames leaves a debt, and fails.
+    A keep-alive in the record's last ACK_WITHIN_MS is not counted: the run may have ended before the ack."""
     try:
         rows = [json.loads(line) for line in record.read_text().splitlines() if line.strip()]
     except (OSError, ValueError):
         return 0, 0
-    frames = [r for r in rows if r.get("ch") == "panel"]
     end = max((int(r.get("t_ms", 0)) for r in rows), default=0)
-    sent = answered = 0
-    for i, r in enumerate(frames):
-        if r.get("dir") != "rx" or not str(r.get("hex", "")).startswith("0dab03") or int(r.get("t_ms", 0)) > end - 2000:
+    owed = sent = answered = 0
+    waiting: list[int] = []
+    tail = b""
+    for r in rows:
+        data = str(r.get("hex") or "")
+        if r.get("ch") != "panel" or not data:
             continue
-        sent += 1
-        # The master's frames after the keep-alive, up to the panel's next frame: an ack written
-        # after that could be for the later frame.
-        tx = ""
-        for x in frames[i + 1:i + 8]:
-            if x.get("dir") == "rx" and x.get("hex"):
-                break
-            if x.get("dir") == "tx":
-                tx += str(x.get("hex", ""))
-        if tx.startswith("0d02"):
-            answered += 1
+        now = int(r.get("t_ms", 0))
+        if r.get("dir") == "rx":
+            if data[:4] in ("0d02", "0df4"):  # an ack, and an image frame, which has acks of its own
+                continue
+            owed += 1
+            if data.startswith("0dab03") and now <= end - ACK_WITHIN_MS:
+                sent += 1
+                waiting.append(now)
+        elif r.get("dir") == "tx":
+            # The master's bytes come in pieces: an ack may be cut anywhere.
+            tail += bytes.fromhex(data)
+            while found := [(at, ack) for ack in ACKS if (at := tail.find(ack)) >= 0]:
+                at, ack = min(found)
+                tail = tail[at + len(ack):]
+                owed = max(0, owed - 1)
+                if owed == 0:
+                    answered += sum(now - t <= ACK_WITHIN_MS for t in waiting)
+                    waiting.clear()
+            tail = tail[-(max(map(len, ACKS)) - 1):]
     return sent, answered
 
 
@@ -352,29 +373,22 @@ class Driver:
                 pass
 
 
-# The one known finding this run pins (docs/design/emu-full.md, D1): a store write on the loop
-# thread takes one hub pass over its 20 ms budget (27.8 to 29.5 ms seen, on both clocks: it is
-# busy time, counted in instructions). The hub logs only its first slow pass. The pin holds only
-# for that line, right after ESPHome's "preferences: Writing" line (the probe's lines aside), and
-# up to PIN_CEILING_US. Any other slow pass fails the run, and so does the pin when the line is
-# not there: then the finding is gone or moved, and the pin must come out.
-PIN_CEILING_US = 40000
+def request_open(record: Path) -> bool:
+    """True while the mock cloud waits for the outcome of a request it sent."""
+    waiting: set[tuple[int, int]] = set()
+    for line in record.read_text(errors="replace").splitlines() if record.exists() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue  # the line being written
+        if row.get("ch") == "cloud" and row.get("dir") == "rx" and row.get("step"):
+            waiting.add((row.get("conn"), row.get("id")))
+        elif row.get("event") == "step":
+            waiting.discard((row.get("conn"), row.get("id")))
+    return bool(waiting)
+
+
 SLOW_PASS = re.compile(r"a loop pass spent (\d+) us in the core: over the 20 ms budget")
-
-
-def pin_store_write(log: str, problems: list[str]) -> tuple[list[str], list[str]]:
-    """Returns (problems left, what was pinned)."""
-    lines = [l for l in log.splitlines() if "EMU " not in l]
-    for i, line in enumerate(lines):
-        m = SLOW_PASS.search(line)
-        if not m:
-            continue
-        before = lines[i - 1] if i > 0 else ""
-        if "[preferences:" in before and "Writing" in before and int(m.group(1)) <= PIN_CEILING_US:
-            left = [p for p in problems if not p.startswith("a loop pass of the hub went over its 20 ms budget")]
-            return left, [f"{line.strip()} after '{before.strip()}' [pinned: D1 of docs/design/emu-full.md, a store write on the loop thread]"]
-        return problems, []
-    return problems + ["the pinned slow pass (D1 of docs/design/emu-full.md) was not seen: it is gone or it moved. Take the pin out or pin it again"], []
 
 
 def judge(found: dict, log: str, panel: dict, cloud: dict, driver: Driver, emulated_ms: int, qemu_alive: bool,
@@ -446,11 +460,6 @@ def judge(found: dict, log: str, panel: dict, cloud: dict, driver: Driver, emula
     if bad:
         problems.append(f"the TCP adapter ended a link for a reason other than the far end's close: {bad[:3]}")
     return problems
-
-
-def judge_pinned(*args, **kwargs) -> tuple[list[str], list[str]]:  # noqa: ANN002, ANN003
-    problems = judge(*args, **kwargs)
-    return pin_store_write(args[1], problems)
 
 
 def main(argv: list[str]) -> int:
@@ -563,6 +572,7 @@ def main(argv: list[str]) -> int:
                 nonlocal api_open
                 zone_step = 0
                 last_zone = time.monotonic()
+                full_at = 0.0
                 while (time.monotonic() - started < args.seconds and qemu.poll() is None
                        and not any(c.poll() is not None for c in cloud_box)):
                     await asyncio.sleep(1)
@@ -580,6 +590,12 @@ def main(argv: list[str]) -> int:
                         zone_step += 1
                         last_zone = time.monotonic()
                     if driver.step >= len(steps) and last_t_ms(log_path) >= emulated_ms:
+                        # Stopping with a request in flight would end it as link_lost. One that
+                        # gets no answer in 30 s is the image's fault, and fails the run.
+                        full_at = full_at or time.monotonic()
+                        if ("powerlink" in steps and time.monotonic() - full_at < 30
+                                and request_open(args.out / "cloud.jsonl")):
+                            continue
                         break
                 await driver.close()
 
@@ -624,10 +640,10 @@ class _Done:
 
 def report(out: Path, facts: dict, log: str, min_free_heap: int, write: bool = True) -> int:
     found = run_emu.parse(log)
-    problems, pinned = judge_pinned(found, log, facts["panel"], facts["cloud"], _Done(facts["steps"]), facts["emulated_ms"],
+    problems = judge(found, log, facts["panel"], facts["cloud"], _Done(facts["steps"]), facts["emulated_ms"],
                      facts["qemu_alive"], facts["api_open"], facts["uart1_from_panel"], min_free_heap,
                      tuple(facts.get("steps_wanted", STEPS)), facts["clock"])
-    result = {"passed": not problems, "problems": problems, "pinned": pinned, **found, **{k: facts[k] for k in ("steps", "clock", "wall_s", "emulated_ms")},
+    result = {"passed": not problems, "problems": problems, **found, **{k: facts[k] for k in ("steps", "clock", "wall_s", "emulated_ms")},
               "cloud": facts["cloud"], "panel_state": facts["panel"].get("state", {})}
     if write:
         (out / "result.json").write_text(json.dumps(result, indent=1, default=str) + "\n")
@@ -637,8 +653,6 @@ def report(out: Path, facts: dict, log: str, min_free_heap: int, write: bool = T
               f"{last['min_free']}, largest block {last['largest']}; loop gap settled {last['loop_max_gap_settled_ms']} ms; "
               f"steps {[k for k, v in facts['steps'].items() if v.get('pass') and not k.endswith('_sent')]}; cloud hellos "
               f"{facts['cloud'].get('hellos')} polls {facts['cloud'].get('polls')}")
-    for line in pinned:
-        print(f"emu-full: pinned: {line}")
     for line in problems:
         print(f"emu-full: FAIL: {line}", file=sys.stderr)
     print(f"emu-full: {'pass' if not problems else 'FAIL'} (log and facts in {out})")

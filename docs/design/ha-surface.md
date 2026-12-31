@@ -257,11 +257,12 @@ port of `SRC/direct/direct_types.py:42-136`.
 
 `bypass`, `battery_low`, `trouble` and `tamper` are shown for every enrolled slot.
 
-As built (21 Dec 2026): the sensor metadata table that gives a slot its shape is not ported yet
-(`vc_decoded_model.cpp`), so every enrolled slot is `unknown` and shows both `state` and
-`trigger`. For that reason `zones.trigger_pulse` and `zones.trigger_hold` are refused when
+As built (30 Dec 2026): the sensor kind is known (`sensor_kind_of`, `vc_decoded_model.cpp`) and is
+in `get_zones`, the dump and the events, but it does not give a slot its shape: every enrolled slot
+is still `unknown` and shows both `state` and `trigger`, so that no entity goes away in a Home
+Assistant that has it. For that reason `zones.trigger_pulse` and `zones.trigger_hold` are refused when
 written (`yaml-schema.md` section 3.3): no slot could ever take the `trigger` shape they act on.
-The surface keeps the pulse code and its tests (`tests/ha6`) for when the table lands.
+The surface keeps the pulse code and its tests (`tests/ha6`) for when the shapes are used.
 
 So an enrolled contact shows 4 entities with bypass on, a PIR shows 4, and a shock-and-contact
 sensor shows 5. This matches what the live integration has created since 7 Dec 2026

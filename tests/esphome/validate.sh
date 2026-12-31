@@ -10,7 +10,7 @@
 #                        on its "# EXPECT:" line.
 #   validate/ok*.yaml    must be accepted.
 #
-# Every rule from R1 to R25 must have at least one file of each kind, or this script fails.
+# Every rule from R1 to R26 must have at least one file of each kind, or this script fails.
 # Two cases are written here and not kept as files: a host build that uses a secrets file,
 # and one that takes a code from the environment (rule R18). They are made in build/ for
 # the run, with a secrets file of dummy values beside them.
@@ -84,7 +84,7 @@ refuse "$gen/bad-host-env.yaml" "a host build must not use .secret or .env_var"
 
 # No rule without a test on each side.
 # R11 is retired: it guarded one house's node name and build path, and left the public code.
-for n in $(seq 1 25); do
+for n in $(seq 1 26); do
   rule="R$n"
   [ "$rule" = R11 ] && continue
   has() { grep -l -E "^# RULE: (.* )?$rule( |\$)" $1 2>/dev/null | head -1; }
@@ -114,5 +114,5 @@ done
 
 rm -f build/validate.out
 [ "$fail" -eq 0 ] || exit 1
-echo "validate: $bad configurations refused, each for the stated reason; $ok accepted; every rule R1 to R25 has a case on each side"
+echo "validate: $bad configurations refused, each for the stated reason; $ok accepted; every rule R1 to R26 has a case on each side"
 ./secrets_hidden.sh

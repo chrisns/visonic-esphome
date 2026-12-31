@@ -32,15 +32,12 @@ a capture with 14 mock violations.
   counted in instructions, so the loop gap does not depend on the host. This pass judges the
   settled loop gap (50 ms). The panel's verdict is not judged here.
 
-What the wall pass cannot see: the hub logs only its first slow pass, and that is the D1 pass the
-pin takes, so a later slow pass during the API handshake, arm, disarm, capture or fetch would not
-show; with the settled gap off on this clock, the wall pass has no working loop gate after D1.
-The jump pass judges the gap, but drives none of those steps. A count of slow passes from the
-probe would close this.
+The hub logs only its first slow pass. Any slow pass fails either run: until 30 Dec 2026 the first
+one was D1 and was excused, which hid later ones.
 
 Both passes judge, unchanged from `run_emu.judge`: the lowest free heap less Wi-Fi's 54,000
 bytes against 25 KB, the largest block against 20 KB, every task's stack, the hub's 20 ms pass
-budget (busy time, so the same on both clocks, but see above: only its first slow pass shows), the API port, bytes from the panel. Both also
+budget (busy time, so the same on both clocks), the API port, bytes from the panel. Both also
 require: 600 s of guest time by the probe's clock, one boot banner, no watchdog, panic, abort,
 canary or assert line, QEMU still running at the end (it runs with `-no-reboot`), the mock
 cloud's hello, two good HTTPS polls or more, no TLS failure, no finding, no failed step.
@@ -67,9 +64,16 @@ cloud's hello, two good HTTPS polls or more, no TLS failure, no finding, no fail
 
 At the end the panel must still hold PowerLink (never lost) and have no violation. The panel
 sends its keep-alive (`AB 03`) without asking for an answer, so its `ack_missing` rule does not
-cover it: the runner reads the panel's record and requires two keep-alives or more, each followed
-by the master's ack (one in the record's last 2 s is not counted). Zone 2 then opens and closes
+cover it: the runner reads the panel's record and requires two keep-alives or more, each answered: within 4 s the
+master owes the panel no ack at all. The panel may send another frame before the ack arrives, and an ack
+does not name its frame, so one ack for two frames fails (a keep-alive in the record's last 4 s is not
+counted). The panel's limit on the gap between two frames is 75 ms here, not 100: its clock is the
+host's, and a busy guest runs ahead of it. The board's own 150 ms are held by the native tests. Zone 2 then opens and closes
 every 7 s until 600 s of guest time.
+
+The run does not stop while a request of the mock cloud waits for its answer: stopping there would
+end it as `link_lost` and fail the run for nothing. It waits up to 30 s, and an answer that never
+comes still fails.
 
 The control: the wall pass's saved facts judged again against an impossible heap floor must
 fail. Then `tests/logscan/scan.py` reads both logs for the fixture codes.
@@ -79,7 +83,8 @@ fail. Then `tests/logscan/scan.py` reads both logs for the fixture codes.
 Recorded on 20 Dec 2026 against main e7da8cf (the live image is main 194047a; the firmware
 code is the same).
 
-* **D1. A store write takes one hub pass over its 20 ms budget.** 27,805 us on the jump clock,
+* **D1. A store write took one hub pass over its 20 ms budget (gone with ESPHome 2026.12.3).** Every
+  nightly run on 2026.10.2 up to 29 Dec 2026 had it, no run on 2026.12.3 has. 27,805 us on the jump clock,
   29,153 and 29,532 us on the wall clock (busy time, counted in instructions, so nearly the same).
   Always right after `preferences: Writing 1 items`, at about 235 s, and right before `master
   mode: STARTING (step initialise)`: the master's first login once a token came. The log does
@@ -88,9 +93,9 @@ code is the same).
   cloud's id mark (`robustness.md` section 4) is not ruled out. Host builds write a file in
   microseconds. In QEMU flash costs nothing, so this is NVS's own CPU work; the board adds the
   real erase and write with the flash cache off, so it is likely worse there. Only the first slow
-  pass is logged (`slow_passes_++ == 0`). Pinned narrowly in `run_emu_full.py` (`PIN_CEILING_US`,
-  40 ms, the line must follow the preferences line); the pin fails the run when the line goes.
-  The fix is still to be chosen: sync between panel frames, or batch the syncs of one call.
+  pass is logged (`slow_passes_++ == 0`). It was excused by a narrow
+  exception in `run_emu_full.py`, taken out on 30 Dec 2026. The real board's flash has not been
+  measured for this write.
 * **D2. A blank store means an empty login budget, so minutes with no PowerLink.** The log:
   `master mode: STANDARD (step standard, logins 0)`, `master limited mode reason: 4`
   (`LimitedReason::kNoToken`), `boot hold ended: no_login`, then STARTING at about 235 s and

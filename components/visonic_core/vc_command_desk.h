@@ -31,6 +31,17 @@ struct CommandFlags {
   bool ha_capture = false;
   bool cloud_arm = false;   // arm and disarm, and so a change of mode while armed
   bool cloud_mute = false;  // G-C25: never rides on cloud_arm
+  // Apple Home and the board's own page (G-N26): flags of their own, never Home Assistant's.
+  // Neither may sound an alarm: there is no panic and no siren here to allow.
+  struct Direct {
+    bool arm = false;
+    bool disarm = false;
+    bool bypass = false;
+    bool mute = false;
+    bool capture = false;
+  };
+  Direct home{};
+  Direct web{};
 };
 
 // Is the panel armed, for gate G-N24? Armed, arming, in an entry delay or sounding counts.

@@ -177,6 +177,16 @@ VT_TEST(phase3a_decoder_takes_every_committed_receive_vector) {
   state->~PanelState();
 }
 
+// Every type byte: the ones pyvisonic's pmZoneMaster lists, and no guess for the rest.
+VT_TEST(phase3a_sensor_kinds_are_the_references) {
+  int known = 0;
+  for (unsigned t = 0; t < 256; t++)
+    known += vcore::sensor_kind_of(static_cast<uint8_t>(t)) != vcore::SensorKind::kUnknown ? 1 : 0;
+  VT_CHECK(known == 25);
+  VT_CHECK(vcore::sensor_kind_of(0) == vcore::SensorKind::kUnknown && vcore::sensor_kind_of(0x14) == vcore::SensorKind::kUnknown);
+  VT_CHECK(vcore::sensor_kind_of(0x0A) == vcore::SensorKind::kCamera && vcore::sensor_kind_of(0xFE) == vcore::SensorKind::kWired);
+}
+
 // The Phase 6 interface (vc_panel_model.h) served from the 3a decode, read after two walks.
 VT_TEST(phase3a_panel_model_serves_the_decode) {
   VT_CHECK(walk_observer("tests/scenarios/mo_22_image_requested.jsonl", vt::ObserverFault::kNone));
@@ -192,6 +202,12 @@ VT_TEST(phase3a_panel_model_serves_the_decode) {
   VT_CHECK(files == 4 && audio == 1 && ends == 1 && lists == 1);
   VT_CHECK(m.view().mode == vcore::PanelMode::kObserver && m.view().zone_list_read);
   VT_CHECK(m.zone_list().shape(4) == vcore::ZoneShape::kUnknown && m.zone_list().shape(7) == vcore::ZoneShape::kNotEnrolled);
+  // The walk's panel: two doors, a motion sensor, a camera, a shock sensor, smoke.
+  static const vcore::SensorKind kKinds[] = {vcore::SensorKind::kMagnet, vcore::SensorKind::kMagnet, vcore::SensorKind::kMotion,
+                                             vcore::SensorKind::kCamera, vcore::SensorKind::kShockContact, vcore::SensorKind::kSmoke};
+  for (unsigned z = 1; z <= 6; z++)
+    VT_CHECK(m.zone(z).sensor == kKinds[z - 1]);
+  VT_CHECK(m.zone(7).sensor == vcore::SensorKind::kUnknown);
   vcore::Outcome why = vcore::Outcome::kOk;
   VT_CHECK(m.submit(vcore::CommandRequest{}, vcore::CommandDone{}, &why) == 0 && why == vcore::Outcome::kNotReady);
   VT_CHECK(walk_observer("tests/scenarios/mo_07_entry_delay_expiry_alarm.jsonl", vt::ObserverFault::kNone));

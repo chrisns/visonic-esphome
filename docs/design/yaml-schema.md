@@ -82,6 +82,7 @@ The build fails in final validation unless all of these hold. Rows marked CC are
 | R22 | on esp32 with `cloud.enabled`: the built sdkconfig has `CONFIG_MBEDTLS_ECP_DP_SECP256R1_ENABLED` on | the real service accepts a client that offers curve P-256 and refuses one that offers only P-384 | shown by a handshake-only probe of the real service on 17 Dec 2026 (record not published). Not a safety check. Checked on the built sdkconfig, as `make layout-proof` does for the other settings. Not built yet |
 | R24 | a `modem:` comes with `cloud: lte:`, and the other way round. `cloud: lte:` also needs `wifi:` and the master, and the modem's `reboot_timeout` is `0s` | only `cloud: lte:` builds the guard that keeps LTE to the control centre, so a modem without it is an open second network. No mobile network must ever reboot the alarm master | S8. Added 29 Dec 2026 |
 | R25 | with `update_needs_panel`: `safe_mode` is on, its `boot_is_good_after` is longer than the trial, its `boot_is_good_on_shutdown` is false, and the bootloader's rollback is on | each of them would keep a new image that never had the panel | S8. Added 29 Dec 2026 |
+| R26 | `apple_home:` and `web:` need `api:` and the master, every flag written, a strong setup code or password through `!secret`, a port of their own, `psram:` for pictures and `mdns:` for Apple Home. `web.allow_write` and `web.allow_enrol` need the same flags of `config:` | two more ways in, each a visible choice | S6, S7, S8. Added 30 Dec 2026 |
 
 One failing YAML per rule goes into the `make validate` target that `core-contracts.md` names.
 All 22 rules are built since 17 Dec 2026, each with a refused and an accepted case
@@ -150,7 +151,7 @@ Columns: type, default, whether it could be a runtime entity, validation, build-
 |---|---|---|---|---|---|
 | `zones.slots` | int | 36 | no. Entity sets are compile time | 1 to 64 | the build prints the entity count and its estimated static RAM from the figures in `ha-surface.md` section 11 |
 | `zones.entities` | list of `state`, `trigger`, `battery_low`, `trouble`, `tamper` | `[state, trigger, battery_low, trouble]` | no | `state` must be present | `bypass` is not in this list. It is built when `home_assistant.allow_bypass` is true and never otherwise |
-| `zones.trigger_pulse` | bool | false | no | refused when written, any value | not built. It would show `Zone NN` as a pulse on trigger-only slots (`ha-surface.md` section 5.3), but every enrolled slot's shape is `unknown` until the sensor metadata table is ported (`vc_decoded_model.cpp`), so no slot would ever pulse |
+| `zones.trigger_pulse` | bool | false | no | refused when written, any value | not built. It would show `Zone NN` as a pulse on trigger-only slots (`ha-surface.md` section 5.3), but every enrolled slot's shape is `unknown` on purpose (`ha-surface.md` section 5.3, as built), so no slot would ever pulse |
 | `zones.trigger_hold` | duration | 120 s | could be a number entity later | refused when written, any value | not built: read only with `trigger_pulse`. 120 s was the default of the old `motion_off_delay` |
 | `zones.device_class` | a binary sensor device class, or `auto` | `window` | no | a class ESPHome knows | `auto` is a build error until the Phase 6 test of `ha-surface.md` section 3.3 passes |
 | `zones.overrides` | map of slot number to `{device_class, disabled_by_default}` | empty | no | slot within `zones.slots` | per-slot device class of `Zone NN` |
@@ -381,7 +382,7 @@ external_components:
   - source:
       type: local
       path: /path/to/visonic-esphome/components
-    components: [visonic, visonic_core]
+    components: [visonic, visonic_core, visonic_home]
 
 logger:
   level: INFO                   # R3: DEBUG at most
@@ -590,3 +591,9 @@ No option was renamed.
 Two options are new, `cloud.lte` and `update_needs_panel`, and two build rules, R24 and R25. Both
 options are absent unless written, and nothing else changed. R23 (`components/README.md`) is not in
 section 2.
+
+### Changed by the Apple Home work, 30 Dec 2026
+
+Two blocks are new, `apple_home` and `web`, and one build rule, R26. Both are absent unless
+written. `docs/apple-home.md` has the design and `site/content/apple-home.md` the options. R10
+stays as it is: it refuses ESPHome's `web_server`, which has no such sign-in.

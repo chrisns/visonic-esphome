@@ -59,7 +59,7 @@ RULES = {
     ),
 }
 # Where a licence may be named: the one licence file, and the pinned upstream copies.
-LICENCE_FREE = ("LICENSE", "third_party/*")
+LICENCE_FREE = ("LICENSE", "third_party/*", "components/visonic_home/monocypher*", "components/visonic_home/MONOCYPHER_LICENCE.md")
 
 
 def tracked(root: Path = REPO) -> list[str]:

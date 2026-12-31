@@ -1422,7 +1422,6 @@ No name above was changed. `emu-full.md` has the detail.
 | `tests/emu/run_emu_full.py`, `tests/emu/test_run_emu_full.py` | its runner (options `--clock wall\|jump\|host`, `--steps`, `--emulated-s`, `--smoke`, `--capture-after`, `--rejudge`, `--min-free-heap`) and the judge's planted-log tests | `emu-full.md` |
 | D1, D2, D3, D4 | its findings (local to `emu-full.md`, cited with the file name) | `emu-full.md` section 3 |
 | `CAPTURE_AFTER_S` | 15 s: how long after the disarm the run starts its capture (D4) | `tests/emu/run_emu_full.py` |
-| `PIN_CEILING_US` | 40 ms: the most the pinned store-write pass (D1) may take | `tests/emu/run_emu_full.py` |
 
 ## 26. Names added by the LTE work (29 Dec 2026)
 
@@ -1439,3 +1438,16 @@ No name above was changed. `docs/lte.md` has the detail.
 | G-N25 | the LTE guard | `safety-gates.md`, last section |
 | `lte_modem_device`, the `LTE ...` entities, `Control centre path` | the modem in Home Assistant. Made in YAML, not by the component | `examples/common/lte-modem.yaml` |
 | `bearer_*`, `lte_*` | native test names | `tests/native/test_bearer.cpp`, `test_lte_guard.cpp`, `test_fixt.cpp` |
+
+## 27. Names added by the Apple Home work (30 Dec 2026)
+
+No name above was changed. `docs/apple-home.md` has the detail.
+
+| Name | What | Defined in |
+|---|---|---|
+| `Origin::kHome`, `Origin::kWeb`, `CommandFlags::Direct` | who asks, and what each may | `vc_ops.h`, `vc_command_desk.h` |
+| `CaptureFiles::peek` | a picture of the shelf, without taking it | `vc_panel_model.h` |
+| `HapServer`, `WebServer`, `NetLoop`, `PairingManager`, `Camera`, `Canvas` | the servers. They know nothing of ESPHome | `components/visonic_home/hm_*.h` |
+| `HomeLink`, `draw_jpeg` | joins them to the alarm | `va_home.h`, `va_picture.h` |
+| R26, G-N26 | the build rule and the gate | `yaml-schema.md` section 2, `safety-gates.md` last section |
+| `home-san`, `home-component`, `emu-home` | the tests | `mk/home.mk` |

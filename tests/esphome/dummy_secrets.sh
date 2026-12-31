@@ -26,7 +26,13 @@ vcore_download_code_placeholder|download_code|"XXXX"
 vcore_user_code_placeholder|user_code|"XXXX"
 vcore_download_code_zero|download_code|"0000"
 vcore_panel_id_zero|panel_id|"000000"
-vcore_encryption_key_zero|encryption_key|"00000000000000000000000000000000"'
+vcore_encryption_key_zero|encryption_key|"00000000000000000000000000000000"
+vcore_setup_code|setup_code|"031-45-154"
+vcore_setup_code_easy|setup_code|"123-45-678"
+vcore_setup_code_placeholder|setup_code|"XXX-XX-XXX"
+vcore_web_password|password|"correct horse battery"
+vcore_web_password_short|password|"too short"
+vcore_web_password_placeholder|password|"replace-with-a-long-password"'
 {
   echo "# Dummy values for the ESPHome tests. Written by tests/esphome/dummy_secrets.sh. Nothing real."
   printf '%s\n' "$entries" | while IFS='|' read -r name _option value; do echo "$name: $value"; done

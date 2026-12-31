@@ -72,6 +72,7 @@ class CaptureShelf final : public CaptureFiles {
   size_t list(CaptureFile *out, size_t cap) const override;
   bool pin(uint32_t capture_id, uint8_t index, ms_t until, CaptureFile *out) override;
   void unpin(uint32_t capture_id, uint8_t index, bool complete) override;
+  bool peek(uint32_t capture_id, uint8_t index, CaptureFile *out) const override;
 
  private:
   struct Entry {

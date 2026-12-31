@@ -277,6 +277,50 @@ VT_TEST(gate_n24_mode_change_while_armed_needs_both_flags) {
   VT_CHECK(judge(Origin::kCloud, Command::kArmHome, cloud, up(PanelWord::kArmedAway)) == passes());
 }
 
+VT_TEST(gate_n26_apple_home_and_the_page_have_flags_of_their_own) {
+  struct Case {
+    Command command;
+    bool CommandFlags::Direct::*flag;
+    PanelWord word;
+  };
+  static const Case CASES[] = {{Command::kArmHome, &CommandFlags::Direct::arm, PanelWord::kDisarmed},
+                               {Command::kArmAway, &CommandFlags::Direct::arm, PanelWord::kDisarmed},
+                               {Command::kDisarm, &CommandFlags::Direct::disarm, PanelWord::kArmedAway},
+                               {Command::kMute, &CommandFlags::Direct::mute, PanelWord::kTriggered},
+                               {Command::kBypassOn, &CommandFlags::Direct::bypass, PanelWord::kDisarmed},
+                               {Command::kBypassOff, &CommandFlags::Direct::bypass, PanelWord::kDisarmed},
+                               {Command::kCaptureRequest, &CommandFlags::Direct::capture, PanelWord::kArmedAway}};
+  for (Origin origin : {Origin::kHome, Origin::kWeb}) {
+    CommandFlags::Direct CommandFlags::*own = origin == Origin::kHome ? &CommandFlags::home : &CommandFlags::web;
+    CommandFlags::Direct CommandFlags::*other = origin == Origin::kHome ? &CommandFlags::web : &CommandFlags::home;
+    // Every flag of everybody else opens nothing.
+    CommandFlags others = none();
+    others.ha_arm = others.ha_disarm = others.ha_bypass = others.ha_mute = others.ha_capture = true;
+    others.ha_panic = others.ha_siren = others.cloud_arm = others.cloud_mute = true;
+    others.*other = CommandFlags::Direct{true, true, true, true, true};
+    for (const Case &c : CASES) {
+      const uint8_t frames = c.command == Command::kCaptureRequest ? 1 : 0;
+      const PanelView view = up(c.word);
+      VT_CHECK(judge(origin, c.command, others, view, 4, frames) == Outcome::kGateOff);
+      CommandFlags flags = none();
+      (flags.*own).*c.flag = true;
+      VT_CHECK(judge(origin, c.command, flags, view, 4, frames) == passes());
+      // And its own open nothing for the others.
+      VT_CHECK(judge(Origin::kHaAction, c.command, flags, view, 4, frames) == Outcome::kGateOff);
+    }
+    // Neither can sound an alarm, with every flag there is.
+    others.*own = CommandFlags::Direct{true, true, true, true, true};
+    VT_CHECK(judge(origin, Command::kPanic, others, up(PanelWord::kDisarmed)) == Outcome::kGateOff);
+    VT_CHECK(judge(origin, Command::kSiren, others, up(PanelWord::kDisarmed)) == Outcome::kGateOff);
+    // G-N24 for them: away to home needs both.
+    CommandFlags arm = none();
+    (arm.*own).arm = true;
+    VT_CHECK(judge(origin, Command::kArmHome, arm, up(PanelWord::kArmedAway)) == Outcome::kGateOff);
+    (arm.*own).disarm = true;
+    VT_CHECK(judge(origin, Command::kArmHome, arm, up(PanelWord::kArmedAway)) == passes());
+  }
+}
+
 VT_TEST(command_desk_tells_the_listener_once_and_keeps_tickets) {
   StubModel model;
   model.view_ = up(PanelWord::kDisarmed);

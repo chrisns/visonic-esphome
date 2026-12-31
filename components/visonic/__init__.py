@@ -65,7 +65,17 @@ from . import ha_codegen
 _LOGGER = logging.getLogger(__name__)
 
 CODEOWNERS = ["@chrisns"]
+def _serves_directly() -> bool:
+    """Does the YAML have `apple_home:` or `web:`? Read before validation, for AUTO_LOAD."""
+    raw = (CORE.raw_config or {}).get("visonic")
+    return isinstance(raw, dict) and (CONF_APPLE_HOME in raw or CONF_WEB in raw)
+
+
 def AUTO_LOAD():
+    return [*_auto_load(), *(["visonic_home"] if _serves_directly() else [])]
+
+
+def _auto_load():
     # The entity platforms and json come with the Home Assistant surface, which is built
     # when the YAML has `api:` (ha_codegen.py). Host builds without it stay as they were.
     if ha_codegen.ha_built():
@@ -119,6 +129,11 @@ CONF_ADVANCED = "advanced"
 CONF_BENCH = "bench"
 CONF_ACK_POLICY = "ack_policy"
 CONF_IMAGE_ACK = "image_ack"
+CONF_APPLE_HOME = "apple_home"
+CONF_WEB = "web"
+CONF_SETUP_CODE = "setup_code"
+CONF_PASSWORD = "password"
+CONF_NAME = "name"
 
 # Every allow flag is off unless the YAML turns it on.
 HA_ALLOW_FLAGS = (
@@ -129,6 +144,13 @@ HA_ALLOW_FLAGS = (
 # the cloud may silence a sounding alarm. All six reach the cloud role (set_cloud).
 CLOUD_ALLOW_FLAGS = ("allow_arm", "allow_write", "allow_download", "allow_images", "allow_code_reads", "allow_mute")
 CONFIG_ALLOW_FLAGS = ("allow_write", "allow_enrol")
+# Apple Home, and the board's own page: flags of their own (G-N26). allow_pictures: the newest
+# picture of each camera is kept in RAM for whoever is let in. Neither can sound an alarm.
+APPLE_HOME_ALLOW_FLAGS = ("allow_arm", "allow_disarm", "allow_bypass", "allow_capture_request", "allow_pictures")
+WEB_ALLOW_FLAGS = (
+    "allow_arm", "allow_disarm", "allow_bypass", "allow_mute", "allow_capture_request", "allow_pictures",
+    "allow_write", "allow_enrol",
+)  # fmt: skip
 # Not gates: how the entity's two arm commands are sent.
 HA_OPTIONS = ("arm_home_instant", "arm_away_instant")
 
@@ -224,6 +246,8 @@ SECRET_USER_CODE = "panel.user_code"
 SECRET_PANEL_ID = "panel.panel_id"
 SECRET_ENCRYPTION_KEY = "cloud.encryption_key"
 SECRET_TOKEN = "captures.endpoint.token"
+SECRET_SETUP_CODE = "apple_home.setup_code"
+SECRET_WEB_PASSWORD = "web.password"
 
 
 # Where each secret sits in the block.
@@ -233,6 +257,8 @@ SECRET_PLACES = {
     SECRET_PANEL_ID: (CONF_PANEL, CONF_PANEL_ID),
     SECRET_ENCRYPTION_KEY: (CONF_CLOUD, CONF_ENCRYPTION_KEY),
     SECRET_TOKEN: (CONF_CAPTURES, CONF_ENDPOINT, CONF_TOKEN),
+    SECRET_SETUP_CODE: (CONF_APPLE_HOME, CONF_SETUP_CODE),
+    SECRET_WEB_PASSWORD: (CONF_WEB, CONF_PASSWORD),
 }
 
 
@@ -313,6 +339,8 @@ PLACEHOLDERS = {
     SECRET_DOWNLOAD_CODE: ("XXXX",),
     SECRET_USER_CODE: ("XXXX",),
     SECRET_TOKEN: ("REPLACE-WITH-A-LONG-RANDOM-TOKEN",),
+    SECRET_SETUP_CODE: ("XXX-XX-XXX",),
+    SECRET_WEB_PASSWORD: ("REPLACE-WITH-A-LONG-PASSWORD",),
     SECRET_ENCRYPTION_KEY: ("0" * 32, "0" * 48, "0" * 64),
 }
 PANEL_ID_PLACEHOLDER = "000000"
@@ -468,6 +496,7 @@ def _block_rules(config):
         on = [f"home_assistant.{flag}" for flag in HA_ALLOW_FLAGS if config[CONF_HOME_ASSISTANT][flag]]
         on += [f"cloud.{flag}" for flag in CLOUD_ALLOW_FLAGS if cloud[flag]]
         on += [f"config.{flag}" for flag in CONFIG_ALLOW_FLAGS if engine[flag]]
+        on += [key for key in (CONF_APPLE_HOME, CONF_WEB) if key in config]
         if on:
             raise cv.Invalid(
                 f"mode: observer cannot send anything, and {', '.join(on)} is on. An "
@@ -533,6 +562,15 @@ def _block_rules(config):
     for flag in CONFIG_ALLOW_FLAGS:
         if engine[flag] and not engine[CONF_ENABLED]:
             raise cv.Invalid(f"config.{flag} needs config.enabled", path=[CONF_CONFIG])
+
+    # The page changes the panel only where the whole build may.
+    for flag in CONFIG_ALLOW_FLAGS:
+        if config.get(CONF_WEB, {}).get(flag) and not engine[flag]:
+            raise cv.Invalid(f"web.{flag} needs config.{flag} as well", path=[CONF_WEB])
+    for block in (CONF_APPLE_HOME, CONF_WEB):
+        flags = config.get(block, {})
+        if flags.get("allow_capture_request") and not flags["allow_pictures"]:
+            raise cv.Invalid(f"{block}.allow_capture_request needs {block}.allow_pictures", path=[block])
 
     # The capture endpoint serves pictures of the inside of the house: never without its token.
     if endpoint[CONF_ENABLED]:
@@ -617,6 +655,11 @@ def _platform_rules(config):
 
     # cloud.lte adds two: the name lookup over LTE, and the probe that finds Wi-Fi well again.
     socket.consume_sockets(4 if CONF_LTE in config[CONF_CLOUD] else 2, "visonic")(config)
+    # HomeKit asks for 8 controllers at once; the page serves 3.
+    for block, clients in ((CONF_APPLE_HOME, 8), (CONF_WEB, 3)):
+        if block in config:
+            socket.consume_sockets(clients, f"visonic {block}")(config)
+            socket.consume_sockets(1, f"visonic {block}", socket.SocketType.TCP_LISTEN)(config)
     return config
 
 
@@ -752,6 +795,28 @@ CONFIG_SCHEMA = cv.All(
                         }
                     ),
                     **_flags(CLOUD_ALLOW_FLAGS),
+                }
+            ),
+            # Apple Home, straight from the board (docs/apple-home.md). R26.
+            cv.Optional(CONF_APPLE_HOME): cv.Schema(
+                {
+                    cv.Required(CONF_SETUP_CODE): _secret(
+                        SECRET_SETUP_CODE, r"(?!(\d)\1\1-\1\1-\1\1\1)(?!123-45-678)(?!876-54-321)[0-9]{3}-[0-9]{2}-[0-9]{3}",
+                        "8 digits written as 123-45-678, and not one of the easy ones Apple forbids",
+                    ),  # fmt: skip
+                    cv.Optional(CONF_NAME, default="Alarm"): cv.All(cv.string_strict, cv.Length(min=1, max=48)),
+                    cv.Optional(CONF_PORT, default=51827): cv.port,
+                    **_flags(APPLE_HOME_ALLOW_FLAGS),
+                }
+            ),
+            # The board's own page. R26.
+            cv.Optional(CONF_WEB): cv.Schema(
+                {
+                    cv.Required(CONF_PASSWORD): _secret(
+                        SECRET_WEB_PASSWORD, r"[\x20-\x7e]{12,64}", "12 to 64 printable ASCII characters",
+                    ),  # fmt: skip
+                    cv.Optional(CONF_PORT, default=80): cv.port,
+                    **_flags(WEB_ALLOW_FLAGS),
                 }
             ),
             cv.Optional(CONF_CONFIG, default={}): cv.Schema(
@@ -1166,6 +1231,8 @@ def _check_secrets_differ(full):
             held["the OTA password"] = str(entry["password"])
     if SECRET_TOKEN in _secrets():
         held["the capture token"] = _secrets()[SECRET_TOKEN]
+    if SECRET_WEB_PASSWORD in _secrets():
+        held["the page's password"] = _secrets()[SECRET_WEB_PASSWORD]
     names = list(held)
     for index, first in enumerate(names):
         for second in names[index + 1 :]:
@@ -1252,6 +1319,10 @@ def _check_flags_written(config):
         blocks.append((CONF_CLOUD, CLOUD_ALLOW_FLAGS))
     if config[CONF_CONFIG][CONF_ENABLED]:
         blocks.append((CONF_CONFIG, CONFIG_ALLOW_FLAGS))
+    if CONF_APPLE_HOME in config:
+        blocks.append((CONF_APPLE_HOME, APPLE_HOME_ALLOW_FLAGS))
+    if CONF_WEB in config:
+        blocks.append((CONF_WEB, WEB_ALLOW_FLAGS))
     for block, flags in blocks:
         written = raw.get(block) or {}
         missing = [flag for flag in flags if flag not in written]
@@ -1335,6 +1406,38 @@ def _check_endpoint(config, full):
             )
 
 
+def _check_direct(config, full):
+    # R26: Apple Home and the board's own page.
+    used = [key for key in (CONF_APPLE_HOME, CONF_WEB) if key in config]
+    if not used:
+        return
+    if "api" not in full:
+        raise cv.Invalid(
+            f"visonic: {used[0]} needs `api:`. Both use the same parts as the Home Assistant "
+            "surface, and updates over the network use the API key. Nothing has to connect to it."
+        )
+    if not config[CONF_RUN_MASTER] and not config.get(ha_codegen.CONF_FAKE_PANEL):
+        raise cv.Invalid(f"visonic: {used[0]} needs the master (run_master: true, mode: master).")
+    if CONF_APPLE_HOME in config and not CORE.is_host:
+        if "mdns" not in full or (full.get("mdns") or {}).get("disabled"):
+            raise cv.Invalid("visonic: apple_home needs `mdns:`. An iPhone finds the board through it.")
+    taken = {"the API": (full.get("api") or {}).get("port")}
+    if config[CONF_CAPTURES][CONF_ENDPOINT][CONF_ENABLED]:
+        port = config[CONF_CAPTURES][CONF_ENDPOINT][CONF_PORT]
+        taken["captures.endpoint"] = port
+        taken["captures.endpoint (its control port)"] = port + 1
+    for entry in full.get("ota") or []:
+        taken[f"ota ({entry.get('platform')})"] = entry.get("port")
+    for key in used:
+        for what, port in taken.items():
+            if port == config[key][CONF_PORT]:
+                raise cv.Invalid(f"visonic: {key}.port {port} is the port of {what}. Choose another.")
+        taken[key] = config[key][CONF_PORT]
+        # A picture is up to 64 KB, one for each camera, for as long as the board runs.
+        if config[key]["allow_pictures"] and not CORE.is_host and "psram" not in full:
+            raise cv.Invalid(f"visonic: {key}.allow_pictures needs `psram:`, a board with memory for pictures.")
+
+
 def _final_validate(config):
     full = fv.full_config.get()
     _check_identity(full)
@@ -1354,6 +1457,7 @@ def _final_validate(config):
     _check_flags_written(config)
     _check_sdkconfig(config, full)
     _check_endpoint(config, full)
+    _check_direct(config, full)
     ha_codegen.final_validate(config, full)
     return config
 
@@ -1423,6 +1527,9 @@ extern const uint8_t ENCRYPTION_KEY_BYTES;
 extern const uint8_t ENCRYPTION_KEY[32];
 // An empty string when there is no token.
 extern const char CAPTURE_TOKEN[65];
+// Apple Home's setup code and the page's password. Empty when there is none.
+extern const char HOME_SETUP_CODE[11];
+extern const char WEB_PASSWORD[65];
 
 }  // namespace visonic_generated
 """
@@ -1444,6 +1551,8 @@ const uint8_t PANEL_ID[3] = {{{panel_id}}};
 const uint8_t ENCRYPTION_KEY_BYTES = {key_bytes};
 const uint8_t ENCRYPTION_KEY[32] = {{{key}}};
 const char CAPTURE_TOKEN[65] = {{{token}}};
+const char HOME_SETUP_CODE[11] = {{{setup_code}}};
+const char WEB_PASSWORD[65] = {{{web_password}}};
 
 }}  // namespace visonic_generated
 """
@@ -1507,7 +1616,12 @@ def _write_secrets(config):
     token = _secret_value(config, config[CONF_CAPTURES][CONF_ENDPOINT], CONF_TOKEN, SECRET_TOKEN)
     key_bytes = bytes.fromhex(key) if key else b""
     # The token as character codes, so that no string literal of it exists to be copied about.
-    token_codes = ", ".join(str(ord(ch)) for ch in token) if token else "0"
+    def codes(text):
+        return ", ".join(str(ord(ch)) for ch in text) if text else "0"
+
+    token_codes = codes(token)
+    setup_code = _secret_value(config, config.get(CONF_APPLE_HOME, {}), CONF_SETUP_CODE, SECRET_SETUP_CODE)
+    password = _secret_value(config, config.get(CONF_WEB, {}), CONF_PASSWORD, SECRET_WEB_PASSWORD)
     write_file_if_changed(CORE.relative_src_path("visonic_secrets.h"), SECRETS_H)
     write_file_if_changed(
         CORE.relative_src_path("visonic_secrets.cpp"),
@@ -1522,11 +1636,14 @@ def _write_secrets(config):
             key_bytes=len(key_bytes),
             key=_byte_list(key_bytes, 32),
             token=token_codes,
+            setup_code=codes(setup_code),
+            web_password=codes(password),
         ),
     )
     return {
         "download_code": bool(download), "user_code": bool(user), "panel_id": bool(panel_id),
-        "encryption_key": bool(key), "capture_token": bool(token),
+        "encryption_key": bool(key), "capture_token": bool(token), "setup_code": bool(setup_code),
+        "web_password": bool(password),
     }  # fmt: skip
 
 
@@ -1556,6 +1673,8 @@ def _write_generated(config):
     allow = [f"ha.{flag}" for flag in HA_ALLOW_FLAGS if config[CONF_HOME_ASSISTANT][flag]]
     allow += [f"cloud.{flag}" for flag in CLOUD_ALLOW_FLAGS if config[CONF_CLOUD][flag]]
     allow += [f"config.{flag}" for flag in CONFIG_ALLOW_FLAGS if config[CONF_CONFIG][flag]]
+    allow += [f"apple_home.{flag}" for flag in APPLE_HOME_ALLOW_FLAGS if config.get(CONF_APPLE_HOME, {}).get(flag)]
+    allow += [f"web.{flag}" for flag in WEB_ALLOW_FLAGS if config.get(CONF_WEB, {}).get(flag)]
     captures = config[CONF_CAPTURES]
     cloud = config[CONF_CLOUD]
     maps = config[CONF_PANEL][CONF_MAPS]
@@ -1570,6 +1689,8 @@ def _write_generated(config):
         f"endpoint={'on' if captures[CONF_ENDPOINT][CONF_ENABLED] else 'off'} "
         f"cloud={'dry_run' if cloud[CONF_DRY_RUN] else 'on' if cloud[CONF_ENABLED] else 'off'} "
         f"lte={'on' if CONF_LTE in cloud else 'off'} "
+        f"apple_home={'on' if CONF_APPLE_HOME in config else 'off'} "
+        f"web={'on' if CONF_WEB in config else 'off'} "
         f"config={'on' if config[CONF_CONFIG][CONF_ENABLED] else 'off'} "
         f"secrets={'+'.join(name for name, there in held.items() if there) or 'none'} "
         f"allow={'+'.join(allow) if allow else 'none'}"
@@ -1629,6 +1750,10 @@ async def to_code(config):
         esp32.add_idf_sdkconfig_option("CONFIG_MBEDTLS_DYNAMIC_FREE_CA_CERT", True)
         # Keep the UART interrupt runnable while flash is written (NVS saves, OTA).
         esp32.add_idf_sdkconfig_option("CONFIG_UART_ISR_IN_IRAM", True)
+        # Pictures come with PSRAM. What the network has queued goes there too: a stream, a phone and
+        # a page at once took up to 17 KB of the internal memory that TLS and Wi-Fi need.
+        if any(config.get(key, {}).get("allow_pictures") for key in ("apple_home", "web")):
+            esp32.add_idf_sdkconfig_option("CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP", True)
         # R21: no core dump to flash, whatever else is in the build. The YAML may not turn
         # it on (final validation) and the built sdkconfig is checked (make layout-proof).
         esp32.add_idf_sdkconfig_option(SDK_COREDUMP_FLASH, False)
@@ -1692,6 +1817,17 @@ async def to_code(config):
             )  # fmt: skip
         engine = config[CONF_CONFIG]
         cg.add(var.set_config(engine[CONF_ENABLED], engine["allow_write"], engine["allow_enrol"]))
+
+    home, web = config.get(CONF_APPLE_HOME, {}), config.get(CONF_WEB, {})
+    if home or web:
+        cg.add_define("USE_VISONIC_HOME")
+        values = (
+            cg.safe_exp(home.get(CONF_NAME, "")), home.get(CONF_PORT, 0), web.get(CONF_PORT, 0),
+            *[str(bool(flag)).lower() for flag in (
+                home.get("allow_pictures"), web.get("allow_pictures"), web.get("allow_write"), web.get("allow_enrol"),
+            )],
+        )  # fmt: skip
+        cg.add(var.set_home(cg.RawExpression(f"visonic::HomeOptions{{{', '.join(str(v) for v in values)}}}")))
 
     _write_generated(config)
     await ha_codegen.to_code(var, config)

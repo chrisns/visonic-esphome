@@ -1,0 +1,13 @@
+# EXPECT: apple_home.setup_code is the placeholder
+# RULE: CODES
+# The example secrets file, copied as it is.
+packages:
+  base: !include base.yaml
+visonic:
+  apple_home:
+    <<: !include ../build/secrets/vcore_setup_code_placeholder.yaml
+    allow_arm: true
+    allow_disarm: true
+    allow_bypass: true
+    allow_capture_request: false
+    allow_pictures: false

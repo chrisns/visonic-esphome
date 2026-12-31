@@ -276,7 +276,8 @@ void AlarmNarrator::step(const PanelView &view, bool link, ms_t now) {
       // The end of our own exit delay: the arm was ours (the panel names the build's user
       // slot, as for a keypad arm with that code).
       const bool ours =
-          arming(was) && (std::strcmp(exit_who_.who, "ha") == 0 || std::strcmp(exit_who_.who, "cloud") == 0);
+          arming(was) && (std::strcmp(exit_who_.who, "ha") == 0 || std::strcmp(exit_who_.who, "cloud") == 0 ||
+                             std::strcmp(exit_who_.who, "apple_home") == 0 || std::strcmp(exit_who_.who, "web") == 0);
       if (ours)
         t.who = exit_who_;
       else if (!own_who_(true, now, &t.who) && !panel_who_(true, before_(now), &t.who)) {
@@ -303,7 +304,10 @@ bool AlarmNarrator::own_who_(bool arm, ms_t now, Who *out) {
   Own &own = arm ? own_arm_ : own_disarm_;
   if (!own.have || now - own.at > kOwnCommandMs)
     return false;
-  out->who = own.origin == Origin::kCloud ? "cloud" : "ha";
+  out->who = own.origin == Origin::kCloud  ? "cloud"
+             : own.origin == Origin::kHome ? "apple_home"
+             : own.origin == Origin::kWeb  ? "web"
+                                           : "ha";
   out->origin = origin_text(own.origin);
   out->named = false;
   // Used once: a keypad disarm a few seconds later is not ours.
