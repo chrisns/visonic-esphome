@@ -1,5 +1,6 @@
 // The cryptography of components/visonic_home with C names, for test_crypto.py.
 #include <cstring>
+#include "hm_canvas.h"
 #include "hm_crypto.h"
 #include "hm_srp.h"
 #include "hm_pairing.h"
@@ -15,5 +16,7 @@ void hkdf(const uint8_t*i,size_t l,const char*s_,const char*f,uint8_t*o){hkdf_sh
 void uri(const char*c,uint8_t cat,const char*id,char*o){setup_uri(c,cat,id,o);}
 int code_ok(const char*c){return setup_code_ok(c);}
 size_t b64e(const uint8_t*d,size_t l,char*o,size_t c){return base64_encode(d,l,o,c);}
+void stamp(int64_t at,char*o,size_t c){stamp_text(at,o,c);}
+void caption(const char*t,uint8_t*f){Canvas c(f);(void)c.begin(0,0);c.caption(t);}
 int b64d(const char*t,uint8_t*o,size_t c){return base64_decode(t,o,c);}
 }

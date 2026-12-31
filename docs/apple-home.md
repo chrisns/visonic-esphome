@@ -64,7 +64,7 @@ A panel camera sends a few JPEG pictures and no video. HomeKit wants a live stre
 - The camera lists six sizes, up to 1280 by 720. A home hub, for an iPhone away from home, asked for 640 by 360. A Mac at home asked for 1280 by 720, then changed to 640 by 360. The stream is 320 by 240 whatever was asked, and Home shows it in its true shape.
 - A microphone is listed beside the camera, and no sound is ever sent. Without the microphone, with one size only, and with stream answers in the reply to the write, Home never asked the board for a picture. I changed the three together, so I do not know which one it was.
 - Only the phone that asked for a stream can read the answer, which has its keys.
-- The picture's age is drawn on it, so nobody takes it for live.
+- The time the picture reached the board is drawn on it, in UTC, so nobody takes it for live. The camera's radio is slow: that is some 20 s after it was taken. A board that does not know the time draws the picture's age.
 
 The still tile gets the panel's own JPEG.
 

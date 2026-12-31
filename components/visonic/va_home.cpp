@@ -268,6 +268,15 @@ void HomeLink::copy_pictures_() {
     place->index = f.index;
     place->size = bytes.size;
     place->at = built_at_;
+    place->unix_s = 0;
+  }
+  for (Picture &p : pictures_) {
+    if (p.size == 0 || p.unix_s != 0)
+      continue;
+    // Later than the picture when the clock was set after it came.
+    const vcore::WallTime wall = ha_->wall();
+    if (wall.valid)
+      p.unix_s = wall.unix_s - static_cast<int64_t>((built_at_ - p.at) / 1000);
   }
 }
 
@@ -528,13 +537,14 @@ void HomeLink::picture_done(uint8_t zone) {
   }
 }
 
-// The picture and its age, which is drawn on it: nobody shall take an old picture for a live one.
+// The picture and what is written on it: when it came, or its age while this board does not know
+// the time. Nobody shall take an old picture for a live one.
 uint32_t HomeLink::version(uint8_t zone) {
   std::lock_guard<std::mutex> guard(lock_);
   for (const Picture &p : pictures_) {
     if (p.zone == zone && p.size != 0) {
       const auto minutes = static_cast<uint32_t>((built_at_ - p.at) / 60000);
-      return 1 + p.capture_id * 100003U + p.index * 1009U + (minutes < 60 ? minutes : 60 + minutes / 60);
+      return 1 + p.capture_id * 100003U + p.index * 1009U + (p.unix_s != 0 ? 997 : minutes < 60 ? minutes : 60 + minutes / 60);
     }
   }
   return 0;
@@ -546,13 +556,22 @@ bool HomeLink::draw(uint8_t zone, uint8_t *i420) {
   if (!this->picture(zone, &data, &length))
     return draw_jpeg(vhome::kNoPicture, vhome::kNoPictureBytes, nullptr, i420);
   uint64_t age = 0;
+  int64_t unix_s = 0;
   {
     std::lock_guard<std::mutex> guard(lock_);
-    for (const Picture &p : pictures_)
-      age = p.zone == zone ? built_at_ - p.at : age;
+    for (const Picture &p : pictures_) {
+      if (p.zone == zone) {
+        age = built_at_ - p.at;
+        unix_s = p.unix_s;
+      }
+    }
   }
-  char text[20];
-  vhome::age_text(age, text, sizeof(text));
+  char text[24];
+  if (unix_s != 0) {
+    vhome::stamp_text(unix_s, text, sizeof(text));
+  } else {
+    vhome::age_text(age, text, sizeof(text));
+  }
   const bool good = draw_jpeg(data, length, text, i420);
   this->picture_done(zone);
   return good;

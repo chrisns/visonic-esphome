@@ -95,7 +95,7 @@ The page changes the settings **of the panel**. Settings of the board stay in th
 
 A PIR camera of the panel has no live video. It takes a few pictures when there is an alarm, or when it is asked, and sends them by radio over half a minute or so.
 
-- The tile and the live view in Apple Home both show the **newest picture the board holds**. In the live view its age is written on it. The tile has no age.
+- The tile and the live view in Apple Home both show the **newest picture the board holds**. In the live view, the time it reached the board is written on it, in UTC. That can be half a minute after the camera took it. If the board does not know the time, it writes the age of the picture. The tile has neither.
 - Opening Apple Home never makes a camera take a picture, because that would drain its battery. Use the camera's switch.
 - Pictures are kept in memory only, one for each camera, until a newer one comes or the board restarts. After a restart the tile says "No picture yet".
 - There is no sound.
