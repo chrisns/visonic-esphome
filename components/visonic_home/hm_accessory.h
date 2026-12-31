@@ -30,7 +30,7 @@ inline constexpr size_t kAccessories = kHomeZones + 2;
 inline constexpr uint16_t kBridgeAid = 1, kAlarmAid = 2, kZoneAid = 100;
 
 struct AccessoryInfo {
-  const char *name;      // the bridge
+  const char *name;      // the bridge and the alarm
   const char *model;
   const char *serial;
   const char *firmware;  // "1.2.3"

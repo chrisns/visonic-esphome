@@ -58,6 +58,7 @@ visonic:
     allow_capture_request: true
   apple_home:
     setup_code: "dummy-setup-code"  # build.sh puts the one of dummy_secrets.sh here
+    name: Test House Alarm
     port: ${home_port}
     allow_arm: true
     allow_disarm: true
