@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 > [!WARNING]
-> This is new. It works with a real iPhone and a real board that had a pretend panel inside. It has not yet been tried on a board wired to a real panel. Do not make it the only way to disarm your alarm.
+> This is new. On a real PowerMaster-30, sensors, bypass and camera pictures work in Apple Home. Arming and disarming, and the page, have so far been tried only on a real board with a pretend panel inside. Do not make it the only way to disarm your alarm.
 
 ## What you get
 
